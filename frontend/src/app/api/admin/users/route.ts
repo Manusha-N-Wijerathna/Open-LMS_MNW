@@ -30,10 +30,11 @@ export async function GET(request: NextRequest) {
 
     // 2. Fetch all profiles
     let users = null
-    let { data: adminUsers, error } = await adminSupabase
+    const { data: adminUsers, error: adminError } = await adminSupabase
       .from('profiles')
       .select('*')
       .order('created_at', { ascending: false })
+    let error = adminError
 
     if (adminUsers && adminUsers.length > 0) {
       users = adminUsers

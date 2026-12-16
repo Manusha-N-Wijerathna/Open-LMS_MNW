@@ -269,7 +269,10 @@ export function BannerGeneratorStudio({
     }, [])
 
     useEffect(() => {
-        loadLatestFromDatabase()
+        const timer = window.setTimeout(() => {
+            void loadLatestFromDatabase()
+        }, 0)
+        return () => window.clearTimeout(timer)
     }, [loadLatestFromDatabase])
 
     // Compute the latest 3 uploaded videos from the database (sorted newest first)
@@ -323,25 +326,28 @@ export function BannerGeneratorStudio({
 
     // Populate initial lesson if passed, or default to the latest uploaded recording
     useEffect(() => {
-        if (initialLesson?.title) {
-            setTopic(initialLesson.title)
-            if (initialLesson.url) {
-                setLmsLink(initialLesson.url)
-            }
-        } else if (latestRecordings.length > 0) {
-            const latest = latestRecordings[0]
-            setSelectedRecordingId(latest.id)
-            setTopic(latest.title)
-            setHeader('🎬 NEW RECORDING AVAILABLE')
-            if (latest.created_at) {
-                try {
-                    const d = new Date(latest.created_at)
-                    setDate(`${d.toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' })} | ${d.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' })}`)
-                } catch {
-                    // keep current
+        const timer = window.setTimeout(() => {
+            if (initialLesson?.title) {
+                setTopic(initialLesson.title)
+                if (initialLesson.url) {
+                    setLmsLink(initialLesson.url)
+                }
+            } else if (latestRecordings.length > 0) {
+                const latest = latestRecordings[0]
+                setSelectedRecordingId(latest.id)
+                setTopic(latest.title)
+                setHeader('🎬 NEW RECORDING AVAILABLE')
+                if (latest.created_at) {
+                    try {
+                        const d = new Date(latest.created_at)
+                        setDate(`${d.toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' })} | ${d.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' })}`)
+                    } catch {
+                        // fallback
+                    }
                 }
             }
-        }
+        }, 0)
+        return () => window.clearTimeout(timer)
     }, [initialLesson, latestRecordings])
 
     // Generate QR Code Data URL whenever lmsLink changes

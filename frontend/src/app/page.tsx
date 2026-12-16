@@ -44,7 +44,7 @@ const TIMETABLE_ITEMS: ShowcaseItem[] = [
 const AD_ITEMS: ShowcaseItem[] = [
   {
     id: 'ad-1',
-    title: '2026 New Intake Admissions Open',
+    title: '2027 New Intake Admissions Open',
     subtitle: 'Register now for Grade 6–13 ICT physical & online classes',
     badge: 'New Ad',
     image: '/images/ad-1.jpg',
@@ -343,6 +343,8 @@ export default function LandingPage() {
                     <img
                       src={item.image}
                       alt={item.title}
+                      loading="lazy"
+                      decoding="async"
                       onError={() => setBrokenImages((prev) => ({ ...prev, [item.id]: true }))}
                       className="w-full h-auto object-contain rounded-2xl group-hover:scale-[1.01] transition-transform duration-300"
                     />
@@ -392,6 +394,8 @@ export default function LandingPage() {
                     <img
                       src={item.image}
                       alt={item.title}
+                      loading="lazy"
+                      decoding="async"
                       onError={() => setBrokenImages((prev) => ({ ...prev, [item.id]: true }))}
                       className="w-full h-auto object-contain rounded-2xl group-hover:scale-[1.01] transition-transform duration-300"
                     />

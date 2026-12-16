@@ -1,16 +1,46 @@
 'use client'
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useRef, useCallback } from 'react'
+import dynamic from 'next/dynamic'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { supabase } from '@/lib/supabase'
 import api from '@/lib/api'
 import { formatDriveThumbnail, getLessonThumbnail, extractDriveFileId } from '@/lib/drive'
-import { BannerGeneratorStudio } from '@/components/admin/BannerGeneratorStudio'
-import { ExamManagerStudio } from '@/components/admin/ExamManagerStudio'
-import { BulkLessonUploadModal } from '@/components/admin/BulkLessonUploadModal'
 import { AdminSidebar, AdminTab } from '@/components/admin/AdminSidebar'
-import { PastPapersStudio } from '@/components/admin/PastPapersStudio'
-import { ExamResultsStudio } from '@/components/admin/ExamResultsStudio'
+
+const StudioLoader = () => (
+    <div className="py-20 flex flex-col items-center justify-center gap-3">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/graduation.svg" alt="Loading" className="w-16 h-16 object-contain animate-pulse" />
+        <p className="text-xs font-bold text-[#112A45] animate-pulse">Loading studio...</p>
+    </div>
+)
+
+const BannerGeneratorStudio = dynamic(
+    () => import('@/components/admin/BannerGeneratorStudio').then(m => m.BannerGeneratorStudio),
+    { loading: StudioLoader, ssr: false }
+)
+const ExamManagerStudio = dynamic(
+    () => import('@/components/admin/ExamManagerStudio').then(m => m.ExamManagerStudio),
+    { loading: StudioLoader, ssr: false }
+)
+const BulkLessonUploadModal = dynamic(
+    () => import('@/components/admin/BulkLessonUploadModal').then(m => m.BulkLessonUploadModal),
+    { ssr: false }
+)
+const PastPapersStudio = dynamic(
+    () => import('@/components/admin/PastPapersStudio').then(m => m.PastPapersStudio),
+    { loading: StudioLoader, ssr: false }
+)
+const ExamResultsStudio = dynamic(
+    () => import('@/components/admin/ExamResultsStudio').then(m => m.ExamResultsStudio),
+    { loading: StudioLoader, ssr: false }
+)
+
+function getApiErrorMessage(err: unknown, fallback: string): string {
+    const apiErr = err as { response?: { data?: { detail?: string; error?: string } } }
+    return apiErr?.response?.data?.detail || apiErr?.response?.data?.error || fallback
+}
 
 interface Profile {
     id: string
@@ -121,13 +151,16 @@ export default function AdminDashboard() {
         onConfirm: () => void
     }>({ show: false, title: '', message: '', onConfirm: () => {} })
 
-    const showToast = (message: string, type: 'success' | 'error' | 'info' = 'success') => {
-        const id = Math.random().toString(36).substring(2, 9)
+    const toastIdRef = useRef(0)
+
+    const showToast = useCallback((message: string, type: 'success' | 'error' | 'info' = 'success') => {
+        toastIdRef.current += 1
+        const id = `toast-${toastIdRef.current}`
         setToasts(prev => [...prev, { id, message, type }])
         setTimeout(() => {
             setToasts(prev => prev.filter(t => t.id !== id))
         }, 4000)
-    }
+    }, [])
 
     const handleTabChange = (tab: AdminTab) => {
         setActiveTab(tab)
@@ -141,24 +174,80 @@ export default function AdminDashboard() {
         }
     }
 
+    // Fetch lists
+    const fetchUsers = useCallback(async () => {
+        try {
+            const res = await api.get('/admin/users')
+            setUsers(res.data)
+        } catch (err) {
+            console.error("Error fetching users:", err)
+            showToast("Failed to fetch users", "error")
+        }
+    }, [showToast])
+
+    const fetchGrades = useCallback(async () => {
+        try {
+            const res = await api.get('/content/grades')
+            setGrades(res.data)
+            if (res.data.length > 0) {
+                setSelectedGrade(prev => (prev === null ? res.data[0].id : prev))
+            }
+        } catch (err) {
+            console.error("Error fetching grades:", err)
+            showToast("Failed to fetch grades", "error")
+        }
+    }, [showToast])
+
+    const fetchUnits = useCallback(async (gradeId: number) => {
+        try {
+            const res = await api.get(`/content/grades/${gradeId}/units`)
+            setUnits(res.data)
+            if (res.data.length > 0) {
+                setSelectedUnit(res.data[0].id)
+            } else {
+                setSelectedUnit(null)
+            }
+        } catch (err) {
+            console.error("Error fetching units:", err)
+            setUnits([])
+            setSelectedUnit(null)
+            showToast("Failed to fetch units", "error")
+        }
+    }, [showToast])
+
+    const fetchLessons = useCallback(async (unitId: number) => {
+        try {
+            const res = await api.get(`/content/units/${unitId}/lessons`)
+            setLessons(res.data)
+        } catch (err) {
+            console.error("Error fetching lessons:", err)
+            setLessons([])
+            showToast("Failed to fetch lessons", "error")
+        }
+    }, [showToast])
+
     // Check for direct tab query parameter on mount
     useEffect(() => {
-        if (typeof window !== 'undefined') {
-            const params = new URLSearchParams(window.location.search)
-            const tabParam = params.get('tab')
-            if (tabParam === 'broadcast' || tabParam === 'announcements') {
-                setActiveTab('broadcast')
-            } else if (tabParam === 'exams' || tabParam === 'timers') {
-                setActiveTab('exams')
-            } else if (tabParam === 'past-papers' || tabParam === 'papers') {
-                setActiveTab('past-papers')
-            } else if (tabParam === 'exam-results' || tabParam === 'results') {
-                setActiveTab('exam-results')
-            } else if (tabParam === 'content') {
-                setActiveTab('content')
-            } else if (tabParam === 'users') {
-                setActiveTab('users')
-            }
+        if (typeof window === 'undefined') return
+        const params = new URLSearchParams(window.location.search)
+        const tabParam = params.get('tab')
+        let nextTab: AdminTab | null = null
+        if (tabParam === 'broadcast' || tabParam === 'announcements') {
+            nextTab = 'broadcast'
+        } else if (tabParam === 'exams' || tabParam === 'timers') {
+            nextTab = 'exams'
+        } else if (tabParam === 'past-papers' || tabParam === 'papers') {
+            nextTab = 'past-papers'
+        } else if (tabParam === 'exam-results' || tabParam === 'results') {
+            nextTab = 'exam-results'
+        } else if (tabParam === 'content') {
+            nextTab = 'content'
+        } else if (tabParam === 'users') {
+            nextTab = 'users'
+        }
+        if (nextTab) {
+            const timer = window.setTimeout(() => setActiveTab(nextTab), 0)
+            return () => window.clearTimeout(timer)
         }
     }, [])
 
@@ -181,8 +270,8 @@ export default function AdminDashboard() {
                 if (active) {
                     setAdminUser(res.data)
                     setVerifying(false)
-                    fetchUsers()
-                    fetchGrades()
+                    void fetchUsers()
+                    void fetchGrades()
                 }
             } catch (err) {
                 console.error("Auth check failed:", err)
@@ -196,80 +285,34 @@ export default function AdminDashboard() {
                 }
             }
         }
-        checkAuth()
+        void checkAuth()
         return () => { active = false }
-    }, [])
+    }, [fetchGrades, fetchUsers, router])
 
     // Grade change trigger
     useEffect(() => {
-        if (selectedGrade !== null) {
-            fetchUnits(selectedGrade)
-        } else {
-            setUnits([])
-            setSelectedUnit(null)
-        }
-    }, [selectedGrade])
+        const timer = window.setTimeout(() => {
+            if (selectedGrade !== null) {
+                void fetchUnits(selectedGrade)
+            } else {
+                setUnits([])
+                setSelectedUnit(null)
+            }
+        }, 0)
+        return () => window.clearTimeout(timer)
+    }, [selectedGrade, fetchUnits])
 
     // Unit change trigger
     useEffect(() => {
-        if (selectedUnit !== null) {
-            fetchLessons(selectedUnit)
-        } else {
-            setLessons([])
-        }
-    }, [selectedUnit])
-
-    // Fetch lists
-    const fetchUsers = async () => {
-        try {
-            const res = await api.get('/admin/users')
-            setUsers(res.data)
-        } catch (err) {
-            console.error("Error fetching users:", err)
-            showToast("Failed to fetch users", "error")
-        }
-    }
-
-    const fetchGrades = async () => {
-        try {
-            const res = await api.get('/content/grades')
-            setGrades(res.data)
-            if (res.data.length > 0 && selectedGrade === null) {
-                setSelectedGrade(res.data[0].id)
-            }
-        } catch (err) {
-            console.error("Error fetching grades:", err)
-            showToast("Failed to fetch grades", "error")
-        }
-    }
-
-    const fetchUnits = async (gradeId: number) => {
-        try {
-            const res = await api.get(`/content/grades/${gradeId}/units`)
-            setUnits(res.data)
-            if (res.data.length > 0) {
-                setSelectedUnit(res.data[0].id)
+        const timer = window.setTimeout(() => {
+            if (selectedUnit !== null) {
+                void fetchLessons(selectedUnit)
             } else {
-                setSelectedUnit(null)
+                setLessons([])
             }
-        } catch (err) {
-            console.error("Error fetching units:", err)
-            setUnits([])
-            setSelectedUnit(null)
-            showToast("Failed to fetch units", "error")
-        }
-    }
-
-    const fetchLessons = async (unitId: number) => {
-        try {
-            const res = await api.get(`/content/units/${unitId}/lessons`)
-            setLessons(res.data)
-        } catch (err) {
-            console.error("Error fetching lessons:", err)
-            setLessons([])
-            showToast("Failed to fetch lessons", "error")
-        }
-    }
+        }, 0)
+        return () => window.clearTimeout(timer)
+    }, [selectedUnit, fetchLessons])
 
     // User Operations
     const handleVerifyUser = async (id: string, name: string) => {
@@ -432,8 +475,9 @@ export default function AdminDashboard() {
             setShowAddGrade(false)
             setEditingGrade(null)
             await fetchGrades()
-        } catch (err: any) {
-            showToast(err?.response?.data?.detail || err?.response?.data?.error || "Failed to save grade", "error")
+        } catch (err: unknown) {
+            const apiErr = err as { response?: { data?: { detail?: string; error?: string } } }
+            showToast(apiErr?.response?.data?.detail || apiErr?.response?.data?.error || "Failed to save grade", "error")
         }
     }
 
@@ -449,8 +493,8 @@ export default function AdminDashboard() {
                     showToast(`Grade "${gradeName}" deleted successfully`, "success")
                     setSelectedGrade(null)
                     await fetchGrades()
-                } catch (err: any) {
-                    showToast(err?.response?.data?.detail || "Failed to delete grade. Make sure it has no units.", "error")
+                } catch (err: unknown) {
+                    showToast(getApiErrorMessage(err, "Failed to delete grade. Make sure it has no units."), "error")
                 }
                 setConfirmDialog(prev => ({ ...prev, show: false }))
             }
@@ -497,8 +541,8 @@ export default function AdminDashboard() {
             setShowAddUnit(false)
             setEditingUnit(null)
             await fetchUnits(selectedGrade)
-        } catch (err: any) {
-            showToast(err?.response?.data?.detail || err?.response?.data?.error || "Failed to save unit", "error")
+        } catch (err: unknown) {
+            showToast(getApiErrorMessage(err, "Failed to save unit"), "error")
         }
     }
 
@@ -515,8 +559,8 @@ export default function AdminDashboard() {
                     showToast(`Unit "${unitName}" deleted successfully`, "success")
                     setSelectedUnit(null)
                     await fetchUnits(selectedGrade)
-                } catch (err: any) {
-                    showToast(err?.response?.data?.detail || "Failed to delete unit. Make sure it has no lessons.", "error")
+                } catch (err: unknown) {
+                    showToast(getApiErrorMessage(err, "Failed to delete unit. Make sure it has no lessons."), "error")
                 }
                 setConfirmDialog(prev => ({ ...prev, show: false }))
             }
@@ -578,8 +622,8 @@ export default function AdminDashboard() {
             }
             setShowLessonModal(false)
             await fetchLessons(selectedUnit)
-        } catch (err: any) {
-            showToast(err?.response?.data?.detail || "Failed to save lesson", "error")
+        } catch (err: unknown) {
+            showToast(getApiErrorMessage(err, "Failed to save lesson"), "error")
         } finally {
             setSavingLesson(false)
         }

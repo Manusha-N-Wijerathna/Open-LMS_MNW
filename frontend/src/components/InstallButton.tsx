@@ -31,10 +31,13 @@ export function InstallButton({
     const standalone =
       window.matchMedia('(display-mode: standalone)').matches ||
       (window.navigator as unknown as { standalone?: boolean }).standalone === true
-    setIsStandalone(standalone)
-
     const ua = window.navigator.userAgent.toLowerCase()
-    setIsIos(/iphone|ipad|ipod/.test(ua))
+    const ios = /iphone|ipad|ipod/.test(ua)
+
+    const initTimer = window.setTimeout(() => {
+      setIsStandalone(standalone)
+      setIsIos(ios)
+    }, 0)
 
     const handlePrompt = (e: Event) => {
       e.preventDefault()
@@ -50,6 +53,7 @@ export function InstallButton({
     window.addEventListener('appinstalled', handleAppInstalled)
 
     return () => {
+      window.clearTimeout(initTimer)
       window.removeEventListener('beforeinstallprompt', handlePrompt)
       window.removeEventListener('appinstalled', handleAppInstalled)
     }

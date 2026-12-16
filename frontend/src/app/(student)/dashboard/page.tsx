@@ -34,10 +34,13 @@ export default function Dashboard() {
   const [fetchingGrades, setFetchingGrades] = useState(true)
 
   useEffect(() => {
-    const hour = new Date().getHours()
-    if (hour < 12) setGreeting('Good morning')
-    else if (hour < 18) setGreeting('Good afternoon')
-    else setGreeting('Good evening')
+    const timer = window.setTimeout(() => {
+      const hour = new Date().getHours()
+      if (hour < 12) setGreeting('Good morning')
+      else if (hour < 18) setGreeting('Good afternoon')
+      else setGreeting('Good evening')
+    }, 0)
+    return () => window.clearTimeout(timer)
   }, [])
 
   useEffect(() => {
@@ -46,16 +49,21 @@ export default function Dashboard() {
       router.push('/login')
       return
     }
-    setFetchingGrades(true)
+    let active = true
     api.get('/content/grades')
-      .then(res => setGrades(res.data))
+      .then(res => {
+        if (active) setGrades(res.data)
+      })
       .catch(err => {
         console.error("Error fetching grades:", err)
-        setGrades([])
+        if (active) setGrades([])
       })
       .finally(() => {
-        setFetchingGrades(false)
+        if (active) setFetchingGrades(false)
       })
+    return () => {
+      active = false
+    }
   }, [user, loading, router])
 
   const gradeGradients = [
@@ -268,9 +276,14 @@ export default function Dashboard() {
           </div>
 
           {fetchingGrades ? (
-            <div className="text-center py-16 bg-white border border-[#E3E8ED] rounded-3xl">
-              <div className="animate-spin rounded-full h-8 w-8 border-3 border-[#25B8D9] border-t-transparent mx-auto mb-3"></div>
-              <p className="text-xs text-[#656D75] font-medium">Loading your assigned curriculum...</p>
+            <div className="text-center py-16 bg-white border border-[#E3E8ED] rounded-3xl flex flex-col items-center justify-center">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/graduation.svg"
+                alt="Loading"
+                className="w-16 h-16 object-contain animate-pulse mb-3"
+              />
+              <p className="text-xs text-[#656D75] font-medium animate-pulse">Loading your assigned curriculum...</p>
             </div>
           ) : grades.length === 0 ? (
             <div className="text-center py-16 px-6 bg-white border border-[#E3E8ED] rounded-3xl max-w-2xl mx-auto shadow-sm">

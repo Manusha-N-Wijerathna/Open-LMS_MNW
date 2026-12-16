@@ -39,7 +39,7 @@ export function ExamManagerStudio({ onNotify }: ExamManagerStudioProps) {
   const [showModal, setShowModal] = useState(false)
   const [editingId, setEditingId] = useState<number | null>(null)
   const [saving, setSaving] = useState(false)
-  const [currentTime, setCurrentTime] = useState(Date.now())
+  const [currentTime, setCurrentTime] = useState(() => Date.now())
 
   const [form, setForm] = useState({
     title: '',
@@ -69,7 +69,11 @@ export function ExamManagerStudio({ onNotify }: ExamManagerStudioProps) {
   }
 
   useEffect(() => {
-    fetchExams()
+    const timer = window.setTimeout(() => {
+      void fetchExams()
+    }, 0)
+    return () => window.clearTimeout(timer)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   const openCreateModal = () => {
@@ -140,8 +144,11 @@ export function ExamManagerStudio({ onNotify }: ExamManagerStudioProps) {
       }
       setShowModal(false)
       await fetchExams()
-    } catch (err: any) {
-      onNotify?.(err?.response?.data?.detail || 'Failed to save exam schedule', 'error')
+    } catch (err: unknown) {
+      const message =
+        (err as { response?: { data?: { detail?: string } } })?.response?.data?.detail ||
+        'Failed to save exam schedule'
+      onNotify?.(message, 'error')
     } finally {
       setSaving(false)
     }

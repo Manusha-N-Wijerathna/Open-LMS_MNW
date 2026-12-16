@@ -63,11 +63,12 @@ export default function ProfilePage() {
   }, [user, loading, router])
 
   useEffect(() => {
-    if (profile?.full_name) {
-      setFullName(profile.full_name)
-    } else if (user?.email) {
-      setFullName(user.email.split('@')[0])
-    }
+    const nextName = profile?.full_name || user?.email?.split('@')[0]
+    if (!nextName) return
+    const timer = window.setTimeout(() => {
+      setFullName(nextName)
+    }, 0)
+    return () => window.clearTimeout(timer)
   }, [profile, user])
 
   useEffect(() => {
