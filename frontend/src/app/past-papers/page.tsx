@@ -81,7 +81,10 @@ export default function PublicPastPapersPage() {
   ])
 
   useEffect(() => {
-    fetchPapers()
+    const timer = window.setTimeout(() => {
+      void fetchPapers()
+    }, 0)
+    return () => window.clearTimeout(timer)
   }, [fetchPapers])
 
   const activeFilterCount = [

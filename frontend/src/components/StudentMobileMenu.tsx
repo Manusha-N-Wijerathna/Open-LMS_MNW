@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState, useEffect } from 'react'
+import React, { useState } from 'react'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { useAuthStore } from '@/store/authStore'
@@ -17,12 +17,14 @@ export function StudentMobileMenu() {
   const [isOpen, setIsOpen] = useState(false)
   const { user, profile, signOut } = useAuthStore()
   const pathname = usePathname()
+  const [prevPathname, setPrevPathname] = useState(pathname)
   const router = useRouter()
 
-  // Close menu on route change
-  useEffect(() => {
+  // Close menu on route change without triggering cascading effect renders
+  if (pathname !== prevPathname) {
+    setPrevPathname(pathname)
     setIsOpen(false)
-  }, [pathname])
+  }
 
   // If user is not logged in, don't show the student floating menu
   if (!user) return null

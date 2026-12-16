@@ -1,5 +1,5 @@
 // ICT for Future LMS - Progressive Web App Service Worker
-const CACHE_VERSION = 'v1.0.1';
+const CACHE_VERSION = 'v1.0.2';
 const CACHE_NAME = `ict-future-lms-${CACHE_VERSION}`;
 const OFFLINE_URL = '/offline.html';
 
@@ -7,6 +7,8 @@ const PRECACHE_ASSETS = [
   '/',
   '/offline.html',
   '/manifest.json',
+  '/graduation.svg',
+  '/background-polygon.svg',
   '/icons/icon-72x72.png',
   '/icons/icon-96x96.png',
   '/icons/icon-128x128.png',

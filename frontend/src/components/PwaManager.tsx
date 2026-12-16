@@ -53,18 +53,27 @@ export function PwaManager() {
       window.matchMedia('(display-mode: standalone)').matches ||
       (window.navigator as unknown as { standalone?: boolean }).standalone === true
 
-    setIsStandalone(isStandaloneMode)
-
-    if (isStandaloneMode) {
-      return // Already in app mode, no need to show install banner
-    }
-
-    // Detect OS / Device
     const userAgent = window.navigator.userAgent.toLowerCase()
     const iosDevice = /iphone|ipad|ipod/.test(userAgent)
     const mobileDevice = /android|iphone|ipad|ipod|mobile/.test(userAgent)
-    setIsIos(iosDevice)
-    setIsMobile(mobileDevice)
+
+    const initTimer = window.setTimeout(() => {
+      setIsStandalone(isStandaloneMode)
+      if (!isStandaloneMode) {
+        setIsIos(iosDevice)
+        setIsMobile(mobileDevice)
+        if (iosDevice) {
+          const dismissedUntil = localStorage.getItem('pwa_prompt_dismissed_until')
+          if (!dismissedUntil || Date.now() > parseInt(dismissedUntil, 10)) {
+            setShowBanner(true)
+          }
+        }
+      }
+    }, 0)
+
+    if (isStandaloneMode) {
+      return () => window.clearTimeout(initTimer) // Already in app mode, no need to show install banner
+    }
 
     // Register service worker in production/browser
     if ('serviceWorker' in navigator) {
@@ -115,20 +124,13 @@ export function PwaManager() {
     window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt)
     window.addEventListener('appinstalled', handleAppInstalled)
 
-    // For iOS users who haven't installed it
-    if (iosDevice && !isStandaloneMode) {
-      const dismissedUntil = localStorage.getItem('pwa_prompt_dismissed_until')
-      if (!dismissedUntil || Date.now() > parseInt(dismissedUntil, 10)) {
-        setShowBanner(true)
-      }
-    }
-
     const handleTriggerInstall = () => {
       handleInstallClick()
     }
     window.addEventListener('open-pwa-install', handleTriggerInstall)
 
     return () => {
+      window.clearTimeout(initTimer)
       window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt)
       window.removeEventListener('appinstalled', handleAppInstalled)
       window.removeEventListener('open-pwa-install', handleTriggerInstall)

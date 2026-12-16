@@ -84,7 +84,10 @@ export function PastPapersStudio({ embedded = false, onNotify }: PastPapersStudi
   }, [page, limit, search, selectedExamType, selectedMedium, selectedStatus, onNotify])
 
   useEffect(() => {
-    fetchPapers()
+    const timer = window.setTimeout(() => {
+      void fetchPapers()
+    }, 0)
+    return () => window.clearTimeout(timer)
   }, [fetchPapers])
 
   // Toggle publish status

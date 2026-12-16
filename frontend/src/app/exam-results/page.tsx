@@ -221,24 +221,18 @@ export default function ExamResultsHubPage() {
           </div>
         )}
 
-        {/* Loading Skeleton */}
+        {/* Loading Animation */}
         {loading && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {[1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
-              <div
-                key={i}
-                className="rounded-2xl p-6 bg-white border border-[#E3E8ED] animate-pulse space-y-4 shadow-sm"
-              >
-                <div className="w-12 h-12 rounded-xl bg-[#E3E8ED]" />
-                <div className="h-5 bg-[#E3E8ED] rounded w-3/4" />
-                <div className="h-4 bg-[#E3E8ED] rounded w-1/2" />
-                <div className="flex gap-1.5 pt-2">
-                  <div className="h-5 bg-[#E3E8ED] rounded-full w-16" />
-                  <div className="h-5 bg-[#E3E8ED] rounded-full w-16" />
-                </div>
-                <div className="h-9 bg-[#E3E8ED] rounded-xl mt-4" />
-              </div>
-            ))}
+          <div className="py-20 flex flex-col items-center justify-center space-y-4">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/graduation.svg"
+              alt="Loading"
+              className="w-20 h-20 object-contain animate-pulse"
+            />
+            <p className="text-xs sm:text-sm font-semibold text-[#112A45] animate-pulse">
+              Loading examination grades...
+            </p>
           </div>
         )}
 

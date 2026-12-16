@@ -62,7 +62,7 @@ export function ExamCountdownSection() {
   const [exams, setExams] = useState<Exam[]>([])
   const [selectedExamId, setSelectedExamId] = useState<number | null>(null)
   const [loading, setLoading] = useState(true)
-  const [currentTime, setCurrentTime] = useState<number>(Date.now())
+  const [currentTime, setCurrentTime] = useState<number>(() => Date.now())
   const [touchStartX, setTouchStartX] = useState<number | null>(null)
 
   // Fetch active exams from API

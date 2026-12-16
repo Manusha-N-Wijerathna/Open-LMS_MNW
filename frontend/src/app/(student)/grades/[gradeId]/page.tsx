@@ -48,6 +48,18 @@ export default function GradePage() {
   const [brokenImages, setBrokenImages] = useState<Record<number, boolean>>({})
   const [accessDenied, setAccessDenied] = useState(false)
 
+  const selectUnit = async (unit: Unit) => {
+    setSelectedUnit(unit)
+    setLoadingLessons(true)
+    try {
+      const res = await api.get(`/content/units/${unit.id}/lessons`)
+      setLessons(res.data)
+    } catch {
+      setLessons([])
+    }
+    setLoadingLessons(false)
+  }
+
   useEffect(() => {
     if (loading) return
     if (!user) {
@@ -59,8 +71,8 @@ export default function GradePage() {
       const assignedIds = getAssignedGradeIds(profile)
       const currentGradeNum = parseInt(gradeId, 10)
       if (!assignedIds.includes(currentGradeNum)) {
-        setAccessDenied(true)
-        return
+        const timer = window.setTimeout(() => setAccessDenied(true), 0)
+        return () => window.clearTimeout(timer)
       }
     }
 
@@ -83,19 +95,7 @@ export default function GradePage() {
       )
       if (currentGrade) setGradeName(currentGrade.name)
     }).catch(() => {})
-  }, [user, gradeId, loading, router])
-
-  const selectUnit = async (unit: Unit) => {
-    setSelectedUnit(unit)
-    setLoadingLessons(true)
-    try {
-      const res = await api.get(`/content/units/${unit.id}/lessons`)
-      setLessons(res.data)
-    } catch {
-      setLessons([])
-    }
-    setLoadingLessons(false)
-  }
+  }, [user, profile, gradeId, loading, router])
 
   if (loading) {
     if (accessDenied) {
@@ -370,9 +370,14 @@ export default function GradePage() {
 
           {/* Lessons Grid or Loading states */}
           {loadingLessons ? (
-            <div className="flex items-center gap-3 py-12 text-[#656D75]">
-              <div className="animate-spin rounded-full h-5 w-5 border-2 border-[#25B8D9] border-t-transparent"></div>
-              <span className="text-sm font-medium">Loading lessons...</span>
+            <div className="flex flex-col items-center justify-center gap-3 py-12 text-[#656D75]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/graduation.svg"
+                alt="Loading"
+                className="w-14 h-14 object-contain animate-pulse"
+              />
+              <span className="text-sm font-medium animate-pulse">Loading lessons...</span>
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
