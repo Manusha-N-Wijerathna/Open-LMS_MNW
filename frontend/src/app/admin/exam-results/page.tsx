@@ -12,15 +12,20 @@ export default function AdminExamResultsRedirectPage() {
   }, [router])
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex">
+    <div className="min-h-screen bg-[#F4F7FA] text-[#112A45] flex">
       <AdminSidebar
         activeTab="exam-results"
         isOpen={true}
         onClose={() => {}}
       />
       <div className="flex-1 flex flex-col items-center justify-center p-8">
-        <div className="w-12 h-12 rounded-full border-4 border-indigo-500/20 border-t-indigo-500 animate-spin" />
-        <p className="mt-4 text-sm text-slate-400 font-medium tracking-wide animate-pulse">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/graduation.svg"
+          alt="Loading"
+          className="w-24 h-24 object-contain animate-pulse"
+        />
+        <p className="mt-4 text-sm text-[#112A45] font-bold tracking-wide animate-pulse">
           Opening Exam Results Studio in Admin Dashboard...
         </p>
       </div>

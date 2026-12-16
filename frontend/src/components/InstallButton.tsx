@@ -88,11 +88,11 @@ export function InstallButton({
   
   let variantStyles = ""
   if (variant === 'solid') {
-    variantStyles = "px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-indigo-500 to-violet-600 hover:from-indigo-600 hover:to-violet-700 text-white text-xs shadow-md shadow-indigo-500/20 hover:scale-[1.02] active:scale-[0.98]"
+    variantStyles = "px-3.5 py-1.5 rounded-xl bg-[#112A45] hover:bg-[#1a3d63] text-white text-xs shadow-md shadow-[#112A45]/20 hover:scale-[1.02] active:scale-[0.98]"
   } else if (variant === 'outline') {
-    variantStyles = "px-3.5 py-1.5 rounded-xl border border-indigo-500/30 hover:border-indigo-500/60 bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 text-xs hover:bg-indigo-500/20"
+    variantStyles = "px-3.5 py-1.5 rounded-xl border border-[#25B8D9]/40 hover:border-[#25B8D9] bg-[#25B8D9]/10 text-[#112A45] text-xs hover:bg-[#25B8D9]/20"
   } else {
-    variantStyles = "px-3 py-1.5 rounded-lg text-xs text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/10"
+    variantStyles = "px-3 py-1.5 rounded-lg text-xs text-[#112A45] hover:bg-[#E3E8ED]"
   }
 
   return (
@@ -108,57 +108,57 @@ export function InstallButton({
 
       {/* iOS Safari Modal */}
       {showIosModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-in fade-in duration-200">
-          <div className="w-full max-w-sm rounded-2xl bg-slate-900 border border-slate-700 p-6 text-white shadow-2xl relative text-left">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#112A45]/50 backdrop-blur-sm p-4 animate-in fade-in duration-200">
+          <div className="w-full max-w-sm rounded-2xl bg-white border border-[#E3E8ED] p-6 text-[#112A45] shadow-2xl relative text-left">
             <button
               onClick={() => setShowIosModal(false)}
-              className="absolute top-4 right-4 text-slate-400 hover:text-white p-1 rounded-lg hover:bg-white/10"
+              className="absolute top-4 right-4 text-[#656D75] hover:text-[#112A45] p-1 rounded-lg hover:bg-[#E3E8ED]/60"
               aria-label="Close"
             >
               <X className="w-5 h-5" />
             </button>
 
-            <div className="w-10 h-10 rounded-xl bg-indigo-600/30 border border-indigo-500/40 flex items-center justify-center mb-3.5 text-indigo-400">
+            <div className="w-10 h-10 rounded-xl bg-[#25B8D9]/15 border border-[#25B8D9]/30 flex items-center justify-center mb-3.5 text-[#25B8D9]">
               <Smartphone className="w-5 h-5" />
             </div>
 
-            <h3 className="text-base font-bold text-white mb-1.5">
+            <h3 className="text-base font-bold text-[#112A45] mb-1.5">
               Install on iOS
             </h3>
-            <p className="text-xs text-slate-300 mb-4 leading-relaxed">
+            <p className="text-xs text-[#656D75] mb-4 leading-relaxed">
               Install this app directly to your home screen:
             </p>
 
-            <ol className="space-y-3 text-xs text-slate-200">
+            <ol className="space-y-3 text-xs text-[#112A45]">
               <li className="flex items-center gap-2.5">
-                <span className="flex-shrink-0 w-5 h-5 rounded-full bg-indigo-600/40 text-indigo-300 font-bold flex items-center justify-center text-[10px]">
+                <span className="flex-shrink-0 w-5 h-5 rounded-full bg-[#25B8D9]/15 text-[#112A45] font-bold flex items-center justify-center text-[10px]">
                   1
                 </span>
                 <span>
-                  Tap Safari&apos;s <strong className="text-white">Share</strong> button (<Share2 className="w-3 h-3 inline mx-0.5 text-cyan-400" />).
+                  Tap Safari&apos;s <strong className="text-[#112A45]">Share</strong> button (<Share2 className="w-3 h-3 inline mx-0.5 text-[#25B8D9]" />).
                 </span>
               </li>
               <li className="flex items-center gap-2.5">
-                <span className="flex-shrink-0 w-5 h-5 rounded-full bg-indigo-600/40 text-indigo-300 font-bold flex items-center justify-center text-[10px]">
+                <span className="flex-shrink-0 w-5 h-5 rounded-full bg-[#25B8D9]/15 text-[#112A45] font-bold flex items-center justify-center text-[10px]">
                   2
                 </span>
                 <span>
-                  Select <strong className="text-white">Add to Home Screen</strong> (<PlusSquare className="w-3 h-3 inline mx-0.5 text-cyan-400" />).
+                  Select <strong className="text-[#112A45]">Add to Home Screen</strong> (<PlusSquare className="w-3 h-3 inline mx-0.5 text-[#25B8D9]" />).
                 </span>
               </li>
               <li className="flex items-center gap-2.5">
-                <span className="flex-shrink-0 w-5 h-5 rounded-full bg-indigo-600/40 text-indigo-300 font-bold flex items-center justify-center text-[10px]">
+                <span className="flex-shrink-0 w-5 h-5 rounded-full bg-[#25B8D9]/15 text-[#112A45] font-bold flex items-center justify-center text-[10px]">
                   3
                 </span>
                 <span>
-                  Tap <strong className="text-white">Add</strong> in the top right.
+                  Tap <strong className="text-[#112A45]">Add</strong> in the top right.
                 </span>
               </li>
             </ol>
 
             <button
               onClick={() => setShowIosModal(false)}
-              className="mt-5 w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs transition-colors"
+              className="mt-5 w-full py-2.5 rounded-xl bg-[#112A45] hover:bg-[#1a3d63] text-white font-semibold text-xs transition-colors"
             >
               Close
             </button>

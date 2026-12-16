@@ -71,33 +71,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Android / Windows / Browser Theming */}
         <meta name="application-name" content="ICT Future LMS" />
         <meta name="mobile-web-app-capable" content="yes" />
-        <meta name="theme-color" content="#4f46e5" media="(prefers-color-scheme: light)" />
-        <meta name="theme-color" content="#090d16" media="(prefers-color-scheme: dark)" />
-        <meta name="msapplication-TileColor" content="#4f46e5" />
+        <meta name="theme-color" content="#112A45" />
+        <meta name="msapplication-TileColor" content="#112A45" />
         <meta name="msapplication-TileImage" content="/icons/icon-144x144.png" />
 
         {/* Favicons */}
         <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png" />
         <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png" />
-
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              try {
-                const saved = localStorage.getItem('lms_theme');
-                if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-                  document.documentElement.classList.add('dark');
-                } else if (saved === 'light') {
-                  document.documentElement.classList.remove('dark');
-                } else {
-                  document.documentElement.classList.add('dark');
-                }
-              } catch (e) {}
-            `,
-          }}
-        />
       </head>
-      <body className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 antialiased selection:bg-indigo-500 selection:text-white">
+      <body className="min-h-screen bg-[#F4F7FA] text-[#112A45] antialiased selection:bg-[#25B8D9] selection:text-white">
         <ThemeProvider>
           <InitialLoadingScreen />
           <TechAnimatedBackground />

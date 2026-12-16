@@ -5,7 +5,6 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import api from '@/lib/api'
 import { useAuthStore } from '@/store/authStore'
-import { ThemeToggle } from '@/components/ThemeToggle'
 import { GradeHubCardData } from '@/lib/types/exam-result'
 import {
   GraduationCap,
@@ -80,31 +79,29 @@ export default function ExamResultsHubPage() {
   )
 
   const gradeGradients = [
-    'from-indigo-600 via-indigo-500 to-blue-600 shadow-indigo-500/20 group-hover:shadow-indigo-500/40',
-    'from-violet-600 via-purple-500 to-pink-600 shadow-purple-500/20 group-hover:shadow-purple-500/40',
-    'from-emerald-600 via-teal-500 to-cyan-600 shadow-emerald-500/20 group-hover:shadow-emerald-500/40',
-    'from-amber-600 via-orange-500 to-red-600 shadow-amber-500/20 group-hover:shadow-amber-500/40',
-    'from-blue-600 via-cyan-500 to-indigo-600 shadow-blue-500/20 group-hover:shadow-blue-500/40',
-    'from-rose-600 via-pink-500 to-violet-600 shadow-rose-500/20 group-hover:shadow-rose-500/40',
+    'from-[#112A45] to-[#25B8D9] shadow-[#25B8D9]/20 group-hover:shadow-[#25B8D9]/40',
+    'from-[#25B8D9] to-[#112A45] shadow-[#112A45]/20 group-hover:shadow-[#112A45]/35',
+    'from-[#112A45] to-[#1a3d63] shadow-[#112A45]/20 group-hover:shadow-[#25B8D9]/30',
+    'from-[#25B8D9] to-[#1fa3c2] shadow-[#25B8D9]/20 group-hover:shadow-[#25B8D9]/40',
   ]
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col font-sans selection:bg-indigo-500 selection:text-white transition-colors duration-300">
+    <div className="min-h-screen bg-[#F4F7FA] text-[#112A45] flex flex-col font-sans selection:bg-[#25B8D9] selection:text-white transition-colors duration-300">
       
       {/* Top Navigation Header */}
-      <header className="sticky top-0 z-40 bg-white/85 dark:bg-slate-900/85 backdrop-blur-xl border-b border-slate-200/80 dark:border-white/10 transition-all">
+      <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-xl border-b border-[#E3E8ED] transition-all">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           
           {/* Logo & Brand */}
           <Link href="/" className="flex items-center gap-3 group">
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-500 via-indigo-600 to-violet-600 flex items-center justify-center text-white shadow-lg shadow-indigo-500/25 group-hover:scale-105 transition-transform duration-300">
+            <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#112A45] to-[#25B8D9] flex items-center justify-center text-white shadow-lg shadow-[#25B8D9]/20 group-hover:scale-105 transition-transform duration-300">
               <GraduationCap className="w-5 h-5" />
             </div>
             <div className="flex flex-col">
-              <span className="font-extrabold text-base sm:text-lg bg-gradient-to-r from-indigo-600 via-violet-600 to-cyan-500 dark:from-white dark:via-indigo-200 dark:to-cyan-400 bg-clip-text text-transparent tracking-tight">
+              <span className="font-extrabold text-base sm:text-lg bg-gradient-to-r from-[#112A45] to-[#25B8D9] bg-clip-text text-transparent tracking-tight">
                 #ict_for_future
               </span>
-              <span className="text-[10px] uppercase font-bold tracking-widest text-slate-500 dark:text-slate-400 -mt-0.5">
+              <span className="text-[10px] uppercase font-bold tracking-widest text-[#656D75] -mt-0.5">
                 Exam Results Portal
               </span>
             </div>
@@ -114,22 +111,20 @@ export default function ExamResultsHubPage() {
           <div className="flex items-center gap-3 sm:gap-4">
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-[#656D75] hover:text-[#112A45] hover:bg-[#E3E8ED]/60 transition"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">Back to LMS</span>
               <span className="sm:hidden">Home</span>
             </Link>
 
-            <ThemeToggle />
-
             {/* Profile link if authenticated */}
             {user && (
               <Link
                 href="/dashboard"
-                className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800/60 text-indigo-700 dark:text-indigo-300 text-xs font-semibold hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition"
+                className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#25B8D9]/15 border border-[#25B8D9]/30 text-[#112A45] text-xs font-semibold hover:bg-[#25B8D9]/25 transition"
               >
-                <div className="w-5 h-5 rounded-full bg-indigo-600 text-white flex items-center justify-center text-[10px] font-bold">
+                <div className="w-5 h-5 rounded-full bg-[#112A45] text-white flex items-center justify-center text-[10px] font-bold">
                   {(profile?.full_name || user.email || 'S')[0].toUpperCase()}
                 </div>
                 <span className="hidden md:inline truncate max-w-[120px]">
@@ -145,20 +140,20 @@ export default function ExamResultsHubPage() {
       <main className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 w-full space-y-10">
         
         {/* Hero Banner Section */}
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-900/10 via-violet-900/5 to-cyan-900/10 dark:from-indigo-950/50 dark:via-slate-900/60 dark:to-violet-950/40 border border-slate-200 dark:border-white/10 p-6 sm:p-10 shadow-xl">
+        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-white via-[#E3E8ED]/40 to-[#25B8D9]/10 border border-[#E3E8ED] p-6 sm:p-10 shadow-xl shadow-[#112A45]/5">
           {/* Ambient Blur Orbs */}
-          <div className="absolute top-0 right-0 w-80 h-80 bg-indigo-500/15 dark:bg-indigo-500/20 rounded-full blur-3xl pointer-events-none -z-10" />
-          <div className="absolute bottom-0 left-10 w-64 h-64 bg-cyan-500/10 dark:bg-cyan-500/15 rounded-full blur-3xl pointer-events-none -z-10" />
+          <div className="absolute top-0 right-0 w-80 h-80 bg-[#25B8D9]/15 rounded-full blur-3xl pointer-events-none -z-10" />
+          <div className="absolute bottom-0 left-10 w-64 h-64 bg-[#112A45]/5 rounded-full blur-3xl pointer-events-none -z-10" />
 
           <div className="max-w-3xl space-y-4">
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-slate-900 dark:text-white leading-[1.15]">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-[#112A45] leading-[1.15]">
               Student Examination <br className="hidden sm:block" />
-              <span className="bg-gradient-to-r from-indigo-600 via-violet-600 to-cyan-500 dark:from-indigo-400 dark:via-violet-400 dark:to-cyan-400 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-[#112A45] via-[#25B8D9] to-[#25B8D9] bg-clip-text text-transparent">
                 Results & Performance
               </span>
             </h1>
 
-            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+            <p className="text-sm sm:text-base text-[#656D75] leading-relaxed max-w-2xl">
               Access official published examination marks, subject grades, and term evaluation reports.
               Select any curriculum grade below to view results.
             </p>
@@ -166,19 +161,19 @@ export default function ExamResultsHubPage() {
             {/* Quick Search & Filter Bar */}
             <div className="pt-2 flex flex-col sm:flex-row gap-3 max-w-md">
               <div className="relative flex-1">
-                <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+                <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#656D75] pointer-events-none" />
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search by grade or term..."
-                  className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-white/10 text-xs sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 shadow-sm"
+                  className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-[#E3E8ED] text-xs sm:text-sm text-[#112A45] placeholder:text-[#656D75]/70 focus:outline-none focus:ring-2 focus:ring-[#25B8D9]/35 focus:border-[#25B8D9] shadow-sm"
                 />
               </div>
               {searchQuery && (
                 <button
                   onClick={() => setSearchQuery('')}
-                  className="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-400 bg-slate-200/70 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10 transition"
+                  className="px-3.5 py-2 rounded-xl text-xs font-semibold text-[#112A45] bg-[#E3E8ED]/70 hover:bg-[#E3E8ED] transition"
                 >
                   Clear
                 </button>
@@ -190,11 +185,11 @@ export default function ExamResultsHubPage() {
         {/* Grades Grid Header */}
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
-              <Layers className="w-5 h-5 text-indigo-500" />
+            <h2 className="text-xl sm:text-2xl font-black text-[#112A45] tracking-tight flex items-center gap-2">
+              <Layers className="w-5 h-5 text-[#25B8D9]" />
               <span>Available Grade Hubs</span>
             </h2>
-            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+            <p className="text-xs sm:text-sm text-[#656D75] mt-0.5">
               Select your academic grade level to review evaluation reports.
             </p>
           </div>
@@ -202,7 +197,7 @@ export default function ExamResultsHubPage() {
           <button
             onClick={handleRefresh}
             disabled={loading}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#656D75] hover:text-[#112A45] p-2 rounded-lg hover:bg-[#E3E8ED]/60 transition"
             title="Refresh grades"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
@@ -212,7 +207,7 @@ export default function ExamResultsHubPage() {
 
         {/* Error State */}
         {error && (
-          <div className="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/20 text-rose-700 dark:text-rose-400 text-xs sm:text-sm flex items-center justify-between">
+          <div className="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/20 text-rose-700 text-xs sm:text-sm flex items-center justify-between">
             <div className="flex items-center gap-2">
               <AlertCircle className="w-4 h-4 shrink-0" />
               <span>{error}</span>
@@ -232,16 +227,16 @@ export default function ExamResultsHubPage() {
             {[1, 2, 3, 4, 5, 6, 7, 8].map((i) => (
               <div
                 key={i}
-                className="rounded-2xl p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/5 animate-pulse space-y-4 shadow-sm"
+                className="rounded-2xl p-6 bg-white border border-[#E3E8ED] animate-pulse space-y-4 shadow-sm"
               >
-                <div className="w-12 h-12 rounded-xl bg-slate-200 dark:bg-slate-800" />
-                <div className="h-5 bg-slate-200 dark:bg-slate-800 rounded w-3/4" />
-                <div className="h-4 bg-slate-200 dark:bg-slate-800 rounded w-1/2" />
+                <div className="w-12 h-12 rounded-xl bg-[#E3E8ED]" />
+                <div className="h-5 bg-[#E3E8ED] rounded w-3/4" />
+                <div className="h-4 bg-[#E3E8ED] rounded w-1/2" />
                 <div className="flex gap-1.5 pt-2">
-                  <div className="h-5 bg-slate-200 dark:bg-slate-800 rounded-full w-16" />
-                  <div className="h-5 bg-slate-200 dark:bg-slate-800 rounded-full w-16" />
+                  <div className="h-5 bg-[#E3E8ED] rounded-full w-16" />
+                  <div className="h-5 bg-[#E3E8ED] rounded-full w-16" />
                 </div>
-                <div className="h-9 bg-slate-200 dark:bg-slate-800 rounded-xl mt-4" />
+                <div className="h-9 bg-[#E3E8ED] rounded-xl mt-4" />
               </div>
             ))}
           </div>
@@ -258,10 +253,10 @@ export default function ExamResultsHubPage() {
                 <div
                   key={grade.id || grade.slug}
                   onClick={() => router.push(targetUrl)}
-                  className="group relative flex flex-col justify-between rounded-2xl sm:rounded-3xl p-6 bg-white dark:bg-slate-900/90 hover:bg-slate-50 dark:hover:bg-slate-900 border border-slate-200/90 dark:border-white/10 hover:border-indigo-500/40 dark:hover:border-indigo-500/40 shadow-lg shadow-slate-200/40 dark:shadow-none hover:shadow-2xl hover:shadow-indigo-500/10 transition-all duration-300 hover:-translate-y-1.5 cursor-pointer overflow-hidden"
+                  className="group relative flex flex-col justify-between rounded-2xl sm:rounded-3xl p-6 bg-white hover:bg-[#E3E8ED]/25 border border-[#E3E8ED] hover:border-[#25B8D9]/60 shadow-lg shadow-[#112A45]/5 hover:shadow-2xl hover:shadow-[#25B8D9]/10 transition-all duration-300 hover:-translate-y-1.5 cursor-pointer overflow-hidden"
                 >
                   {/* Subtle top card glow accent */}
-                  <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-indigo-500/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                  <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[#25B8D9] to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
 
                   <div>
                     {/* Top Header: Grade Icon & Year Pill */}
@@ -270,20 +265,20 @@ export default function ExamResultsHubPage() {
                         <GraduationCap className="w-6 h-6" />
                       </div>
 
-                      <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-white/5 border border-slate-200/60 dark:border-white/10 text-[11px] font-semibold text-slate-600 dark:text-slate-300">
-                        <Calendar className="w-3 h-3 text-indigo-500" />
+                      <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#E3E8ED]/60 border border-[#E3E8ED] text-[11px] font-semibold text-[#112A45]">
+                        <Calendar className="w-3 h-3 text-[#25B8D9]" />
                         <span>{grade.academic_year || 2026}</span>
                       </div>
                     </div>
 
                     {/* Grade Name */}
-                    <h3 className="text-lg sm:text-xl font-black text-slate-900 dark:text-white tracking-tight group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                    <h3 className="text-lg sm:text-xl font-black text-[#112A45] tracking-tight group-hover:text-[#25B8D9] transition-colors">
                       {grade.name}
                     </h3>
 
                     {/* Published status if user has results */}
                     {grade.has_results && (
-                      <div className="inline-flex items-center gap-1 mt-1 text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
+                      <div className="inline-flex items-center gap-1 mt-1 text-[11px] font-bold text-[#25B8D9]">
                         <CheckCircle2 className="w-3 h-3" />
                         <span>Your Results Available</span>
                       </div>
@@ -291,14 +286,14 @@ export default function ExamResultsHubPage() {
 
                     {/* Active Examination Terms */}
                     <div className="mt-4 space-y-1.5">
-                      <p className="text-[10px] uppercase font-bold tracking-wider text-slate-400 dark:text-slate-500">
+                      <p className="text-[10px] uppercase font-bold tracking-wider text-[#656D75]">
                         Active Terms:
                       </p>
                       <div className="flex flex-wrap gap-1.5">
                         {grade.active_terms.map((term, tIdx) => (
                           <span
                             key={tIdx}
-                            className="inline-flex items-center px-2 py-0.5 rounded-lg text-[10px] font-semibold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20"
+                            className="inline-flex items-center px-2 py-0.5 rounded-lg text-[10px] font-semibold bg-[#25B8D9]/15 text-[#112A45] border border-[#25B8D9]/30"
                           >
                             {term}
                           </span>
@@ -308,14 +303,14 @@ export default function ExamResultsHubPage() {
                   </div>
 
                   {/* Action Link Button */}
-                  <div className="mt-6 pt-4 border-t border-slate-100 dark:border-white/5">
+                  <div className="mt-6 pt-4 border-t border-[#E3E8ED]">
                     <Link
                       href={targetUrl}
                       onClick={(e) => e.stopPropagation()}
-                      className="w-full py-2.5 px-4 rounded-xl bg-slate-900 dark:bg-white/10 hover:bg-indigo-600 dark:hover:bg-indigo-600 text-white font-bold text-xs flex items-center justify-between transition-colors shadow-sm group/btn"
+                      className="w-full py-2.5 px-4 rounded-xl bg-[#112A45] hover:bg-[#1a3d63] text-white font-bold text-xs flex items-center justify-between transition-colors shadow-sm group/btn"
                     >
                       <span>View Grade Results</span>
-                      <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform" />
+                      <ArrowRight className="w-3.5 h-3.5 text-[#25B8D9] group-hover/btn:translate-x-1 transition-transform" />
                     </Link>
                   </div>
                 </div>
@@ -326,19 +321,19 @@ export default function ExamResultsHubPage() {
 
         {/* Empty Search Results */}
         {!loading && filteredGrades.length === 0 && (
-          <div className="rounded-3xl p-12 text-center bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 space-y-4 max-w-md mx-auto shadow-sm">
-            <div className="w-14 h-14 rounded-2xl bg-indigo-500/10 text-indigo-500 mx-auto flex items-center justify-center">
+          <div className="rounded-3xl p-12 text-center bg-white border border-[#E3E8ED] space-y-4 max-w-md mx-auto shadow-sm">
+            <div className="w-14 h-14 rounded-2xl bg-[#25B8D9]/15 text-[#25B8D9] mx-auto flex items-center justify-center">
               <Search className="w-7 h-7" />
             </div>
-            <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+            <h3 className="text-lg font-bold text-[#112A45]">
               No matching grades found
             </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
+            <p className="text-xs text-[#656D75]">
               We couldn&apos;t find any grades matching &ldquo;{searchQuery}&rdquo;. Try another keyword or reset the filter.
             </p>
             <button
               onClick={() => setSearchQuery('')}
-              className="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-500 transition shadow"
+              className="px-4 py-2 rounded-xl bg-[#112A45] text-white text-xs font-bold hover:bg-[#1a3d63] transition shadow"
             >
               Reset Search
             </button>
@@ -349,7 +344,7 @@ export default function ExamResultsHubPage() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-slate-200/80 dark:border-white/5 py-6 bg-white/60 dark:bg-slate-950/60 text-center text-xs text-slate-500 dark:text-slate-400">
+      <footer className="border-t border-[#E3E8ED] py-6 bg-white/80 text-center text-xs text-[#656D75]">
         <div className="max-w-7xl mx-auto px-4">
           <p>© {new Date().getFullYear()} #ict_for_future LMS Platform. All rights reserved.</p>
         </div>

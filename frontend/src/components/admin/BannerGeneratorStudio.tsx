@@ -579,18 +579,18 @@ export function BannerGeneratorStudio({
     return (
         <div className="space-y-6">
             {/* ── Top Header Banner with Live Actions ── */}
-            <div className="bg-white dark:bg-white/[0.02] border border-slate-200/80 dark:border-white/[0.05] rounded-2xl p-4 sm:p-6 backdrop-blur-xl shadow-sm dark:shadow-none flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div className="bg-white border border-[#E3E8ED] rounded-2xl p-4 sm:p-6 shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                 <div className="flex items-start sm:items-center gap-3.5">
-                    <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-cyan-500 via-blue-600 to-indigo-600 flex items-center justify-center text-white shadow-lg shadow-cyan-500/25 shrink-0">
+                    <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#112A45] to-[#25B8D9] flex items-center justify-center text-white shadow-lg shadow-[#25B8D9]/25 shrink-0">
                         <Radio className="w-6 h-6 animate-pulse" />
                     </div>
                     <div>
                         <div className="flex items-center gap-2">
-                            <h2 className="text-lg sm:text-xl font-black text-slate-900 dark:text-white tracking-tight">
+                            <h2 className="text-lg sm:text-xl font-black text-[#112A45] tracking-tight">
                                 Video Update & Announcement Studio
                             </h2>
                         </div>
-                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                        <p className="text-xs text-[#656D75] mt-0.5">
                             Generate beautiful high-res social media banners, scannable QR cards, and auto-formatted WhatsApp broadcast messages.
                         </p>
                     </div>
@@ -600,39 +600,39 @@ export function BannerGeneratorStudio({
                     {/* Randomize Preset Button */}
                     <button
                         onClick={handleRandomize}
-                        className="px-3 py-2 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 bg-slate-100 hover:bg-slate-200 dark:bg-white/[0.05] dark:hover:bg-white/[0.1] border border-slate-200 dark:border-white/5 transition flex items-center gap-1.5 cursor-pointer active:scale-95 shadow-sm"
+                        className="px-3 py-2 rounded-xl text-xs font-bold text-[#112A45] bg-[#F4F7FA] hover:bg-[#E3E8ED] border border-[#E3E8ED] transition flex items-center gap-1.5 cursor-pointer active:scale-95 shadow-sm"
                         title="Load sample content"
                     >
-                        <RefreshCw className="w-3.5 h-3.5 text-cyan-500" />
+                        <RefreshCw className="w-3.5 h-3.5 text-[#25B8D9]" />
                         <span className="hidden sm:inline">Randomize</span>
                     </button>
                 </div>
             </div>
 
             {/* ── Mobile View Segmented Tab Switcher (Visible only on <lg screens) ── */}
-            <div className="flex lg:hidden bg-slate-100 dark:bg-slate-900/60 p-1 rounded-xl border border-slate-200 dark:border-white/10">
+            <div className="flex lg:hidden bg-[#E3E8ED]/60 p-1 rounded-xl border border-[#E3E8ED]">
                 <button
                     onClick={() => setMobileTab('editor')}
                     className={`flex-1 py-2 text-xs font-bold rounded-lg transition flex items-center justify-center gap-2 ${
                         mobileTab === 'editor'
-                            ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm'
-                            : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
+                            ? 'bg-white text-[#112A45] shadow-sm'
+                            : 'text-[#656D75] hover:text-[#112A45]'
                     }`}
                 >
-                    <SlidersHorizontal className="w-3.5 h-3.5 text-cyan-500" />
+                    <SlidersHorizontal className="w-3.5 h-3.5 text-[#25B8D9]" />
                     <span>Editor Controls</span>
                 </button>
                 <button
                     onClick={() => setMobileTab('preview')}
                     className={`flex-1 py-2 text-xs font-bold rounded-lg transition flex items-center justify-center gap-2 ${
                         mobileTab === 'preview'
-                            ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm'
-                            : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
+                            ? 'bg-white text-[#112A45] shadow-sm'
+                            : 'text-[#656D75] hover:text-[#112A45]'
                     }`}
                 >
-                    <Eye className="w-3.5 h-3.5 text-cyan-500" />
+                    <Eye className="w-3.5 h-3.5 text-[#25B8D9]" />
                     <span>Live Preview & Share</span>
-                    <span className="w-2 h-2 rounded-full bg-cyan-400 animate-ping" />
+                    <span className="w-2 h-2 rounded-full bg-[#25B8D9] animate-ping" />
                 </button>
             </div>
 
@@ -641,22 +641,22 @@ export function BannerGeneratorStudio({
                 
                 {/* ──────────────── LEFT COLUMN: Form Configurator (5 cols) ──────────────── */}
                 <div className={`lg:col-span-5 space-y-5 ${mobileTab === 'preview' ? 'hidden lg:block' : 'block'}`}>
-                    <div className="bg-white dark:bg-slate-900/60 border border-slate-200/80 dark:border-white/10 rounded-2xl p-5 sm:p-6 backdrop-blur-xl shadow-sm dark:shadow-none space-y-5">
+                    <div className="bg-white border border-[#E3E8ED] rounded-2xl p-5 sm:p-6 shadow-sm space-y-5">
                         
                         {/* Section Header */}
-                        <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-white/5">
-                            <div className="flex items-center gap-2 font-bold text-slate-900 dark:text-white text-sm">
-                                <Palette className="w-4 h-4 text-cyan-500" />
+                        <div className="flex items-center justify-between pb-3 border-b border-[#E3E8ED]">
+                            <div className="flex items-center gap-2 font-bold text-[#112A45] text-sm">
+                                <Palette className="w-4 h-4 text-[#25B8D9]" />
                                 <span>Theme & Style Palette</span>
                             </div>
-                            <span className="text-[11px] font-mono text-cyan-500 font-semibold uppercase">
+                            <span className="text-[11px] font-mono text-[#25B8D9] font-semibold uppercase">
                                 {activeTheme.name}
                             </span>
                         </div>
 
                         {/* Theme Buttons */}
                         <div>
-                            <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">
+                            <label className="block text-[11px] font-bold uppercase tracking-wider text-[#656D75] mb-2.5">
                                 Select Visual Atmosphere
                             </label>
                             <div className="grid grid-cols-4 sm:grid-cols-7 lg:grid-cols-4 xl:grid-cols-7 gap-2">
@@ -670,13 +670,13 @@ export function BannerGeneratorStudio({
                                             onClick={() => setTheme(tKey)}
                                             className={`p-2 rounded-xl border flex flex-col items-center justify-center gap-1.5 transition-all group ${
                                                 isSelected
-                                                    ? 'border-cyan-500 bg-cyan-500/10 dark:bg-cyan-500/20 ring-2 ring-cyan-500/30 shadow-md'
-                                                    : 'border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-950/40 hover:border-slate-300 dark:hover:border-white/20'
+                                                    ? 'border-[#25B8D9] bg-[#25B8D9]/10 ring-2 ring-[#25B8D9]/30 shadow-md'
+                                                    : 'border-[#E3E8ED] bg-[#F4F7FA] hover:border-[#25B8D9]/50'
                                             }`}
                                             title={t.name}
                                         >
                                             <span className={`w-5 h-5 rounded-full bg-gradient-to-tr ${t.badge} block shadow-inner shrink-0 group-hover:scale-110 transition-transform`} />
-                                            <span className="text-[9px] font-bold text-slate-700 dark:text-slate-300 truncate w-full text-center">
+                                            <span className="text-[9px] font-bold text-[#112A45] truncate w-full text-center">
                                                 {t.name.split(' ')[0]}
                                             </span>
                                         </button>
@@ -689,9 +689,9 @@ export function BannerGeneratorStudio({
                         <div className="space-y-3.5 pt-1">
                             {/* Select LMS Recording Dropdown (Latest 3 Uploads) */}
                             <div>
-                                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5 flex items-center justify-between">
+                                <label className="block text-xs font-bold text-[#112A45] mb-1.5 flex items-center justify-between">
                                     <span className="flex items-center gap-1.5">
-                                        <Video className="w-3.5 h-3.5 text-cyan-500" />
+                                        <Video className="w-3.5 h-3.5 text-[#25B8D9]" />
                                         <span>Select LMS Recording (Latest 3 in Database)</span>
                                     </span>
                                     <button
@@ -701,7 +701,7 @@ export function BannerGeneratorStudio({
                                             notify('Synced latest recordings from database!', 'success')
                                         }}
                                         disabled={fetchingDb}
-                                        className="text-[10px] text-cyan-600 dark:text-cyan-400 hover:text-cyan-500 font-semibold flex items-center gap-1 cursor-pointer transition disabled:opacity-50"
+                                        className="text-[10px] text-[#25B8D9] hover:text-[#112A45] font-semibold flex items-center gap-1 cursor-pointer transition disabled:opacity-50"
                                         title="Fetch latest updates from database"
                                     >
                                         <RefreshCw className={`w-2.5 h-2.5 ${fetchingDb ? 'animate-spin' : ''}`} />
@@ -711,7 +711,7 @@ export function BannerGeneratorStudio({
                                 <select
                                     value={selectedRecordingId ?? ''}
                                     onChange={handleSelectLmsLesson}
-                                    className="w-full bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-white/10 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-cyan-500 cursor-pointer shadow-xs"
+                                    className="w-full bg-[#F4F7FA] border border-[#E3E8ED] rounded-xl px-3.5 py-2.5 text-xs font-semibold text-[#112A45] focus:outline-none focus:ring-2 focus:ring-[#25B8D9] cursor-pointer shadow-xs"
                                 >
                                     <option value="" disabled>
                                         📚 Choose from Latest 3 Uploads...
@@ -725,7 +725,7 @@ export function BannerGeneratorStudio({
                             </div>
 
                             <div>
-                                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                                <label className="block text-xs font-bold text-[#112A45] mb-1.5">
                                     Header Announcement Pill
                                 </label>
                                 <input
@@ -733,12 +733,12 @@ export function BannerGeneratorStudio({
                                     value={header}
                                     onChange={e => setHeader(e.target.value)}
                                     placeholder="e.g. 🎬 NEW RECORDING AVAILABLE"
-                                    className="w-full bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-white/10 rounded-xl px-3.5 py-2.5 text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500 transition"
+                                    className="w-full bg-[#F4F7FA] border border-[#E3E8ED] rounded-xl px-3.5 py-2.5 text-xs text-[#112A45] placeholder-[#656D75] focus:outline-none focus:ring-2 focus:ring-[#25B8D9] transition"
                                 />
                             </div>
 
                             <div>
-                                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                                <label className="block text-xs font-bold text-[#112A45] mb-1.5">
                                     Lesson Topic / Class Subject Title
                                 </label>
                                 <input
@@ -746,14 +746,14 @@ export function BannerGeneratorStudio({
                                     value={topic}
                                     onChange={e => setTopic(e.target.value)}
                                     placeholder="e.g. Python Data Structures & Algorithms - Session 04"
-                                    className="w-full bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-white/10 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500 transition"
+                                    className="w-full bg-[#F4F7FA] border border-[#E3E8ED] rounded-xl px-3.5 py-2.5 text-xs font-semibold text-[#112A45] placeholder-[#656D75] focus:outline-none focus:ring-2 focus:ring-[#25B8D9] transition"
                                 />
                             </div>
 
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 <div>
-                                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5 flex items-center gap-1">
-                                        <Calendar className="w-3 h-3 text-cyan-500" />
+                                    <label className="block text-xs font-bold text-[#112A45] mb-1.5 flex items-center gap-1">
+                                        <Calendar className="w-3 h-3 text-[#25B8D9]" />
                                         <span>Class Date / Time</span>
                                     </label>
                                     <input
@@ -761,13 +761,13 @@ export function BannerGeneratorStudio({
                                         value={date}
                                         onChange={e => setDate(e.target.value)}
                                         placeholder="October 14, 2026 | 7:00 PM"
-                                        className="w-full bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-white/10 rounded-xl px-3.5 py-2 text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500 transition"
+                                        className="w-full bg-[#F4F7FA] border border-[#E3E8ED] rounded-xl px-3.5 py-2 text-xs text-[#112A45] placeholder-[#656D75] focus:outline-none focus:ring-2 focus:ring-[#25B8D9] transition"
                                     />
                                 </div>
 
                                 <div>
-                                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5 flex items-center gap-1">
-                                        <LinkIcon className="w-3 h-3 text-cyan-500" />
+                                    <label className="block text-xs font-bold text-[#112A45] mb-1.5 flex items-center gap-1">
+                                        <LinkIcon className="w-3 h-3 text-[#25B8D9]" />
                                         <span>LMS Portal URL</span>
                                     </label>
                                     <input
@@ -775,7 +775,7 @@ export function BannerGeneratorStudio({
                                         value={lmsLink}
                                         onChange={e => setLmsLink(e.target.value)}
                                         placeholder="https://ictforfuturelms.vercel.app/"
-                                        className="w-full bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-white/10 rounded-xl px-3.5 py-2 text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500 transition font-mono"
+                                        className="w-full bg-[#F4F7FA] border border-[#E3E8ED] rounded-xl px-3.5 py-2 text-xs text-[#112A45] placeholder-[#656D75] focus:outline-none focus:ring-2 focus:ring-[#25B8D9] transition font-mono"
                                     />
                                 </div>
                             </div>
@@ -784,15 +784,15 @@ export function BannerGeneratorStudio({
                         {/* Instructions Builder */}
                         <div className="space-y-2 pt-1">
                             <div className="flex items-center justify-between">
-                                <label className="text-xs font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
-                                    <ListOrdered className="w-3.5 h-3.5 text-cyan-500" />
+                                <label className="text-xs font-bold text-[#112A45] flex items-center gap-1.5">
+                                    <ListOrdered className="w-3.5 h-3.5 text-[#25B8D9]" />
                                     <span>Numbered Steps to Watch ({instructions.length}/5)</span>
                                 </label>
                                 {instructions.length < 5 && (
                                     <button
                                         type="button"
                                         onClick={handleAddInstruction}
-                                        className="text-[11px] font-bold text-cyan-600 dark:text-cyan-400 hover:underline flex items-center gap-1 cursor-pointer"
+                                        className="text-[11px] font-bold text-[#25B8D9] hover:underline flex items-center gap-1 cursor-pointer"
                                     >
                                         <Plus className="w-3 h-3" />
                                         <span>Add Step</span>
@@ -803,7 +803,7 @@ export function BannerGeneratorStudio({
                             <div className="space-y-2">
                                 {instructions.map((step, idx) => (
                                     <div key={idx} className="flex items-center gap-2">
-                                        <span className="w-5 h-5 rounded-full bg-slate-200 dark:bg-white/10 flex items-center justify-center text-[10px] font-bold text-slate-600 dark:text-slate-300 shrink-0">
+                                        <span className="w-5 h-5 rounded-full bg-[#E3E8ED] flex items-center justify-center text-[10px] font-bold text-[#112A45] shrink-0">
                                             {idx + 1}
                                         </span>
                                         <input
@@ -811,12 +811,12 @@ export function BannerGeneratorStudio({
                                             value={step}
                                             onChange={e => handleUpdateInstruction(idx, e.target.value)}
                                             placeholder={`Step ${idx + 1} instructions...`}
-                                            className="flex-1 bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-white/10 rounded-xl px-3 py-1.5 text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500 transition"
+                                            className="flex-1 bg-[#F4F7FA] border border-[#E3E8ED] rounded-xl px-3 py-1.5 text-xs text-[#112A45] placeholder-[#656D75] focus:outline-none focus:ring-2 focus:ring-[#25B8D9] transition"
                                         />
                                         <button
                                             type="button"
                                             onClick={() => handleRemoveInstruction(idx)}
-                                            className="p-1.5 text-slate-400 hover:text-red-500 hover:bg-red-500/10 rounded-lg transition"
+                                            className="p-1.5 text-[#656D75] hover:text-red-500 hover:bg-red-50 rounded-lg transition"
                                             title="Remove step"
                                         >
                                             <Trash2 className="w-3.5 h-3.5" />
@@ -827,15 +827,15 @@ export function BannerGeneratorStudio({
                         </div>
 
                         {/* Badges & Tags Selector */}
-                        <div className="space-y-2 pt-1 border-t border-slate-100 dark:border-white/5">
-                            <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                        <div className="space-y-2 pt-1 border-t border-[#E3E8ED]">
+                            <label className="block text-[11px] font-bold uppercase tracking-wider text-[#656D75]">
                                 Banner Tag Badges & QR Code
                             </label>
                             <div className="grid grid-cols-2 gap-2 text-xs">
                                 <label className={`flex items-center gap-2 p-2.5 rounded-xl border cursor-pointer select-none transition ${
                                     tags.recording
-                                        ? 'border-red-500/40 bg-red-500/10 text-red-600 dark:text-red-400 font-semibold'
-                                        : 'border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-slate-950/40 text-slate-500'
+                                        ? 'border-red-300 bg-red-50 text-red-700 font-semibold'
+                                        : 'border-[#E3E8ED] bg-[#F4F7FA] text-[#656D75]'
                                 }`}>
                                     <input
                                         type="checkbox"
@@ -848,8 +848,8 @@ export function BannerGeneratorStudio({
 
                                 <label className={`flex items-center gap-2 p-2.5 rounded-xl border cursor-pointer select-none transition ${
                                     tags.important
-                                        ? 'border-amber-500/40 bg-amber-500/10 text-amber-600 dark:text-amber-400 font-semibold'
-                                        : 'border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-slate-950/40 text-slate-500'
+                                        ? 'border-amber-300 bg-amber-50 text-amber-700 font-semibold'
+                                        : 'border-[#E3E8ED] bg-[#F4F7FA] text-[#656D75]'
                                 }`}>
                                     <input
                                         type="checkbox"
@@ -862,28 +862,28 @@ export function BannerGeneratorStudio({
 
                                 <label className={`flex items-center gap-2 p-2.5 rounded-xl border cursor-pointer select-none transition ${
                                     tags.branding
-                                        ? 'border-cyan-500/40 bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 font-semibold'
-                                        : 'border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-slate-950/40 text-slate-500'
+                                        ? 'border-[#25B8D9] bg-[#25B8D9]/10 text-[#112A45] font-semibold'
+                                        : 'border-[#E3E8ED] bg-[#F4F7FA] text-[#656D75]'
                                 }`}>
                                     <input
                                         type="checkbox"
                                         checked={tags.branding}
                                         onChange={e => setTags(t => ({ ...t, branding: e.target.checked }))}
-                                        className="rounded text-cyan-500 focus:ring-0"
+                                        className="rounded text-[#25B8D9] focus:ring-0"
                                     />
                                     <span>🚀 ICT For Future</span>
                                 </label>
 
                                 <label className={`flex items-center gap-2 p-2.5 rounded-xl border cursor-pointer select-none transition ${
                                     tags.qr
-                                        ? 'border-indigo-500/40 bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 font-semibold'
-                                        : 'border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-slate-950/40 text-slate-500'
+                                        ? 'border-[#112A45] bg-[#112A45]/10 text-[#112A45] font-semibold'
+                                        : 'border-[#E3E8ED] bg-[#F4F7FA] text-[#656D75]'
                                 }`}>
                                     <input
                                         type="checkbox"
                                         checked={tags.qr}
                                         onChange={e => setTags(t => ({ ...t, qr: e.target.checked }))}
-                                        className="rounded text-indigo-500 focus:ring-0"
+                                        className="rounded text-[#112A45] focus:ring-0"
                                     />
                                     <span>📱 Dynamic QR Code</span>
                                 </label>
@@ -891,13 +891,13 @@ export function BannerGeneratorStudio({
                         </div>
 
                         {/* Quick Action Buttons on Desktop */}
-                        <div className="pt-3 border-t border-slate-100 dark:border-white/5 grid grid-cols-2 gap-3">
+                        <div className="pt-3 border-t border-[#E3E8ED] grid grid-cols-2 gap-3">
                             <button
                                 type="button"
                                 onClick={handleCopyText}
-                                className="py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/[0.05] dark:hover:bg-white/[0.1] border border-slate-200 dark:border-white/10 text-slate-800 dark:text-white font-bold text-xs flex items-center justify-center gap-2 transition active:scale-95 shadow-xs"
+                                className="py-2.5 px-4 rounded-xl bg-[#F4F7FA] hover:bg-[#E3E8ED] border border-[#E3E8ED] text-[#112A45] font-bold text-xs flex items-center justify-center gap-2 transition active:scale-95 shadow-xs"
                             >
-                                {copied ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5 text-cyan-500" />}
+                                {copied ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5 text-[#25B8D9]" />}
                                 <span>{copied ? 'Copied Text!' : 'Copy Text'}</span>
                             </button>
 
@@ -905,7 +905,7 @@ export function BannerGeneratorStudio({
                                 type="button"
                                 onClick={handleDownloadBanner}
                                 disabled={downloading}
-                                className="py-2.5 px-4 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-bold text-xs flex items-center justify-center gap-2 transition active:scale-95 shadow-md shadow-cyan-500/20 disabled:opacity-50"
+                                className="py-2.5 px-4 rounded-xl bg-[#112A45] hover:bg-[#1a3c61] text-white font-bold text-xs flex items-center justify-center gap-2 transition active:scale-95 shadow-md shadow-[#112A45]/20 disabled:opacity-50"
                             >
                                 {downloading ? (
                                     <>
@@ -927,13 +927,13 @@ export function BannerGeneratorStudio({
                 {/* ──────────────── RIGHT COLUMN: Live Banner Canvas Preview & Formatted Output (7 cols) ──────────────── */}
                 <div className={`lg:col-span-7 space-y-6 ${mobileTab === 'editor' ? 'hidden lg:block' : 'block'}`}>
                     
-                    <div className="bg-white dark:bg-slate-900/60 border border-slate-200/80 dark:border-white/10 rounded-2xl p-5 sm:p-6 backdrop-blur-xl shadow-sm dark:shadow-none space-y-5">
+                    <div className="bg-white border border-[#E3E8ED] rounded-2xl p-5 sm:p-6 shadow-sm space-y-5">
                         
                         {/* Header bar */}
-                        <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-white/5">
+                        <div className="flex items-center justify-between pb-3 border-b border-[#E3E8ED]">
                             <div className="flex items-center gap-2">
-                                <span className="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse" />
-                                <h3 className="font-bold text-slate-900 dark:text-white text-sm sm:text-base">
+                                <span className="w-2.5 h-2.5 rounded-full bg-[#25B8D9] animate-pulse" />
+                                <h3 className="font-bold text-[#112A45] text-sm sm:text-base">
                                     Live Banner Canvas Preview
                                 </h3>
                             </div>
@@ -1076,7 +1076,7 @@ export function BannerGeneratorStudio({
                                 type="button"
                                 onClick={handleDownloadBanner}
                                 disabled={downloading}
-                                className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-bold text-xs flex items-center justify-center gap-2 transition active:scale-95 shadow-md shadow-cyan-500/25 disabled:opacity-50"
+                                className="w-full py-3 px-4 rounded-xl bg-[#112A45] hover:bg-[#1a3c61] text-white font-bold text-xs flex items-center justify-center gap-2 transition active:scale-95 shadow-md shadow-[#112A45]/20 disabled:opacity-50"
                             >
                                 {downloading ? (
                                     <>
@@ -1103,9 +1103,9 @@ export function BannerGeneratorStudio({
                             <button
                                 type="button"
                                 onClick={handleCopyText}
-                                className="w-full py-3 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/[0.05] dark:hover:bg-white/[0.1] border border-slate-200 dark:border-white/10 text-slate-800 dark:text-white font-bold text-xs flex items-center justify-center gap-2 transition active:scale-95"
+                                className="w-full py-3 px-4 rounded-xl bg-[#F4F7FA] hover:bg-[#E3E8ED] border border-[#E3E8ED] text-[#112A45] font-bold text-xs flex items-center justify-center gap-2 transition active:scale-95"
                             >
-                                {copied ? <Check className="w-4 h-4 text-emerald-500" /> : <Copy className="w-4 h-4 text-cyan-500" />}
+                                {copied ? <Check className="w-4 h-4 text-emerald-500" /> : <Copy className="w-4 h-4 text-[#25B8D9]" />}
                                 <span>{copied ? 'Copied to Clipboard!' : 'Copy Formatted Text'}</span>
                             </button>
                         </div>
@@ -1113,20 +1113,20 @@ export function BannerGeneratorStudio({
                         {/* ──────────────── AUTO-FORMATTED TEXT PREVIEW BOX ──────────────── */}
                         <div className="pt-2">
                             <div className="flex items-center justify-between mb-1.5">
-                                <label className="text-xs font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
-                                    <Sparkles className="w-3.5 h-3.5 text-cyan-500" />
+                                <label className="text-xs font-bold text-[#112A45] flex items-center gap-1.5">
+                                    <Sparkles className="w-3.5 h-3.5 text-[#25B8D9]" />
                                     <span>Formatted Message (WhatsApp & Telegram Ready)</span>
                                 </label>
                                 <button
                                     type="button"
                                     onClick={handleCopyText}
-                                    className="text-[11px] font-bold text-cyan-600 dark:text-cyan-400 hover:underline flex items-center gap-1"
+                                    className="text-[11px] font-bold text-[#25B8D9] hover:underline flex items-center gap-1"
                                 >
                                     <Copy className="w-3 h-3" />
                                     <span>Copy</span>
                                 </button>
                             </div>
-                            <pre className="w-full bg-slate-50 dark:bg-slate-950 p-4 rounded-xl border border-slate-200 dark:border-white/10 text-xs font-mono text-slate-800 dark:text-slate-300 overflow-x-auto whitespace-pre-wrap leading-relaxed select-all">
+                            <pre className="w-full bg-[#F4F7FA] p-4 rounded-xl border border-[#E3E8ED] text-xs font-mono text-[#112A45] overflow-x-auto whitespace-pre-wrap leading-relaxed select-all">
                                 {generateFormattedMessage()}
                             </pre>
                         </div>

@@ -188,16 +188,16 @@ export function ExamManagerStudio({ onNotify }: ExamManagerStudioProps) {
     <div className="space-y-6">
       
       {/* Header Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-slate-900/60 border border-slate-200/80 dark:border-white/5 rounded-2xl p-6 shadow-sm">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white border border-[#E3E8ED] rounded-2xl p-6 shadow-sm">
         <div>
-          <div className="flex items-center gap-2 text-indigo-600 dark:text-indigo-400 text-xs font-bold uppercase tracking-wider">
-            <Radio className="w-3.5 h-3.5 text-indigo-500 animate-pulse" />
+          <div className="flex items-center gap-2 text-[#25B8D9] text-xs font-bold uppercase tracking-wider">
+            <Radio className="w-3.5 h-3.5 text-[#25B8D9] animate-pulse" />
             <span>Public Landing Page Countdown</span>
           </div>
-          <h2 className="text-2xl font-black text-slate-900 dark:text-white mt-1">
+          <h2 className="text-2xl font-black text-[#112A45] mt-1">
             Exam Countdown & Schedule Manager
           </h2>
-          <p className="text-slate-500 dark:text-slate-400 text-xs sm:text-sm mt-0.5">
+          <p className="text-[#656D75] text-xs sm:text-sm mt-0.5">
             Configure examination titles, target dates, and durations displayed on the homepage real-time counter.
           </p>
         </div>
@@ -205,14 +205,14 @@ export function ExamManagerStudio({ onNotify }: ExamManagerStudioProps) {
         <div className="flex items-center gap-3">
           <button
             onClick={fetchExams}
-            className="p-2.5 rounded-xl border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition"
+            className="p-2.5 rounded-xl border border-[#E3E8ED] hover:bg-[#F4F7FA] text-[#112A45] transition"
             title="Refresh list"
           >
             <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
           </button>
           <button
             onClick={openCreateModal}
-            className="inline-flex items-center gap-2 bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-lg shadow-indigo-500/25 transition active:scale-[0.98]"
+            className="inline-flex items-center gap-2 bg-[#112A45] hover:bg-[#1a3c61] text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-lg shadow-[#112A45]/20 transition active:scale-[0.98]"
           >
             <Plus className="w-4 h-4" />
             <span>Add New Exam</span>
@@ -222,22 +222,27 @@ export function ExamManagerStudio({ onNotify }: ExamManagerStudioProps) {
 
       {/* Exams Grid */}
       {loading ? (
-        <div className="flex items-center justify-center py-20 text-slate-500">
-          <div className="animate-spin rounded-full h-8 w-8 border-2 border-indigo-600 border-t-transparent mr-3" />
-          <span>Loading exam timers...</span>
+        <div className="flex flex-col items-center justify-center py-20 gap-3 text-[#112A45]">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/graduation.svg"
+            alt="Loading"
+            className="w-20 h-20 object-contain animate-pulse"
+          />
+          <span className="text-xs sm:text-sm font-bold animate-pulse">Loading exam timers...</span>
         </div>
       ) : exams.length === 0 ? (
-        <div className="text-center py-16 bg-white dark:bg-slate-900/40 border border-dashed border-slate-200 dark:border-white/10 rounded-2xl p-8">
-          <Calendar className="w-12 h-12 text-slate-400 mx-auto mb-3" />
-          <h3 className="font-bold text-slate-800 dark:text-slate-200 text-base mb-1">
+        <div className="text-center py-16 bg-white border border-dashed border-[#E3E8ED] rounded-2xl p-8">
+          <Calendar className="w-12 h-12 text-[#656D75] mx-auto mb-3" />
+          <h3 className="font-bold text-[#112A45] text-base mb-1">
             No Exam Timers Created Yet
           </h3>
-          <p className="text-slate-500 text-xs max-w-sm mx-auto mb-4">
+          <p className="text-[#656D75] text-xs max-w-sm mx-auto mb-4">
             Add your first examination countdown to display years, days, hours, minutes, and seconds on the student landing page.
           </p>
           <button
             onClick={openCreateModal}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-700 transition"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#112A45] text-white text-xs font-bold hover:bg-[#1a3c61] transition"
           >
             <Plus className="w-4 h-4" />
             <span>Create First Exam</span>
@@ -250,16 +255,16 @@ export function ExamManagerStudio({ onNotify }: ExamManagerStudioProps) {
             return (
               <div
                 key={exam.id}
-                className={`bg-white dark:bg-slate-900/70 border rounded-2xl p-5 shadow-sm transition-all flex flex-col justify-between gap-4 ${
+                className={`bg-white border rounded-2xl p-5 shadow-sm transition-all flex flex-col justify-between gap-4 ${
                   exam.is_active
-                    ? 'border-slate-200 dark:border-white/10 hover:border-indigo-500/40 hover:shadow-md'
-                    : 'border-slate-200/50 dark:border-white/5 opacity-65 bg-slate-50/50 dark:bg-slate-950/40'
+                    ? 'border-[#E3E8ED] hover:border-[#25B8D9]/50 hover:shadow-md'
+                    : 'border-[#E3E8ED]/60 opacity-65 bg-[#F4F7FA]'
                 }`}
               >
                 <div className="space-y-3">
                   {/* Top Badges */}
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
+                    <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#25B8D9]/10 text-[#112A45] border border-[#25B8D9]/25">
                       {exam.target_grade || 'All Classes'}
                     </span>
 
@@ -267,8 +272,8 @@ export function ExamManagerStudio({ onNotify }: ExamManagerStudioProps) {
                       onClick={() => handleToggleActive(exam)}
                       className={`text-[10px] font-bold px-2 py-0.5 rounded-full border transition ${
                         exam.is_active
-                          ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20'
-                          : 'bg-slate-200 dark:bg-slate-800 text-slate-500 border-slate-300 dark:border-slate-700'
+                          ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                          : 'bg-[#E3E8ED] text-[#656D75] border-[#E3E8ED]'
                       }`}
                     >
                       {exam.is_active ? 'Live on Landing Page' : 'Hidden'}
@@ -277,20 +282,20 @@ export function ExamManagerStudio({ onNotify }: ExamManagerStudioProps) {
 
                   {/* Title & Description */}
                   <div>
-                    <h3 className="font-extrabold text-base text-slate-900 dark:text-white leading-snug">
+                    <h3 className="font-extrabold text-base text-[#112A45] leading-snug">
                       {exam.title}
                     </h3>
                     {exam.description && (
-                      <p className="text-slate-500 dark:text-slate-400 text-xs mt-1 line-clamp-2">
+                      <p className="text-[#656D75] text-xs mt-1 line-clamp-2">
                         {exam.description}
                       </p>
                     )}
                   </div>
 
                   {/* Exam Date & Duration Details */}
-                  <div className="space-y-1.5 pt-2 border-t border-slate-100 dark:border-white/5 text-xs text-slate-600 dark:text-slate-300">
+                  <div className="space-y-1.5 pt-2 border-t border-[#E3E8ED] text-xs text-[#656D75]">
                     <div className="flex items-center gap-2">
-                      <Calendar className="w-3.5 h-3.5 text-indigo-500" />
+                      <Calendar className="w-3.5 h-3.5 text-[#25B8D9]" />
                       <span>{new Date(exam.exam_date).toLocaleString()}</span>
                     </div>
                     <div className="flex items-center gap-2">
@@ -300,28 +305,28 @@ export function ExamManagerStudio({ onNotify }: ExamManagerStudioProps) {
                   </div>
 
                   {/* Live Countdown Badge */}
-                  <div className="bg-slate-100 dark:bg-slate-950/80 rounded-xl p-3 border border-slate-200/80 dark:border-white/5 font-mono text-center">
-                    <span className="text-[10px] font-sans font-bold text-slate-400 uppercase tracking-widest block mb-0.5">
+                  <div className="bg-[#F4F7FA] rounded-xl p-3 border border-[#E3E8ED] font-mono text-center">
+                    <span className="text-[10px] font-sans font-bold text-[#656D75] uppercase tracking-widest block mb-0.5">
                       Live Countdown
                     </span>
-                    <span className="text-sm font-black text-indigo-600 dark:text-indigo-400 tracking-tight">
+                    <span className="text-sm font-black text-[#112A45] tracking-tight">
                       {countdownStr}
                     </span>
                   </div>
                 </div>
 
                 {/* Card Actions */}
-                <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-100 dark:border-white/5">
+                <div className="flex items-center justify-end gap-2 pt-3 border-t border-[#E3E8ED]">
                   <button
                     onClick={() => openEditModal(exam)}
-                    className="p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-indigo-600 transition"
+                    className="p-2 rounded-xl text-[#656D75] hover:bg-[#F4F7FA] hover:text-[#112A45] transition"
                     title="Edit Exam"
                   >
                     <Edit3 className="w-4 h-4" />
                   </button>
                   <button
                     onClick={() => handleDelete(exam.id, exam.title)}
-                    className="p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-red-50 dark:hover:bg-red-500/10 hover:text-red-600 transition"
+                    className="p-2 rounded-xl text-[#656D75] hover:bg-red-50 hover:text-red-600 transition"
                     title="Delete Exam"
                   >
                     <Trash2 className="w-4 h-4" />
@@ -335,15 +340,15 @@ export function ExamManagerStudio({ onNotify }: ExamManagerStudioProps) {
 
       {/* Create / Edit Modal */}
       {showModal && (
-        <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl space-y-6">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-white/5">
-              <h3 className="text-lg font-black text-slate-900 dark:text-white">
+        <div className="fixed inset-0 z-50 bg-[#112A45]/40 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white border border-[#E3E8ED] rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl space-y-6">
+            <div className="flex items-center justify-between pb-3 border-b border-[#E3E8ED]">
+              <h3 className="text-lg font-black text-[#112A45]">
                 {editingId ? 'Edit Exam Countdown' : 'Add New Exam Schedule'}
               </h3>
               <button
                 onClick={() => setShowModal(false)}
-                className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-1 rounded-lg"
+                className="text-[#656D75] hover:text-[#112A45] p-1 rounded-lg"
               >
                 ✕
               </button>
@@ -351,7 +356,7 @@ export function ExamManagerStudio({ onNotify }: ExamManagerStudioProps) {
 
             <form onSubmit={handleSave} className="space-y-4">
               <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-bold text-[#112A45] mb-1">
                   Exam Title *
                 </label>
                 <input
@@ -360,13 +365,13 @@ export function ExamManagerStudio({ onNotify }: ExamManagerStudioProps) {
                   placeholder="e.g. G.C.E. O/L Examination - ICT"
                   value={form.title}
                   onChange={e => setForm({ ...form, title: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#E3E8ED] bg-[#F4F7FA] text-[#112A45] text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#25B8D9]"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-bold text-[#112A45] mb-1">
                     Exam Date & Time *
                   </label>
                   <input
@@ -374,12 +379,12 @@ export function ExamManagerStudio({ onNotify }: ExamManagerStudioProps) {
                     required
                     value={form.exam_date}
                     onChange={e => setForm({ ...form, exam_date: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E3E8ED] bg-[#F4F7FA] text-[#112A45] text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#25B8D9]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-bold text-[#112A45] mb-1">
                     Duration *
                   </label>
                   <input
@@ -388,13 +393,13 @@ export function ExamManagerStudio({ onNotify }: ExamManagerStudioProps) {
                     placeholder="e.g. 3 Hours"
                     value={form.duration}
                     onChange={e => setForm({ ...form, duration: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#E3E8ED] bg-[#F4F7FA] text-[#112A45] text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#25B8D9]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-bold text-[#112A45] mb-1">
                   Target Grade / Class Level
                 </label>
                 <input
@@ -402,12 +407,12 @@ export function ExamManagerStudio({ onNotify }: ExamManagerStudioProps) {
                   placeholder="e.g. Grade 11 / O/L"
                   value={form.target_grade}
                   onChange={e => setForm({ ...form, target_grade: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#E3E8ED] bg-[#F4F7FA] text-[#112A45] text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#25B8D9]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-bold text-[#112A45] mb-1">
                   Instructions / Description (Optional)
                 </label>
                 <textarea
@@ -415,7 +420,7 @@ export function ExamManagerStudio({ onNotify }: ExamManagerStudioProps) {
                   placeholder="e.g. Bring scientific calculator and student admission card."
                   value={form.description}
                   onChange={e => setForm({ ...form, description: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#E3E8ED] bg-[#F4F7FA] text-[#112A45] text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#25B8D9] resize-none"
                 />
               </div>
 
@@ -425,25 +430,25 @@ export function ExamManagerStudio({ onNotify }: ExamManagerStudioProps) {
                   id="isActiveToggle"
                   checked={form.is_active}
                   onChange={e => setForm({ ...form, is_active: e.target.checked })}
-                  className="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 h-4 w-4"
+                  className="rounded border-[#E3E8ED] text-[#25B8D9] focus:ring-[#25B8D9] h-4 w-4"
                 />
-                <label htmlFor="isActiveToggle" className="text-xs font-semibold text-slate-700 dark:text-slate-300 cursor-pointer">
+                <label htmlFor="isActiveToggle" className="text-xs font-semibold text-[#112A45] cursor-pointer">
                   Display this countdown publicly on the landing page
                 </label>
               </div>
 
-              <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-200 dark:border-white/5">
+              <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#E3E8ED]">
                 <button
                   type="button"
                   onClick={() => setShowModal(false)}
-                  className="px-4 py-2 rounded-xl border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-300 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800"
+                  className="px-4 py-2 rounded-xl border border-[#E3E8ED] text-[#112A45] text-xs font-semibold hover:bg-[#F4F7FA]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-md shadow-indigo-500/25 transition disabled:opacity-50"
+                  className="px-5 py-2 rounded-xl bg-[#112A45] hover:bg-[#1a3c61] text-white text-xs font-bold shadow-md shadow-[#112A45]/20 transition disabled:opacity-50"
                 >
                   {saving ? 'Saving...' : editingId ? 'Update Exam' : 'Add Exam'}
                 </button>

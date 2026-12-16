@@ -143,18 +143,18 @@ export function PastPapersStudio({ embedded = false, onNotify }: PastPapersStudi
   return (
     <div className="space-y-6">
       {/* Studio Header Bar */}
-      <div className="bg-white dark:bg-white/[0.02] border border-slate-200/80 dark:border-white/[0.05] rounded-2xl p-4 sm:p-5 backdrop-blur-xl shadow-sm dark:shadow-none flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div className="bg-white border border-[#E3E8ED] rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-indigo-500 animate-pulse" />
-            <h2 className="text-base sm:text-lg font-black text-slate-900 dark:text-white">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#25B8D9] animate-pulse" />
+            <h2 className="text-base sm:text-lg font-black text-[#112A45]">
               Past Papers Management Studio
             </h2>
-            <span className="text-[10px] font-bold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20 px-2 py-0.5 rounded-full shrink-0">
+            <span className="text-[10px] font-bold bg-[#25B8D9]/10 text-[#112A45] border border-[#25B8D9]/25 px-2 py-0.5 rounded-full shrink-0">
               {total} Papers
             </span>
           </div>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+          <p className="text-xs text-[#656D75] mt-1">
             Publish, curate, and organize past papers with marking schemes and Google Drive storage.
           </p>
         </div>
@@ -164,7 +164,7 @@ export function PastPapersStudio({ embedded = false, onNotify }: PastPapersStudi
             href="/past-papers"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 bg-slate-100 hover:bg-slate-200 dark:bg-white/[0.05] dark:hover:bg-white/[0.1] border border-slate-200 dark:border-white/5 transition"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-[#112A45] hover:text-[#25B8D9] bg-[#F4F7FA] hover:bg-[#E3E8ED]/60 border border-[#E3E8ED] transition"
           >
             <Globe className="w-3.5 h-3.5" />
             <span>Public Library</span>
@@ -174,7 +174,7 @@ export function PastPapersStudio({ embedded = false, onNotify }: PastPapersStudi
           <button
             onClick={() => fetchPapers()}
             disabled={loading}
-            className="p-2 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-100 hover:bg-slate-200 dark:bg-white/[0.05] dark:hover:bg-white/[0.1] text-slate-600 dark:text-slate-300 transition cursor-pointer"
+            className="p-2 rounded-xl border border-[#E3E8ED] bg-[#F4F7FA] hover:bg-[#E3E8ED]/60 text-[#112A45] transition cursor-pointer"
             title="Refresh"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
@@ -182,7 +182,7 @@ export function PastPapersStudio({ embedded = false, onNotify }: PastPapersStudi
 
           <Link
             href="/admin/past-papers/new"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-indigo-600 to-violet-600 hover:brightness-110 shadow-md shadow-indigo-600/20 transition cursor-pointer active:scale-95"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-white bg-[#112A45] hover:bg-[#1a3c61] shadow-md shadow-[#112A45]/20 transition cursor-pointer active:scale-95"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Add New Paper</span>
@@ -192,7 +192,7 @@ export function PastPapersStudio({ embedded = false, onNotify }: PastPapersStudi
 
       {/* Error Alert */}
       {actionError && (
-        <div className="p-3 sm:p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-600 dark:text-red-400 flex items-center justify-between text-xs sm:text-sm gap-2">
+        <div className="p-3 sm:p-4 rounded-xl bg-red-50 border border-red-200 text-red-600 flex items-center justify-between text-xs sm:text-sm gap-2">
           <div className="flex items-center gap-2 min-w-0">
             <AlertTriangle className="w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0" />
             <span className="truncate">{actionError}</span>
@@ -208,45 +208,45 @@ export function PastPapersStudio({ embedded = false, onNotify }: PastPapersStudi
 
       {/* Stats Cards Row */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
-        <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-white/5 shadow-sm flex flex-col justify-between">
-          <p className="text-[11px] sm:text-xs font-medium text-slate-500 dark:text-slate-400">
+        <div className="p-4 rounded-2xl bg-white border border-[#E3E8ED] shadow-sm flex flex-col justify-between">
+          <p className="text-[11px] sm:text-xs font-medium text-[#656D75]">
             Total Archives
           </p>
-          <p className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white mt-1">
+          <p className="text-xl sm:text-2xl font-black text-[#112A45] mt-1">
             {total}
           </p>
         </div>
 
-        <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-white/5 shadow-sm flex flex-col justify-between">
-          <p className="text-[11px] sm:text-xs font-medium text-emerald-600 dark:text-emerald-400">
+        <div className="p-4 rounded-2xl bg-white border border-[#E3E8ED] shadow-sm flex flex-col justify-between">
+          <p className="text-[11px] sm:text-xs font-medium text-emerald-600">
             Live Published
           </p>
-          <p className="text-xl sm:text-2xl font-black text-emerald-600 dark:text-emerald-400 mt-1">
+          <p className="text-xl sm:text-2xl font-black text-emerald-600 mt-1">
             {publishedCount}
           </p>
         </div>
 
-        <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-white/5 shadow-sm flex flex-col justify-between">
-          <p className="text-[11px] sm:text-xs font-medium text-amber-600 dark:text-amber-400">
+        <div className="p-4 rounded-2xl bg-white border border-[#E3E8ED] shadow-sm flex flex-col justify-between">
+          <p className="text-[11px] sm:text-xs font-medium text-amber-600">
             Draft Archives
           </p>
-          <p className="text-xl sm:text-2xl font-black text-amber-600 dark:text-amber-400 mt-1">
+          <p className="text-xl sm:text-2xl font-black text-amber-600 mt-1">
             {draftCount}
           </p>
         </div>
 
-        <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-white/5 shadow-sm flex flex-col justify-between">
-          <p className="text-[11px] sm:text-xs font-medium text-indigo-600 dark:text-indigo-400">
+        <div className="p-4 rounded-2xl bg-white border border-[#E3E8ED] shadow-sm flex flex-col justify-between">
+          <p className="text-[11px] sm:text-xs font-medium text-[#25B8D9]">
             Storage Engine
           </p>
-          <p className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-2 font-mono">
+          <p className="text-[11px] sm:text-xs text-[#656D75] mt-2 font-mono">
             Google Drive PDF
           </p>
         </div>
       </div>
 
       {/* Quick Status Segmented Pills */}
-      <div className="flex items-center gap-1.5 p-1 rounded-2xl bg-slate-200/60 dark:bg-slate-800/60 w-full sm:w-fit overflow-x-auto scrollbar-none">
+      <div className="flex items-center gap-1.5 p-1 rounded-2xl bg-[#E3E8ED]/60 w-full sm:w-fit overflow-x-auto scrollbar-none">
         <button
           onClick={() => {
             setSelectedStatus('')
@@ -254,8 +254,8 @@ export function PastPapersStudio({ embedded = false, onNotify }: PastPapersStudi
           }}
           className={`flex-1 sm:flex-none px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition cursor-pointer ${
             selectedStatus === ''
-              ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm font-bold'
-              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+              ? 'bg-white text-[#112A45] shadow-sm font-bold'
+              : 'text-[#656D75] hover:text-[#112A45]'
           }`}
         >
           All Papers ({total})
@@ -267,8 +267,8 @@ export function PastPapersStudio({ embedded = false, onNotify }: PastPapersStudi
           }}
           className={`flex-1 sm:flex-none px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition flex items-center justify-center gap-1.5 cursor-pointer ${
             selectedStatus === 'true'
-              ? 'bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-sm font-bold'
-              : 'text-slate-600 dark:text-slate-400 hover:text-emerald-600 dark:hover:text-emerald-400'
+              ? 'bg-white text-emerald-600 shadow-sm font-bold'
+              : 'text-[#656D75] hover:text-emerald-600'
           }`}
         >
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
@@ -281,8 +281,8 @@ export function PastPapersStudio({ embedded = false, onNotify }: PastPapersStudi
           }}
           className={`flex-1 sm:flex-none px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition flex items-center justify-center gap-1.5 cursor-pointer ${
             selectedStatus === 'false'
-              ? 'bg-white dark:bg-slate-900 text-amber-600 dark:text-amber-400 shadow-sm font-bold'
-              : 'text-slate-600 dark:text-slate-400 hover:text-amber-600 dark:hover:text-amber-400'
+              ? 'bg-white text-amber-600 shadow-sm font-bold'
+              : 'text-[#656D75] hover:text-amber-600'
           }`}
         >
           <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
@@ -291,11 +291,11 @@ export function PastPapersStudio({ embedded = false, onNotify }: PastPapersStudi
       </div>
 
       {/* Filters Bar */}
-      <div className="p-3 sm:p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-white/5 shadow-sm space-y-3">
+      <div className="p-3 sm:p-4 rounded-2xl bg-white border border-[#E3E8ED] shadow-sm space-y-3">
         <div className="flex flex-col md:flex-row items-stretch md:items-center gap-2.5 sm:gap-3">
           {/* Search Input */}
           <div className="relative flex-1">
-            <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+            <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[#656D75] pointer-events-none" />
             <input
               type="text"
               value={search}
@@ -304,12 +304,12 @@ export function PastPapersStudio({ embedded = false, onNotify }: PastPapersStudi
                 setPage(1)
               }}
               placeholder="Search by title, subject, grade, year..."
-              className="w-full pl-9 pr-9 py-2 rounded-xl text-xs sm:text-sm bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-white/10 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition"
+              className="w-full pl-9 pr-9 py-2 rounded-xl text-xs sm:text-sm bg-[#F4F7FA] border border-[#E3E8ED] focus:outline-none focus:ring-2 focus:ring-[#25B8D9]/20 focus:border-[#25B8D9] transition"
             />
             {search && (
               <button
                 onClick={() => setSearch('')}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#656D75] hover:text-[#112A45] cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -324,7 +324,7 @@ export function PastPapersStudio({ embedded = false, onNotify }: PastPapersStudi
                 setSelectedExamType(e.target.value)
                 setPage(1)
               }}
-              className="px-3 py-2 rounded-xl text-xs sm:text-sm bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 cursor-pointer"
+              className="px-3 py-2 rounded-xl text-xs sm:text-sm bg-[#F4F7FA] border border-[#E3E8ED] text-[#112A45] focus:outline-none focus:ring-2 focus:ring-[#25B8D9]/20 cursor-pointer"
             >
               <option value="">All Exam Types</option>
               {EXAM_TYPES.map((t) => (
@@ -340,7 +340,7 @@ export function PastPapersStudio({ embedded = false, onNotify }: PastPapersStudi
                 setSelectedMedium(e.target.value)
                 setPage(1)
               }}
-              className="px-3 py-2 rounded-xl text-xs sm:text-sm bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 cursor-pointer"
+              className="px-3 py-2 rounded-xl text-xs sm:text-sm bg-[#F4F7FA] border border-[#E3E8ED] text-[#112A45] focus:outline-none focus:ring-2 focus:ring-[#25B8D9]/20 cursor-pointer"
             >
               <option value="">All Mediums</option>
               {MEDIUMS.map((m) => (
@@ -353,7 +353,7 @@ export function PastPapersStudio({ embedded = false, onNotify }: PastPapersStudi
             {hasActiveFilters && (
               <button
                 onClick={handleClearFilters}
-                className="px-3 py-2 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition flex items-center gap-1 cursor-pointer"
+                className="px-3 py-2 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50 transition flex items-center gap-1 cursor-pointer"
               >
                 <RotateCcw className="w-3 h-3" />
                 <span>Reset</span>
@@ -364,19 +364,24 @@ export function PastPapersStudio({ embedded = false, onNotify }: PastPapersStudi
       </div>
 
       {/* Papers Table & List */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-white/5 rounded-2xl shadow-sm overflow-hidden">
+      <div className="bg-white border border-[#E3E8ED] rounded-2xl shadow-sm overflow-hidden">
         {loading ? (
           <div className="py-20 flex flex-col items-center justify-center space-y-3">
-            <RefreshCw className="w-8 h-8 animate-spin text-indigo-500" />
-            <p className="text-xs font-semibold text-slate-400">Loading past papers archive...</p>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/graduation.svg"
+              alt="Loading"
+              className="w-20 h-20 object-contain animate-pulse"
+            />
+            <p className="text-xs font-bold text-[#112A45] animate-pulse">Loading past papers archive...</p>
           </div>
         ) : papers.length === 0 ? (
           <div className="py-16 text-center px-4 space-y-3">
-            <div className="w-12 h-12 rounded-2xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center mx-auto">
+            <div className="w-12 h-12 rounded-2xl bg-[#25B8D9]/10 text-[#25B8D9] flex items-center justify-center mx-auto">
               <FileText className="w-6 h-6" />
             </div>
-            <h4 className="font-bold text-slate-900 dark:text-white text-sm">No Past Papers Found</h4>
-            <p className="text-xs text-slate-500 dark:text-slate-400 max-w-sm mx-auto">
+            <h4 className="font-bold text-[#112A45] text-sm">No Past Papers Found</h4>
+            <p className="text-xs text-[#656D75] max-w-sm mx-auto">
               {hasActiveFilters
                 ? 'Try adjusting your search criteria or resetting filters.'
                 : 'No past papers have been added to the library yet.'}
@@ -384,14 +389,14 @@ export function PastPapersStudio({ embedded = false, onNotify }: PastPapersStudi
             {hasActiveFilters ? (
               <button
                 onClick={handleClearFilters}
-                className="mt-2 text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
+                className="mt-2 text-xs font-bold text-[#25B8D9] hover:underline cursor-pointer"
               >
                 Clear all filters
               </button>
             ) : (
               <Link
                 href="/admin/past-papers/new"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-500 transition"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-white bg-[#112A45] hover:bg-[#1a3c61] transition"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Add First Paper</span>
@@ -402,7 +407,7 @@ export function PastPapersStudio({ embedded = false, onNotify }: PastPapersStudi
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs sm:text-sm">
               <thead>
-                <tr className="border-b border-slate-200 dark:border-white/10 bg-slate-50/80 dark:bg-slate-800/40 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <tr className="border-b border-[#E3E8ED] bg-[#F4F7FA] text-[11px] font-bold uppercase tracking-wider text-[#656D75]">
                   <th className="py-3.5 px-4">Title & Details</th>
                   <th className="py-3.5 px-4">Exam Type</th>
                   <th className="py-3.5 px-4">Medium</th>
@@ -411,41 +416,41 @@ export function PastPapersStudio({ embedded = false, onNotify }: PastPapersStudi
                   <th className="py-3.5 px-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-white/5">
+              <tbody className="divide-y divide-[#E3E8ED]">
                 {papers.map((paper) => (
                   <tr
                     key={paper.id}
-                    className="hover:bg-slate-50/80 dark:hover:bg-white/[0.02] transition-colors"
+                    className="hover:bg-[#F4F7FA] transition-colors"
                   >
                     <td className="py-3.5 px-4">
                       <div className="flex items-start gap-3">
-                        <div className="w-8 h-8 rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0 mt-0.5">
+                        <div className="w-8 h-8 rounded-lg bg-[#25B8D9]/10 text-[#25B8D9] flex items-center justify-center shrink-0 mt-0.5">
                           <FileText className="w-4 h-4" />
                         </div>
                         <div>
-                          <p className="font-bold text-slate-900 dark:text-white line-clamp-1">
+                          <p className="font-bold text-[#112A45] line-clamp-1">
                             {paper.title}
                           </p>
-                          <p className="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-1 mt-0.5">
+                          <p className="text-[11px] text-[#656D75] line-clamp-1 mt-0.5">
                             {paper.subject} • {paper.grade || 'All Grades'}
                           </p>
                         </div>
                       </div>
                     </td>
 
-                    <td className="py-3.5 px-4 text-slate-600 dark:text-slate-300">
-                      <span className="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-white/5 text-xs font-semibold">
+                    <td className="py-3.5 px-4 text-[#112A45]">
+                      <span className="px-2 py-0.5 rounded-lg bg-[#F4F7FA] border border-[#E3E8ED] text-xs font-semibold">
                         {paper.exam_type}
                       </span>
                     </td>
 
-                    <td className="py-3.5 px-4 text-slate-600 dark:text-slate-300">
-                      <span className="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-white/5 text-xs font-semibold">
+                    <td className="py-3.5 px-4 text-[#112A45]">
+                      <span className="px-2 py-0.5 rounded-lg bg-[#F4F7FA] border border-[#E3E8ED] text-xs font-semibold">
                         {paper.medium}
                       </span>
                     </td>
 
-                    <td className="py-3.5 px-4 text-slate-600 dark:text-slate-300 font-mono text-xs">
+                    <td className="py-3.5 px-4 text-[#656D75] font-mono text-xs">
                       {paper.year} {paper.paper_type ? `• ${paper.paper_type}` : ''}
                     </td>
 
@@ -455,8 +460,8 @@ export function PastPapersStudio({ embedded = false, onNotify }: PastPapersStudi
                         disabled={togglingId === paper.id}
                         className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold border transition cursor-pointer ${
                           paper.is_published
-                            ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30 hover:bg-emerald-500/20'
-                            : 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30 hover:bg-amber-500/20'
+                            ? 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100'
+                            : 'bg-amber-50 text-amber-700 border-amber-200 hover:bg-amber-100'
                         }`}
                       >
                         <span
@@ -475,7 +480,7 @@ export function PastPapersStudio({ embedded = false, onNotify }: PastPapersStudi
                           href={formatDriveOpenUrl(paper.drive_file_id) || '#'}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="p-1.5 text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 rounded-lg hover:bg-slate-100 dark:hover:bg-white/5 transition"
+                          className="p-1.5 text-[#656D75] hover:text-[#25B8D9] rounded-lg hover:bg-[#F4F7FA] transition"
                           title="Open PDF in Drive"
                         >
                           <Eye className="w-4 h-4" />
@@ -484,7 +489,7 @@ export function PastPapersStudio({ embedded = false, onNotify }: PastPapersStudi
                         {/* Edit Paper */}
                         <Link
                           href={`/admin/past-papers/${paper.id}/edit`}
-                          className="p-1.5 text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 rounded-lg hover:bg-slate-100 dark:hover:bg-white/5 transition"
+                          className="p-1.5 text-[#656D75] hover:text-[#112A45] rounded-lg hover:bg-[#F4F7FA] transition"
                           title="Edit Paper"
                         >
                           <Edit3 className="w-4 h-4" />
@@ -493,7 +498,7 @@ export function PastPapersStudio({ embedded = false, onNotify }: PastPapersStudi
                         {/* Delete Paper */}
                         <button
                           onClick={() => setDeleteConfirmPaper(paper)}
-                          className="p-1.5 text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 rounded-lg hover:bg-slate-100 dark:hover:bg-white/5 transition cursor-pointer"
+                          className="p-1.5 text-[#656D75] hover:text-rose-600 rounded-lg hover:bg-rose-50 transition cursor-pointer"
                           title="Delete Paper"
                         >
                           <Trash2 className="w-4 h-4" />
@@ -510,24 +515,24 @@ export function PastPapersStudio({ embedded = false, onNotify }: PastPapersStudi
 
       {/* Delete Confirmation Modal */}
       {deleteConfirmPaper && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-in fade-in duration-200">
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
-            <div className="flex items-center gap-3 text-rose-600 dark:text-rose-400">
-              <div className="w-10 h-10 rounded-2xl bg-rose-500/10 flex items-center justify-center">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#112A45]/40 backdrop-blur-sm p-4 animate-in fade-in duration-200">
+          <div className="bg-white border border-[#E3E8ED] rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+            <div className="flex items-center gap-3 text-rose-600">
+              <div className="w-10 h-10 rounded-2xl bg-rose-50 flex items-center justify-center">
                 <Trash2 className="w-5 h-5" />
               </div>
-              <h3 className="font-black text-lg">Delete Past Paper</h3>
+              <h3 className="font-black text-lg text-[#112A45]">Delete Past Paper</h3>
             </div>
-            <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+            <p className="text-xs text-[#656D75] leading-relaxed">
               Are you sure you want to delete{' '}
-              <strong className="text-slate-900 dark:text-white">&ldquo;{deleteConfirmPaper.title}&rdquo;</strong>?
+              <strong className="text-[#112A45]">&ldquo;{deleteConfirmPaper.title}&rdquo;</strong>?
               This action cannot be undone.
             </p>
             <div className="flex justify-end gap-2.5 pt-2">
               <button
                 type="button"
                 onClick={() => setDeleteConfirmPaper(null)}
-                className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 transition"
+                className="px-4 py-2 rounded-xl text-xs font-semibold text-[#656D75] hover:bg-[#F4F7FA] transition"
               >
                 Cancel
               </button>

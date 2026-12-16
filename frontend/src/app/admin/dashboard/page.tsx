@@ -5,7 +5,6 @@ import Link from 'next/link'
 import { supabase } from '@/lib/supabase'
 import api from '@/lib/api'
 import { formatDriveThumbnail, getLessonThumbnail, extractDriveFileId } from '@/lib/drive'
-import { ThemeToggle } from '@/components/ThemeToggle'
 import { BannerGeneratorStudio } from '@/components/admin/BannerGeneratorStudio'
 import { ExamManagerStudio } from '@/components/admin/ExamManagerStudio'
 import { BulkLessonUploadModal } from '@/components/admin/BulkLessonUploadModal'
@@ -688,18 +687,23 @@ export default function AdminDashboard() {
     // Render loading state
     if (verifying) {
         return (
-            <div className="min-h-screen bg-slate-950 flex flex-col items-center justify-center relative overflow-hidden">
-                <div className="absolute inset-0 bg-[linear-gradient(rgba(99,102,241,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(99,102,241,0.02)_1px,transparent_1px)] bg-[size:40px_40px]" />
+            <div className="min-h-screen bg-[#F4F7FA] flex flex-col items-center justify-center relative overflow-hidden">
+                <div className="absolute inset-0 bg-[linear-gradient(to_right,#25B8D914_1px,transparent_1px),linear-gradient(to_bottom,#25B8D914_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none opacity-60" />
                 <div className="relative z-10 flex flex-col items-center gap-4">
-                    <div className="w-16 h-16 rounded-full border-4 border-indigo-500/20 border-t-indigo-500 animate-spin" />
-                    <p className="text-slate-400 font-medium tracking-wide animate-pulse">Verifying administrative access...</p>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                        src="/graduation.svg"
+                        alt="Loading"
+                        className="w-24 h-24 sm:w-28 sm:h-28 object-contain animate-pulse"
+                    />
+                    <p className="text-[#112A45] font-bold tracking-wide animate-pulse text-sm">Verifying administrative access...</p>
                 </div>
             </div>
         )
     }
 
     return (
-        <div className="min-h-screen bg-transparent text-slate-900 dark:text-slate-100 flex relative overflow-hidden transition-colors duration-300">
+        <div className="h-dvh bg-transparent text-[#112A45] flex relative overflow-hidden transition-colors duration-300">
 
             {/* Collapsible Sidebar */}
             <AdminSidebar
@@ -711,184 +715,14 @@ export default function AdminDashboard() {
                 adminName={adminUser?.full_name || 'Admin User'}
             />
 
-            <aside className="hidden">
-                <div className="w-72 flex flex-col justify-between h-full">
-                    <div>
-                        <div className="h-20 border-b border-slate-200/80 dark:border-white/5 flex items-center justify-between px-6">
-                            <div className="flex items-center gap-3">
-                                <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center shadow-lg shadow-indigo-500/20">
-                                    <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                                        <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                                    </svg>
-                                </div>
-                                <div>
-                                    <h2 className="font-extrabold text-slate-900 dark:text-white tracking-wide">ICT LMS</h2>
-                                    <p className="text-[10px] text-slate-500 uppercase tracking-widest font-semibold">Admin Panel</p>
-                                </div>
-                            </div>
-                            {/* Close button */}
-                            <button onClick={() => setSidebarOpen(false)} className="text-slate-400 hover:text-slate-900 dark:hover:text-white p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-white/5 transition-colors">
-                                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                                </svg>
-                            </button>
-                        </div>
-
-                        {/* Navigation Menu */}
-                        <nav className="p-4 space-y-2.5">
-                            <p className="text-[10px] text-slate-500 uppercase tracking-widest font-bold px-3 mb-2">Management</p>
-
-                            <button
-                                onClick={() => { 
-                                    setActiveTab('users'); 
-                                    if (typeof window !== 'undefined' && window.innerWidth < 768) setSidebarOpen(false);
-                                }}
-                                className={`w-full flex items-center justify-between px-4 py-3.5 rounded-xl text-sm font-semibold transition-all duration-200 group ${
-                                    activeTab === 'users'
-                                        ? 'bg-gradient-to-r from-indigo-500/20 to-violet-500/10 border-l-2 border-indigo-500 text-indigo-600 dark:text-white shadow-lg shadow-indigo-500/5 font-bold'
-                                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.02]'
-                                }`}
-                            >
-                                <div className="flex items-center gap-3">
-                                    <svg className="w-5 h-5 transition-colors group-hover:text-indigo-500 dark:group-hover:text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
-                                        <path strokeLinecap="round" strokeLinejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.999-3.199a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z" />
-                                    </svg>
-                                    <span>Users Management</span>
-                                </div>
-                                {pendingUsers.length > 0 && (
-                                    <span className="text-[10px] font-extrabold bg-indigo-500 text-white px-2 py-0.5 rounded-full ring-2 ring-slate-100 dark:ring-slate-900 group-hover:scale-105 transition-transform">
-                                        {pendingUsers.length}
-                                    </span>
-                                )}
-                            </button>
-
-                            <button
-                                onClick={() => { 
-                                    setActiveTab('content'); 
-                                    if (typeof window !== 'undefined' && window.innerWidth < 768) setSidebarOpen(false);
-                                }}
-                                className={`w-full flex items-center gap-3 px-4 py-3.5 rounded-xl text-sm font-semibold transition-all duration-200 group ${
-                                    activeTab === 'content'
-                                        ? 'bg-gradient-to-r from-indigo-500/20 to-violet-500/10 border-l-2 border-indigo-500 text-indigo-600 dark:text-white shadow-lg shadow-indigo-500/5 font-bold'
-                                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.02]'
-                                }`}
-                            >
-                                <svg className="w-5 h-5 transition-colors group-hover:text-indigo-500 dark:group-hover:text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
-                                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
-                                </svg>
-                                <span>Content Library</span>
-                            </button>
-
-                            <Link
-                                href="/admin/dashboard?tab=past-papers"
-                                className="w-full flex items-center justify-between px-4 py-3.5 rounded-xl text-sm font-semibold transition-all duration-200 group text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.02]"
-                            >
-                                <div className="flex items-center gap-3">
-                                    <svg className="w-5 h-5 transition-colors group-hover:text-indigo-500 dark:group-hover:text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
-                                        <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
-                                    </svg>
-                                    <span>Past Papers</span>
-                                </div>
-                                <span className="text-[10px] font-extrabold uppercase bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/30 px-2 py-0.5 rounded-full">
-                                    PDFs
-                                </span>
-                            </Link>
-
-                            <button
-                                onClick={() => { 
-                                    setActiveTab('exams'); 
-                                    if (typeof window !== 'undefined' && window.innerWidth < 768) setSidebarOpen(false);
-                                }}
-                                className={`w-full flex items-center justify-between px-4 py-3.5 rounded-xl text-sm font-semibold transition-all duration-200 group ${
-                                    activeTab === 'exams'
-                                        ? 'bg-gradient-to-r from-amber-500/20 to-orange-500/10 border-l-2 border-amber-500 text-amber-600 dark:text-amber-400 shadow-lg shadow-amber-500/5 font-bold'
-                                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.02]'
-                                }`}
-                            >
-                                <div className="flex items-center gap-3">
-                                    <svg className="w-5 h-5 transition-colors group-hover:text-amber-500 dark:group-hover:text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
-                                        <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-                                    </svg>
-                                    <span>Exam Timers</span>
-                                </div>
-                                <span className="text-[10px] font-extrabold uppercase bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/30 px-2 py-0.5 rounded-full">
-                                    Live
-                                </span>
-                            </button>
-
-                            <Link
-                                href="/admin/dashboard?tab=exam-results"
-                                className="w-full flex items-center justify-between px-4 py-3.5 rounded-xl text-sm font-semibold transition-all duration-200 group text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.02]"
-                            >
-                                <div className="flex items-center gap-3">
-                                    <svg className="w-5 h-5 transition-colors group-hover:text-indigo-500 dark:group-hover:text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
-                                        <path strokeLinecap="round" strokeLinejoin="round" d="M4.26 10.147a60.438 60.438 0 0 0-.491 6.347A48.62 48.62 0 0 1 12 20.904a48.62 48.62 0 0 1 8.232-4.41 60.46 60.46 0 0 0-.491-6.347m-15.482 0a50.636 50.636 0 0 0-2.658-.813A59.906 59.906 0 0 1 12 3.493a59.903 59.903 0 0 1 10.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.717 50.717 0 0 1 12 13.489a50.702 50.702 0 0 1 7.74-3.342M6.75 15a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm0 0v-3.675A55.378 55.378 0 0 1 12 8.443m-5.25 6.557c-.896-.248-1.783-.52-2.658-.814" />
-                                    </svg>
-                                    <span>Exam Results</span>
-                                </div>
-                                <span className="text-[10px] font-extrabold uppercase bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/30 px-2 py-0.5 rounded-full">
-                                    Studio
-                                </span>
-                            </Link>
-
-                            <p className="text-[10px] text-slate-500 uppercase tracking-widest font-bold px-3 pt-3 mb-2">Broadcasting</p>
-
-                            <button
-                                onClick={() => { 
-                                    setActiveTab('broadcast'); 
-                                    if (typeof window !== 'undefined' && window.innerWidth < 768) setSidebarOpen(false);
-                                }}
-                                className={`w-full flex items-center justify-between px-4 py-3.5 rounded-xl text-sm font-semibold transition-all duration-200 group ${
-                                    activeTab === 'broadcast'
-                                        ? 'bg-gradient-to-r from-cyan-500/20 to-blue-500/10 border-l-2 border-cyan-500 text-cyan-600 dark:text-cyan-400 shadow-lg shadow-cyan-500/5 font-bold'
-                                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/[0.02]'
-                                }`}
-                            >
-                                <div className="flex items-center gap-3">
-                                    <svg className="w-5 h-5 transition-colors group-hover:text-cyan-500 dark:group-hover:text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
-                                        <path strokeLinecap="round" strokeLinejoin="round" d="m15.75 10.5 4.72-4.72a.75.75 0 0 1 1.28.53v11.38a.75.75 0 0 1-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 0 0 2.25-2.25v-9a2.25 2.25 0 0 0-2.25-2.25h-9A2.25 2.25 0 0 0 2.25 7.5v9a2.25 2.25 0 0 0 2.25 2.25Z" />
-                                    </svg>
-                                    <span>Video Announcements</span>
-                                </div>
-                                <span className="text-[10px] font-extrabold uppercase bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border border-cyan-500/30 px-2 py-0.5 rounded-full">
-                                    Studio
-                                </span>
-                            </button>
-                        </nav>
-                    </div>
-
-                    {/* Sidebar Footer */}
-                    <div className="p-4 border-t border-slate-200/80 dark:border-white/5 bg-slate-50/80 dark:bg-slate-950/20">
-                        <div className="flex items-center gap-3 px-2 py-3">
-                            <div className="w-10 h-10 rounded-xl bg-slate-200 dark:bg-slate-800 border border-slate-300 dark:border-white/10 flex items-center justify-center font-bold text-indigo-600 dark:text-indigo-400 text-sm">
-                                {adminUser?.full_name?.charAt(0).toUpperCase() || 'A'}
-                            </div>
-                            <div className="flex-1 min-w-0">
-                                <p className="text-sm font-semibold text-slate-900 dark:text-white truncate">{adminUser?.full_name || 'Admin User'}</p>
-                                <p className="text-[10px] text-slate-500 truncate font-mono">System Administrator</p>
-                            </div>
-                        </div>
-                        <button
-                            onClick={handleSignOut}
-                            className="w-full mt-2 flex items-center justify-center gap-2 bg-slate-100 dark:bg-white/[0.03] hover:bg-red-500/10 hover:text-red-500 dark:hover:text-red-400 hover:border-red-500/20 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-white/5 px-4 py-2.5 rounded-xl text-xs font-semibold transition-all duration-200"
-                        >
-                            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                                <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l-3 3m0 0l3 3m-3-3h12.75" />
-                            </svg>
-                            Sign Out
-                        </button>
-                    </div>
-                </div>
-            </aside>
-
             {/* Main Area */}
-            <div className="flex-1 flex flex-col min-w-0 min-h-screen overflow-y-auto">
+            <div className="flex-1 flex flex-col min-w-0 h-dvh overflow-y-auto">
                 {/* Header */}
-                <header className="h-16 sm:h-20 border-b border-slate-200/80 dark:border-white/5 flex items-center justify-between px-4 sm:px-6 md:px-10 shrink-0 bg-white/80 dark:bg-slate-950/40 backdrop-blur-md sticky top-0 z-20">
+                <header className="h-16 sm:h-20 border-b border-[#E3E8ED] flex items-center justify-between px-4 sm:px-6 md:px-10 shrink-0 bg-white/85 backdrop-blur-md sticky top-0 z-20">
                     <div className="flex items-center gap-3 sm:gap-4">
                         <button 
                             onClick={() => setSidebarOpen(!sidebarOpen)} 
-                            className="p-2 rounded-xl text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 transition-colors flex items-center justify-center"
+                            className="p-2 rounded-xl text-[#656D75] hover:text-[#112A45] hover:bg-[#F4F7FA] transition-colors flex items-center justify-center"
                             title={sidebarOpen ? "Hide sidebar" : "Show sidebar"}
                             aria-label="Toggle sidebar"
                         >
@@ -896,18 +730,15 @@ export default function AdminDashboard() {
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
                             </svg>
                         </button>
-                        <h1 className="text-base sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white capitalize truncate">
+                        <h1 className="text-base sm:text-xl font-bold tracking-tight text-[#112A45] capitalize truncate">
                             {activeTab === 'users' ? 'Users Management' : activeTab === 'content' ? 'Content Library' : activeTab === 'past-papers' ? 'Past Papers Archive' : activeTab === 'exams' ? 'Exam Timers Studio' : activeTab === 'exam-results' ? 'Exam Results Management' : 'Video Announcement Studio'}
                         </h1>
                     </div>
 
                     <div className="flex items-center gap-3 sm:gap-4">
-                        {/* Admin Theme Toggle */}
-                        <ThemeToggle />
-
                         {/* Quick Server Status */}
-                        <div className="hidden sm:flex items-center gap-2 bg-emerald-500/10 border border-emerald-500/20 rounded-full px-3 py-1 text-[11px] text-emerald-600 dark:text-emerald-400 font-medium font-mono">
-                            <span className="w-1.5 h-1.5 bg-emerald-500 dark:bg-emerald-400 rounded-full animate-ping" />
+                        <div className="hidden sm:flex items-center gap-2 bg-emerald-50 border border-emerald-200 rounded-full px-3 py-1 text-[11px] text-emerald-700 font-medium font-mono">
+                            <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-ping" />
                             <span>System API Active</span>
                         </div>
                     </div>
@@ -918,62 +749,58 @@ export default function AdminDashboard() {
                     {activeTab !== 'broadcast' && activeTab !== 'exams' && activeTab !== 'past-papers' && activeTab !== 'exam-results' && (
                         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
                         {/* Card 1: Total Students */}
-                        <div className="bg-white dark:bg-white/[0.02] backdrop-blur-xl border border-slate-200/80 dark:border-white/[0.05] rounded-2xl p-5 flex items-center gap-4 relative group hover:border-indigo-500/20 transition-all duration-300 shadow-sm dark:shadow-none">
-                            <div className="absolute inset-0 bg-indigo-500/2 opacity-0 group-hover:opacity-100 rounded-2xl transition-opacity duration-300" />
-                            <div className="w-12 h-12 rounded-xl bg-indigo-500/10 flex items-center justify-center text-indigo-600 dark:text-indigo-400 shadow-inner">
-                                <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+                        <div className="bg-white border border-[#E3E8ED] rounded-2xl p-5 flex items-center gap-4 relative group hover:border-[#25B8D9]/50 transition-all duration-300 shadow-sm">
+                            <div className="w-12 h-12 rounded-xl bg-[#25B8D9]/15 flex items-center justify-center text-[#112A45]">
+                                <svg className="w-6 h-6 text-[#25B8D9]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
                                     <path strokeLinecap="round" strokeLinejoin="round" d="M17.982 18.725A7.488 7.488 0 0012 15.75a7.488 7.488 0 00-5.982 2.975m11.963 0a9 9 0 10-11.963 0m11.963 0A8.966 8.966 0 0112 21a8.966 8.966 0 01-5.982-2.275M15 9.75a3 3 0 11-6 0 3 3 0 016 0z" />
                                 </svg>
                             </div>
                             <div>
-                                <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Total Students</p>
-                                <h3 className="text-2xl font-black mt-0.5 text-slate-900 dark:text-white tracking-tight">{stats.totalStudents}</h3>
+                                <p className="text-xs font-semibold text-[#656D75] uppercase tracking-wider">Total Students</p>
+                                <h3 className="text-2xl font-black mt-0.5 text-[#112A45] tracking-tight">{stats.totalStudents}</h3>
                             </div>
                         </div>
 
                         {/* Card 2: Pending Approvals */}
-                        <div className="bg-white dark:bg-white/[0.02] backdrop-blur-xl border border-slate-200/80 dark:border-white/[0.05] rounded-2xl p-5 flex items-center gap-4 relative group hover:border-yellow-500/20 transition-all duration-300 shadow-sm dark:shadow-none">
-                            <div className="absolute inset-0 bg-yellow-500/2 opacity-0 group-hover:opacity-100 rounded-2xl transition-opacity duration-300" />
-                            <div className={`w-12 h-12 rounded-xl flex items-center justify-center shadow-inner ${
-                                stats.pendingApprovals > 0 ? 'bg-yellow-500/15 text-yellow-600 dark:text-yellow-400 animate-pulse' : 'bg-slate-100 dark:bg-slate-800/50 text-slate-400 dark:text-slate-500'
+                        <div className="bg-white border border-[#E3E8ED] rounded-2xl p-5 flex items-center gap-4 relative group hover:border-amber-300 transition-all duration-300 shadow-sm">
+                            <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${
+                                stats.pendingApprovals > 0 ? 'bg-amber-50 text-amber-600 animate-pulse' : 'bg-[#F4F7FA] text-[#656D75]'
                             }`}>
                                 <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
                                     <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
                                 </svg>
                             </div>
                             <div>
-                                <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Pending Approvals</p>
+                                <p className="text-xs font-semibold text-[#656D75] uppercase tracking-wider">Pending Approvals</p>
                                 <h3 className={`text-2xl font-black mt-0.5 tracking-tight ${
-                                    stats.pendingApprovals > 0 ? 'text-yellow-600 dark:text-yellow-400' : 'text-slate-900 dark:text-white'
+                                    stats.pendingApprovals > 0 ? 'text-amber-600' : 'text-[#112A45]'
                                 }`}>{stats.pendingApprovals}</h3>
                             </div>
                         </div>
 
                         {/* Card 3: Course Grades */}
-                        <div className="bg-white dark:bg-white/[0.02] backdrop-blur-xl border border-slate-200/80 dark:border-white/[0.05] rounded-2xl p-5 flex items-center gap-4 relative group hover:border-violet-500/20 transition-all duration-300 shadow-sm dark:shadow-none">
-                            <div className="absolute inset-0 bg-violet-500/2 opacity-0 group-hover:opacity-100 rounded-2xl transition-opacity duration-300" />
-                            <div className="w-12 h-12 rounded-xl bg-violet-500/10 flex items-center justify-center text-violet-600 dark:text-violet-400 shadow-inner">
+                        <div className="bg-white border border-[#E3E8ED] rounded-2xl p-5 flex items-center gap-4 relative group hover:border-[#25B8D9]/50 transition-all duration-300 shadow-sm">
+                            <div className="w-12 h-12 rounded-xl bg-[#112A45]/10 flex items-center justify-center text-[#112A45]">
                                 <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
                                     <path strokeLinecap="round" strokeLinejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.62 48.62 0 0112 20.9c4.956-1.54 9.435-4.003 13.01-7.106m-22.96 0A48.474 48.474 0 015.753 8.284m12.446.084A48.474 48.474 0 0118.242 18m2.46-12.03a60.47 60.47 0 00-4.918-3.472m-1.077-1.168A48.554 48.554 0 0012 3c-2.202 0-4.312.273-6.328.791m10.262 1.636A48.67 48.67 0 0012 6c-1.343 0-2.65-.107-3.928-.314m8.54 1.135a59.842 59.842 0 01-3.642 12.286" />
                                 </svg>
                             </div>
                             <div>
-                                <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Total Grades</p>
-                                <h3 className="text-2xl font-black mt-0.5 text-slate-900 dark:text-white tracking-tight">{stats.totalGrades}</h3>
+                                <p className="text-xs font-semibold text-[#656D75] uppercase tracking-wider">Total Grades</p>
+                                <h3 className="text-2xl font-black mt-0.5 text-[#112A45] tracking-tight">{stats.totalGrades}</h3>
                             </div>
                         </div>
 
                         {/* Card 4: Unit Lessons */}
-                        <div className="bg-white dark:bg-white/[0.02] backdrop-blur-xl border border-slate-200/80 dark:border-white/[0.05] rounded-2xl p-5 flex items-center gap-4 relative group hover:border-emerald-500/20 transition-all duration-300 shadow-sm dark:shadow-none">
-                            <div className="absolute inset-0 bg-emerald-500/2 opacity-0 group-hover:opacity-100 rounded-2xl transition-opacity duration-300" />
-                            <div className="w-12 h-12 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shadow-inner">
+                        <div className="bg-white border border-[#E3E8ED] rounded-2xl p-5 flex items-center gap-4 relative group hover:border-emerald-300 transition-all duration-300 shadow-sm">
+                            <div className="w-12 h-12 rounded-xl bg-emerald-50 flex items-center justify-center text-emerald-600">
                                 <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
                                     <path strokeLinecap="round" strokeLinejoin="round" d="M3.375 19.5h17.25m-17.25 0a1.125 1.125 0 01-1.125-1.125M3.375 19.5h7.5c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125h-7.5c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125zm0-4.5h7.5c.621 0 1.125-.504 1.125-1.125V12.375c0-.621-.504-1.125-1.125-1.125h-7.5c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125zm0-4.5h7.5C12 9.375 12.5 8.87 12.5 8.25v-1.5c0-.621-.504-1.125-1.125-1.125h-7.5C3.25 5.625 2.75 6.13 2.75 6.75v1.5C2.75 8.87 3.25 9.375 3.375 9.375zm10.5 10.125h7.5c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125h-7.5c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125zm0-4.5h7.5c.621 0 1.125-.504 1.125-1.125V12.375c0-.621-.504-1.125-1.125-1.125h-7.5c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125zm0-4.5h7.5C22.75 9.375 23.25 8.87 23.25 8.25v-1.5c0-.621-.504-1.125-1.125-1.125h-7.5c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z" />
                                 </svg>
                             </div>
                             <div>
-                                <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Active Unit Lessons</p>
-                                <h3 className="text-2xl font-black mt-0.5 text-slate-900 dark:text-white tracking-tight">{selectedUnit ? stats.selectedUnitLessons : '—'}</h3>
+                                <p className="text-xs font-semibold text-[#656D75] uppercase tracking-wider">Active Unit Lessons</p>
+                                <h3 className="text-2xl font-black mt-0.5 text-[#112A45] tracking-tight">{selectedUnit ? stats.selectedUnitLessons : '—'}</h3>
                             </div>
                         </div>
                     </div>
@@ -983,9 +810,9 @@ export default function AdminDashboard() {
                     {activeTab === 'users' && (
                         <div className="space-y-6">
                             {/* Search and Filters */}
-                            <div className="flex flex-col md:flex-row gap-4 items-stretch md:items-center justify-between bg-white dark:bg-white/[0.02] border border-slate-200/80 dark:border-white/[0.04] p-4 rounded-2xl backdrop-blur-md shadow-sm dark:shadow-none">
+                            <div className="flex flex-col md:flex-row gap-4 items-stretch md:items-center justify-between bg-white border border-[#E3E8ED] p-4 rounded-2xl shadow-sm">
                                 <div className="relative flex-1">
-                                    <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400 dark:text-slate-500">
+                                    <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-[#656D75]">
                                         <svg className="w-4.5 h-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                                             <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                                         </svg>
@@ -995,19 +822,19 @@ export default function AdminDashboard() {
                                         placeholder="Search students by name or ID..."
                                         value={userSearchQuery}
                                         onChange={e => setUserSearchQuery(e.target.value)}
-                                        className="w-full bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-white/5 rounded-xl pl-11 pr-4 py-2.5 text-sm placeholder-slate-400 dark:placeholder-slate-500 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/30 transition-all"
+                                        className="w-full bg-[#F4F7FA] border border-[#E3E8ED] rounded-xl pl-11 pr-4 py-2.5 text-sm placeholder-[#656D75] text-[#112A45] focus:outline-none focus:ring-2 focus:ring-[#25B8D9]/30 focus:border-[#25B8D9] transition-all"
                                     />
                                 </div>
 
-                                <div className="flex gap-1.5 bg-slate-100 dark:bg-slate-950 p-1 rounded-xl border border-slate-200 dark:border-white/5">
+                                <div className="flex gap-1.5 bg-[#F4F7FA] p-1 rounded-xl border border-[#E3E8ED]">
                                     {(['all', 'pending', 'verified'] as const).map((mode) => (
                                         <button
                                             key={mode}
                                             onClick={() => setUserFilter(mode)}
                                             className={`px-4 py-2 rounded-lg text-xs font-semibold capitalize transition-all ${
                                                 userFilter === mode
-                                                    ? 'bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-md'
-                                                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                                                    ? 'bg-[#112A45] text-white shadow-md'
+                                                    : 'text-[#656D75] hover:text-[#112A45]'
                                             }`}
                                         >
                                             {mode} ({
@@ -1018,7 +845,7 @@ export default function AdminDashboard() {
                                     ))}
                                 </div>
                                 <div className="flex items-center gap-2">
-                                    <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 hidden sm:inline">Grade:</span>
+                                    <span className="text-xs font-semibold text-[#656D75] hidden sm:inline">Grade:</span>
                                     <select
                                         value={gradeFilter === 'all' ? 'all' : gradeFilter === 'unassigned' ? 'unassigned' : String(gradeFilter)}
                                         onChange={(e) => {
@@ -1027,7 +854,7 @@ export default function AdminDashboard() {
                                             else if (val === 'unassigned') setGradeFilter('unassigned')
                                             else setGradeFilter(parseInt(val, 10))
                                         }}
-                                        className="bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-white/5 rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 dark:text-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 cursor-pointer"
+                                        className="bg-[#F4F7FA] border border-[#E3E8ED] rounded-xl px-3 py-2 text-xs font-semibold text-[#112A45] focus:outline-none focus:ring-2 focus:ring-[#25B8D9]/30 cursor-pointer"
                                     >
                                         <option value="all">All Grades</option>
                                         <option value="unassigned">Unassigned Only</option>
@@ -1042,26 +869,26 @@ export default function AdminDashboard() {
                             {(userFilter === 'all' || userFilter === 'pending') && pendingUsers.length > 0 && (
                                 <section className="space-y-4">
                                     <div className="flex items-center gap-2">
-                                        <div className="w-2.5 h-2.5 bg-yellow-500 rounded-full animate-ping" />
-                                        <h2 className="text-md font-bold tracking-wide text-white uppercase text-xs">Awaiting Approvals ({pendingUsers.length})</h2>
+                                        <div className="w-2.5 h-2.5 bg-amber-500 rounded-full animate-ping" />
+                                        <h2 className="font-bold tracking-wide text-[#112A45] uppercase text-xs">Awaiting Approvals ({pendingUsers.length})</h2>
                                     </div>
                                     <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
                                         {pendingUsers.map(u => (
-                                            <div key={u.id} className="bg-gradient-to-br from-white/[0.03] to-white/[0.01] border border-yellow-500/10 hover:border-yellow-500/30 rounded-2xl p-5 backdrop-blur-xl relative transition-all group shadow-lg">
-                                                <div className="absolute top-4 right-4 text-[10px] font-mono text-slate-600">{new Date(u.created_at).toLocaleDateString()}</div>
+                                            <div key={u.id} className="bg-white border border-amber-200 hover:border-amber-400 rounded-2xl p-5 relative transition-all group shadow-sm">
+                                                <div className="absolute top-4 right-4 text-[10px] font-mono text-[#656D75]">{new Date(u.created_at).toLocaleDateString()}</div>
                                                 <div className="flex items-start gap-3.5">
-                                                    <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-yellow-500/20 to-orange-500/10 flex items-center justify-center text-yellow-400 font-extrabold text-sm border border-yellow-500/20 shadow-inner">
+                                                    <div className="w-11 h-11 rounded-xl bg-amber-50 flex items-center justify-center text-amber-600 font-extrabold text-sm border border-amber-200">
                                                         {u.full_name?.charAt(0).toUpperCase() || '?'}
                                                     </div>
                                                     <div className="flex-1 min-w-0">
-                                                        <h4 className="font-bold text-white truncate text-sm">{u.full_name || 'Anonymous User'}</h4>
-                                                        <p className="text-[10px] text-slate-500 font-mono truncate mt-0.5">{u.id}</p>
+                                                        <h4 className="font-bold text-[#112A45] truncate text-sm">{u.full_name || 'Anonymous User'}</h4>
+                                                        <p className="text-[10px] text-[#656D75] font-mono truncate mt-0.5">{u.id}</p>
                                                     </div>
                                                 </div>
-                                                <div className="flex gap-2.5 mt-5 border-t border-white/5 pt-4">
+                                                <div className="flex gap-2.5 mt-5 border-t border-[#E3E8ED] pt-4">
                                                     <button
                                                         onClick={() => handleVerifyUser(u.id, u.full_name || '')}
-                                                        className="flex-1 bg-green-500/20 hover:bg-green-500 text-green-300 hover:text-white border border-green-500/20 hover:border-transparent py-2 rounded-xl text-xs font-bold transition-all shadow-inner flex items-center justify-center gap-1.5"
+                                                        className="flex-1 bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 hover:border-transparent py-2 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5"
                                                     >
                                                         <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                                                             <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
@@ -1070,7 +897,7 @@ export default function AdminDashboard() {
                                                     </button>
                                                     <button
                                                         onClick={() => handleRejectUser(u.id, u.full_name || '')}
-                                                        className="bg-red-500/10 hover:bg-red-500 text-red-400 hover:text-white border border-red-500/10 hover:border-transparent px-3 py-2 rounded-xl text-xs font-bold transition-all"
+                                                        className="bg-red-50 hover:bg-red-600 text-red-600 hover:text-white border border-red-200 hover:border-transparent px-3 py-2 rounded-xl text-xs font-bold transition-all"
                                                     >
                                                         Reject
                                                     </button>
@@ -1082,47 +909,47 @@ export default function AdminDashboard() {
                             )}
 
                             {/* Main User List Card */}
-                            <div className="bg-white dark:bg-white/[0.02] border border-slate-200/80 dark:border-white/[0.05] rounded-2xl overflow-hidden backdrop-blur-xl shadow-md dark:shadow-2xl">
-                                <div className="px-4 sm:px-6 py-4 sm:py-5 border-b border-slate-200/80 dark:border-white/5 flex items-center justify-between">
-                                    <h3 className="font-bold text-slate-900 dark:text-white text-xs sm:text-sm uppercase tracking-wider">Student Registry</h3>
-                                    <span className="text-[11px] sm:text-xs text-slate-500 font-mono">Count: {getFilteredUsers().length}</span>
+                            <div className="bg-white border border-[#E3E8ED] rounded-2xl overflow-hidden shadow-sm">
+                                <div className="px-4 sm:px-6 py-4 sm:py-5 border-b border-[#E3E8ED] flex items-center justify-between">
+                                    <h3 className="font-bold text-[#112A45] text-xs sm:text-sm uppercase tracking-wider">Student Registry</h3>
+                                    <span className="text-[11px] sm:text-xs text-[#656D75] font-mono">Count: {getFilteredUsers().length}</span>
                                 </div>
 
                                 {getFilteredUsers().length === 0 ? (
                                     <div className="py-16 sm:py-20 text-center px-4">
                                         <div className="text-4xl mb-4 opacity-50">👥</div>
-                                        <p className="text-slate-500 dark:text-slate-400 text-sm font-semibold">No registry matching filters found.</p>
-                                        <p className="text-slate-400 dark:text-slate-600 text-xs mt-1">Try refining search parameters or filters.</p>
+                                        <p className="text-[#656D75] text-sm font-semibold">No registry matching filters found.</p>
+                                        <p className="text-[#656D75] text-xs mt-1">Try refining search parameters or filters.</p>
                                     </div>
                                 ) : (
                                     <>
                                         {/* Mobile Card List (< md) */}
-                                        <div className="block md:hidden divide-y divide-slate-200/60 dark:divide-white/[0.04] p-3 space-y-3">
+                                        <div className="block md:hidden divide-y divide-[#E3E8ED] p-3 space-y-3">
                                             {getFilteredUsers().map(u => (
-                                                <div key={u.id} className="bg-slate-50 dark:bg-white/[0.02] border border-slate-200/80 dark:border-white/[0.04] rounded-xl p-3.5 space-y-3 shadow-xs">
+                                                <div key={u.id} className="bg-[#F4F7FA] border border-[#E3E8ED] rounded-xl p-3.5 space-y-3 shadow-xs">
                                                     <div className="flex items-center justify-between gap-3">
                                                         <div className="flex items-center gap-2.5 min-w-0">
                                                             <div className={`w-8 h-8 rounded-lg flex items-center justify-center font-bold text-xs border shrink-0 ${
                                                                 u.is_verified
-                                                                    ? 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/20'
-                                                                    : 'bg-yellow-500/10 text-yellow-600 dark:text-yellow-400 border-yellow-500/20'
+                                                                    ? 'bg-[#25B8D9]/15 text-[#112A45] border-[#25B8D9]/30'
+                                                                    : 'bg-amber-50 text-amber-700 border-amber-200'
                                                             }`}>
                                                                 {u.full_name?.charAt(0).toUpperCase() || '?'}
                                                             </div>
                                                             <div className="min-w-0">
-                                                                <p className="font-bold text-slate-900 dark:text-white text-xs sm:text-sm truncate">{u.full_name || 'Anonymous Student'}</p>
-                                                                <p className="text-[10px] text-slate-500 font-mono truncate">{u.id}</p>
+                                                                <p className="font-bold text-[#112A45] text-xs sm:text-sm truncate">{u.full_name || 'Anonymous Student'}</p>
+                                                                <p className="text-[10px] text-[#656D75] font-mono truncate">{u.id}</p>
                                                             </div>
                                                         </div>
                                                         <div>
                                                             {u.is_verified ? (
-                                                                <span className="inline-flex items-center gap-1 bg-green-500/10 text-green-600 dark:text-green-400 border border-green-500/20 px-2 py-0.5 rounded-full text-[10px] font-semibold">
-                                                                    <span className="w-1.5 h-1.5 bg-green-500 dark:bg-green-400 rounded-full" />
+                                                                <span className="inline-flex items-center gap-1 bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded-full text-[10px] font-semibold">
+                                                                    <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full" />
                                                                     Verified
                                                                 </span>
                                                             ) : (
-                                                                <span className="inline-flex items-center gap-1 bg-yellow-500/10 text-yellow-600 dark:text-yellow-400 border border-yellow-500/20 px-2 py-0.5 rounded-full text-[10px] font-semibold">
-                                                                    <span className="w-1.5 h-1.5 bg-yellow-500 dark:bg-yellow-400 rounded-full animate-pulse" />
+                                                                <span className="inline-flex items-center gap-1 bg-amber-50 text-amber-700 border border-amber-200 px-2 py-0.5 rounded-full text-[10px] font-semibold">
+                                                                    <span className="w-1.5 h-1.5 bg-amber-500 rounded-full animate-pulse" />
                                                                     Pending
                                                                 </span>
                                                             )}
@@ -1130,8 +957,8 @@ export default function AdminDashboard() {
                                                     </div>
 
                                                     
-                                                    <div className="flex items-center justify-between text-xs py-2 border-t border-slate-200/60 dark:border-white/[0.04]">
-                                                        <span className="text-slate-500 font-medium text-[11px]">Assigned Grades:</span>
+                                                    <div className="flex items-center justify-between text-xs py-2 border-t border-[#E3E8ED]">
+                                                        <span className="text-[#656D75] font-medium text-[11px]">Assigned Grades:</span>
                                                         {(() => {
                                                             const studentGradeIds = Array.isArray(u.grade_ids) && u.grade_ids.length > 0
                                                                 ? u.grade_ids
@@ -1142,17 +969,17 @@ export default function AdminDashboard() {
                                                                     <div className="flex flex-wrap items-center gap-1 justify-end max-w-[160px]">
                                                                         {assignedObjs.length > 0 ? (
                                                                             assignedObjs.map(g => (
-                                                                                <span key={g.id} className="bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/25 px-1.5 py-0.5 rounded text-[10px] font-bold">
+                                                                                <span key={g.id} className="bg-[#25B8D9]/15 text-[#112A45] border border-[#25B8D9]/30 px-1.5 py-0.5 rounded text-[10px] font-bold">
                                                                                     {g.name}
                                                                                 </span>
                                                                             ))
                                                                         ) : (
-                                                                            <span className="text-slate-400 italic text-[11px]">None</span>
+                                                                            <span className="text-[#656D75] italic text-[11px]">None</span>
                                                                         )}
                                                                     </div>
                                                                     <button
                                                                         onClick={() => openAssignGradesModal(u)}
-                                                                        className="text-[10px] font-bold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 px-2 py-1 rounded-lg bg-indigo-500/10 border border-indigo-500/20 cursor-pointer"
+                                                                        className="text-[10px] font-bold text-[#112A45] hover:text-[#25B8D9] px-2 py-1 rounded-lg bg-[#25B8D9]/10 border border-[#25B8D9]/25 cursor-pointer"
                                                                     >
                                                                         Manage
                                                                     </button>
@@ -1161,13 +988,13 @@ export default function AdminDashboard() {
                                                         })()}
                                                     </div>
 
-                                                    <div className="flex items-center justify-between text-[11px] text-slate-500 pt-2 border-t border-slate-200/60 dark:border-white/[0.04]">
+                                                    <div className="flex items-center justify-between text-[11px] text-[#656D75] pt-2 border-t border-[#E3E8ED]">
                                                         <span>Joined: {new Date(u.created_at).toLocaleDateString()}</span>
                                                         <div className="flex items-center gap-2">
                                                             {u.is_verified ? (
                                                                 <button
                                                                     onClick={() => handleRejectUser(u.id, u.full_name || '')}
-                                                                    className="text-xs font-bold text-amber-600 dark:text-amber-400 hover:text-amber-700 dark:hover:text-amber-300 px-2.5 py-1.5 rounded-lg bg-amber-500/10 border border-amber-500/20 transition-all cursor-pointer"
+                                                                    className="text-xs font-bold text-amber-700 hover:text-amber-800 px-2.5 py-1.5 rounded-lg bg-amber-50 border border-amber-200 transition-all cursor-pointer"
                                                                     title="Revoke video viewing permission"
                                                                 >
                                                                     Revoke Access
@@ -1175,7 +1002,7 @@ export default function AdminDashboard() {
                                                             ) : (
                                                                 <button
                                                                     onClick={() => handleVerifyUser(u.id, u.full_name || '')}
-                                                                    className="text-xs font-bold bg-green-600 text-white px-2.5 py-1.5 rounded-lg shadow-md shadow-green-600/20 transition-all cursor-pointer"
+                                                                    className="text-xs font-bold bg-emerald-600 text-white px-2.5 py-1.5 rounded-lg shadow-md shadow-emerald-600/20 transition-all cursor-pointer"
                                                                     title="Approve access to lessons & videos"
                                                                 >
                                                                     Approve Access
@@ -1183,7 +1010,7 @@ export default function AdminDashboard() {
                                                             )}
                                                             <button
                                                                 onClick={() => handleDeleteUser(u.id, u.full_name || '')}
-                                                                className="text-xs font-bold text-red-500 dark:text-red-400 hover:bg-red-500/10 p-1.5 rounded-lg border border-red-500/20 transition-all cursor-pointer flex items-center gap-1"
+                                                                className="text-xs font-bold text-red-600 hover:bg-red-50 p-1.5 rounded-lg border border-red-200 transition-all cursor-pointer flex items-center gap-1"
                                                                 title="Permanently delete student account"
                                                             >
                                                                 <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -1201,41 +1028,41 @@ export default function AdminDashboard() {
                                         <div className="hidden md:block overflow-x-auto">
                                             <table className="w-full text-left border-collapse">
                                                 <thead>
-                                                    <tr className="border-b border-slate-200/80 dark:border-white/5 bg-slate-50/70 dark:bg-white/[0.01]">
-                                                        <th className="px-6 py-4 text-xs font-extrabold text-slate-500 dark:text-slate-400 uppercase tracking-widest">Student Information</th>
-                                                        <th className="px-6 py-4 text-xs font-extrabold text-slate-500 dark:text-slate-400 uppercase tracking-widest">Status</th>
-                                                        <th className="px-6 py-4 text-xs font-extrabold text-slate-500 dark:text-slate-400 uppercase tracking-widest">Assigned Grade</th>
-                                                        <th className="px-6 py-4 text-xs font-extrabold text-slate-500 dark:text-slate-400 uppercase tracking-widest">Enrollment Date</th>
+                                                    <tr className="border-b border-[#E3E8ED] bg-[#F4F7FA]">
+                                                        <th className="px-6 py-4 text-xs font-extrabold text-[#656D75] uppercase tracking-widest">Student Information</th>
+                                                        <th className="px-6 py-4 text-xs font-extrabold text-[#656D75] uppercase tracking-widest">Status</th>
+                                                        <th className="px-6 py-4 text-xs font-extrabold text-[#656D75] uppercase tracking-widest">Assigned Grade</th>
+                                                        <th className="px-6 py-4 text-xs font-extrabold text-[#656D75] uppercase tracking-widest">Enrollment Date</th>
                                                         <th className="px-6 py-4 text-right"></th>
                                                     </tr>
                                                 </thead>
-                                                <tbody className="divide-y divide-slate-200/60 dark:divide-white/[0.03]">
+                                                <tbody className="divide-y divide-[#E3E8ED]">
                                                     {getFilteredUsers().map(u => (
-                                                        <tr key={u.id} className="hover:bg-slate-50/80 dark:hover:bg-white/[0.01] transition-colors group">
+                                                        <tr key={u.id} className="hover:bg-[#F4F7FA] transition-colors group">
                                                             <td className="px-6 py-4">
                                                                 <div className="flex items-center gap-3">
                                                                     <div className={`w-9 h-9 rounded-lg flex items-center justify-center font-bold text-xs border ${
                                                                         u.is_verified
-                                                                            ? 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/20'
-                                                                            : 'bg-yellow-500/10 text-yellow-600 dark:text-yellow-400 border-yellow-500/20'
+                                                                            ? 'bg-[#25B8D9]/15 text-[#112A45] border-[#25B8D9]/30'
+                                                                            : 'bg-amber-50 text-amber-700 border-amber-200'
                                                                     }`}>
                                                                         {u.full_name?.charAt(0).toUpperCase() || '?'}
                                                                     </div>
                                                                     <div>
-                                                                        <p className="font-bold text-slate-900 dark:text-white text-sm">{u.full_name || 'Anonymous Student'}</p>
-                                                                        <p className="text-[10px] text-slate-500 font-mono mt-0.5">{u.id}</p>
+                                                                        <p className="font-bold text-[#112A45] text-sm">{u.full_name || 'Anonymous Student'}</p>
+                                                                        <p className="text-[10px] text-[#656D75] font-mono mt-0.5">{u.id}</p>
                                                                     </div>
                                                                 </div>
                                                             </td>
                                                             <td className="px-6 py-4">
                                                                 {u.is_verified ? (
-                                                                    <span className="inline-flex items-center gap-1.5 bg-green-500/10 text-green-400 border border-green-500/20 px-2.5 py-0.5 rounded-full text-xs font-semibold">
-                                                                        <span className="w-1.5 h-1.5 bg-green-400 rounded-full" />
+                                                                    <span className="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-0.5 rounded-full text-xs font-semibold">
+                                                                        <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full" />
                                                                         Verified
                                                                     </span>
                                                                 ) : (
-                                                                    <span className="inline-flex items-center gap-1.5 bg-yellow-500/10 text-yellow-400 border border-yellow-500/20 px-2.5 py-0.5 rounded-full text-xs font-semibold">
-                                                                        <span className="w-1.5 h-1.5 bg-yellow-400 rounded-full animate-pulse" />
+                                                                    <span className="inline-flex items-center gap-1.5 bg-amber-50 text-amber-700 border border-amber-200 px-2.5 py-0.5 rounded-full text-xs font-semibold">
+                                                                        <span className="w-1.5 h-1.5 bg-amber-500 rounded-full animate-pulse" />
                                                                         Pending
                                                                     </span>
                                                                 )}
@@ -1255,18 +1082,18 @@ export default function AdminDashboard() {
                                                                                     assignedObjs.map(g => (
                                                                                         <span
                                                                                             key={g.id}
-                                                                                            className="inline-flex items-center gap-1 bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/25 px-2 py-0.5 rounded-lg text-[11px] font-bold"
+                                                                                            className="inline-flex items-center gap-1 bg-[#25B8D9]/15 text-[#112A45] border border-[#25B8D9]/30 px-2 py-0.5 rounded-lg text-[11px] font-bold"
                                                                                         >
                                                                                             {g.name}
                                                                                         </span>
                                                                                     ))
                                                                                 ) : (
-                                                                                    <span className="text-xs text-slate-400 italic">No grades</span>
+                                                                                    <span className="text-xs text-[#656D75] italic">No grades</span>
                                                                                 )}
                                                                             </div>
                                                                             <button
                                                                                 onClick={() => openAssignGradesModal(u)}
-                                                                                className="p-1.5 rounded-lg text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-500/10 border border-slate-200 dark:border-white/10 transition cursor-pointer shrink-0"
+                                                                                className="p-1.5 rounded-lg text-[#656D75] hover:text-[#112A45] hover:bg-[#F4F7FA] border border-[#E3E8ED] transition cursor-pointer shrink-0"
                                                                                 title="Assign Multiple Grades"
                                                                             >
                                                                                 <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -1277,7 +1104,7 @@ export default function AdminDashboard() {
                                                                     )
                                                                 })()}
                                                             </td>
-                                                            <td className="px-6 py-4 text-slate-400 font-mono text-xs">
+                                                            <td className="px-6 py-4 text-[#656D75] font-mono text-xs">
                                                                 {new Date(u.created_at).toLocaleDateString(undefined, {
                                                                     year: 'numeric',
                                                                     month: 'long',
@@ -1289,7 +1116,7 @@ export default function AdminDashboard() {
                                                                     {u.is_verified ? (
                                                                         <button
                                                                             onClick={() => handleRejectUser(u.id, u.full_name || '')}
-                                                                            className="text-xs font-bold text-amber-600 dark:text-amber-400 hover:text-amber-700 dark:hover:text-amber-300 px-3 py-1.5 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/20 transition-all cursor-pointer"
+                                                                            className="text-xs font-bold text-amber-700 hover:text-amber-800 px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-200 transition-all cursor-pointer"
                                                                             title="Revoke permission to watch videos"
                                                                         >
                                                                             Revoke Access
@@ -1297,7 +1124,7 @@ export default function AdminDashboard() {
                                                                     ) : (
                                                                         <button
                                                                             onClick={() => handleVerifyUser(u.id, u.full_name || '')}
-                                                                            className="text-xs font-bold bg-green-500/10 hover:bg-green-600 text-green-600 dark:text-green-400 hover:text-white border border-green-500/20 hover:border-transparent px-3 py-1.5 rounded-lg transition-all cursor-pointer"
+                                                                            className="text-xs font-bold bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 hover:border-transparent px-3 py-1.5 rounded-lg transition-all cursor-pointer"
                                                                             title="Approve access to curriculum & videos"
                                                                         >
                                                                             Approve Access
@@ -1305,7 +1132,7 @@ export default function AdminDashboard() {
                                                                     )}
                                                                     <button
                                                                         onClick={() => handleDeleteUser(u.id, u.full_name || '')}
-                                                                        className="p-1.5 text-slate-400 hover:text-red-500 hover:bg-red-500/10 rounded-lg border border-transparent hover:border-red-500/20 transition-all cursor-pointer"
+                                                                        className="p-1.5 text-[#656D75] hover:text-red-600 hover:bg-red-50 rounded-lg border border-transparent hover:border-red-200 transition-all cursor-pointer"
                                                                         title="Permanently delete student account"
                                                                     >
                                                                         <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
@@ -1338,14 +1165,14 @@ export default function AdminDashboard() {
                         return (
                             <div className="space-y-6">
                                 {/* Curriculum Navigation & Breadcrumb Banner */}
-                                <div className="bg-white dark:bg-white/[0.02] border border-slate-200/80 dark:border-white/[0.05] rounded-2xl p-4 sm:p-5 backdrop-blur-xl shadow-sm dark:shadow-none flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                                <div className="bg-white border border-[#E3E8ED] rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                                     <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
-                                        <div className="flex items-center gap-1.5 font-bold text-slate-900 dark:text-white">
-                                            <span className="w-2.5 h-2.5 rounded-full bg-indigo-500 animate-pulse" />
+                                        <div className="flex items-center gap-1.5 font-bold text-[#112A45]">
+                                            <span className="w-2.5 h-2.5 rounded-full bg-[#25B8D9] animate-pulse" />
                                             <span>Curriculum Studio</span>
                                         </div>
 
-                                        <svg className="w-4 h-4 text-slate-400 dark:text-slate-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <svg className="w-4 h-4 text-[#656D75] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                                         </svg>
 
@@ -1353,28 +1180,28 @@ export default function AdminDashboard() {
                                         {selectedGradeObj ? (
                                             <button 
                                                 onClick={() => setSelectedUnit(null)}
-                                                className="inline-flex items-center gap-1.5 font-semibold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-200 dark:border-indigo-500/20 px-2.5 py-1 rounded-lg hover:brightness-110 transition cursor-pointer"
+                                                className="inline-flex items-center gap-1.5 font-semibold text-[#112A45] bg-[#25B8D9]/15 border border-[#25B8D9]/30 px-2.5 py-1 rounded-lg hover:brightness-110 transition cursor-pointer"
                                                 title="Current Grade (click to view units)"
                                             >
                                                 <span>📚 {selectedGradeObj.name}</span>
                                             </button>
                                         ) : (
-                                            <span className="text-slate-500 dark:text-slate-500 italic">Select a Grade</span>
+                                            <span className="text-[#656D75] italic">Select a Grade</span>
                                         )}
 
                                         {selectedGradeObj && (
                                             <>
-                                                <svg className="w-4 h-4 text-slate-400 dark:text-slate-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <svg className="w-4 h-4 text-[#656D75] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                                                 </svg>
 
                                                 {/* Unit Badge */}
                                                 {selectedUnitObj ? (
-                                                    <span className="inline-flex items-center gap-1.5 font-semibold text-violet-600 dark:text-violet-400 bg-violet-50 dark:bg-violet-500/10 border border-violet-200 dark:border-violet-500/20 px-2.5 py-1 rounded-lg">
+                                                    <span className="inline-flex items-center gap-1.5 font-semibold text-[#112A45] bg-[#E3E8ED] border border-[#E3E8ED] px-2.5 py-1 rounded-lg">
                                                         <span>📁 {selectedUnitObj.name}</span>
                                                     </span>
                                                 ) : (
-                                                    <span className="text-slate-500 dark:text-slate-500 italic">Select a Unit</span>
+                                                    <span className="text-[#656D75] italic">Select a Unit</span>
                                                 )}
                                             </>
                                         )}
@@ -1384,9 +1211,9 @@ export default function AdminDashboard() {
                                     <div className="flex items-center gap-2 shrink-0">
                                         <button
                                             onClick={openCreateGradeModal}
-                                            className="px-3 py-2 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 bg-slate-100 hover:bg-slate-200 dark:bg-white/[0.05] dark:hover:bg-white/[0.1] border border-slate-200 dark:border-white/5 transition flex items-center gap-1.5 cursor-pointer active:scale-95"
+                                            className="px-3 py-2 rounded-xl text-xs font-bold text-[#112A45] bg-[#F4F7FA] hover:bg-[#E3E8ED] border border-[#E3E8ED] transition flex items-center gap-1.5 cursor-pointer active:scale-95"
                                         >
-                                            <svg className="w-3.5 h-3.5 text-indigo-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                                            <svg className="w-3.5 h-3.5 text-[#25B8D9]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                                                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7-7H5" />
                                             </svg>
                                             <span>New Grade</span>
@@ -1395,9 +1222,9 @@ export default function AdminDashboard() {
                                         {selectedGrade !== null && (
                                             <button
                                                 onClick={openCreateUnitModal}
-                                                className="px-3 py-2 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 bg-slate-100 hover:bg-slate-200 dark:bg-white/[0.05] dark:hover:bg-white/[0.1] border border-slate-200 dark:border-white/5 transition flex items-center gap-1.5 cursor-pointer active:scale-95"
+                                                className="px-3 py-2 rounded-xl text-xs font-bold text-[#112A45] bg-[#F4F7FA] hover:bg-[#E3E8ED] border border-[#E3E8ED] transition flex items-center gap-1.5 cursor-pointer active:scale-95"
                                             >
-                                                <svg className="w-3.5 h-3.5 text-violet-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                                                <svg className="w-3.5 h-3.5 text-[#25B8D9]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                                                     <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7-7H5" />
                                                 </svg>
                                                 <span>New Unit</span>
@@ -1406,10 +1233,10 @@ export default function AdminDashboard() {
 
                                         <button
                                             onClick={() => setShowBulkLessonModal(true)}
-                                            className="px-3 py-2 rounded-xl text-xs font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-500/10 dark:hover:bg-emerald-500/20 border border-emerald-200 dark:border-emerald-500/20 transition flex items-center gap-1.5 cursor-pointer active:scale-95"
+                                            className="px-3 py-2 rounded-xl text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 transition flex items-center gap-1.5 cursor-pointer active:scale-95"
                                             title="Upload lessons in bulk using a CSV file"
                                         >
-                                            <svg className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                                            <svg className="w-3.5 h-3.5 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                                                 <path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
                                             </svg>
                                             <span>Upload CSV</span>
@@ -1418,7 +1245,7 @@ export default function AdminDashboard() {
                                         {selectedUnit !== null && (
                                             <button
                                                 onClick={openCreateLessonModal}
-                                                className="px-3.5 py-2 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-indigo-600 to-violet-600 hover:brightness-110 shadow-md shadow-indigo-600/20 transition flex items-center gap-1.5 cursor-pointer active:scale-95"
+                                                className="px-3.5 py-2 rounded-xl text-xs font-bold text-white bg-[#112A45] hover:bg-[#1a3c61] shadow-md shadow-[#112A45]/20 transition flex items-center gap-1.5 cursor-pointer active:scale-95"
                                             >
                                                 <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                                                     <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7-7H5" />
@@ -1434,17 +1261,17 @@ export default function AdminDashboard() {
                                     {/* Left Column: Grade & Unit Navigation */}
                                     <div className="lg:col-span-4 space-y-6">
                                         {/* 1. Grades Card */}
-                                        <div className="bg-white dark:bg-white/[0.02] border border-slate-200/80 dark:border-white/[0.05] rounded-2xl p-4 shadow-sm dark:shadow-none backdrop-blur-xl space-y-3">
-                                            <div className="flex items-center justify-between pb-2.5 border-b border-slate-200/70 dark:border-white/5">
+                                        <div className="bg-white border border-[#E3E8ED] rounded-2xl p-4 shadow-sm space-y-3">
+                                            <div className="flex items-center justify-between pb-2.5 border-b border-[#E3E8ED]">
                                                 <div className="flex items-center gap-2">
-                                                    <h3 className="font-extrabold text-slate-900 dark:text-white text-xs uppercase tracking-wider">1. Grades</h3>
-                                                    <span className="text-[10px] font-bold bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300 px-2 py-0.5 rounded-full">
+                                                    <h3 className="font-extrabold text-[#112A45] text-xs uppercase tracking-wider">1. Grades</h3>
+                                                    <span className="text-[10px] font-bold bg-[#F4F7FA] text-[#656D75] px-2 py-0.5 rounded-full border border-[#E3E8ED]">
                                                         {grades.length}
                                                     </span>
                                                 </div>
                                                 <button
                                                     onClick={openCreateGradeModal}
-                                                    className="text-xs text-indigo-600 dark:text-indigo-400 hover:text-indigo-500 font-bold flex items-center gap-1 hover:underline cursor-pointer"
+                                                    className="text-xs text-[#25B8D9] hover:text-[#112A45] font-bold flex items-center gap-1 hover:underline cursor-pointer"
                                                 >
                                                     + Add Grade
                                                 </button>
@@ -1452,7 +1279,7 @@ export default function AdminDashboard() {
 
                                             <div className="space-y-2 max-h-[320px] overflow-y-auto pr-1">
                                                 {grades.length === 0 ? (
-                                                    <div className="py-8 text-center text-slate-400 dark:text-slate-500 text-xs">
+                                                    <div className="py-8 text-center text-[#656D75] text-xs">
                                                         No grades created yet.
                                                     </div>
                                                 ) : (
@@ -1465,18 +1292,18 @@ export default function AdminDashboard() {
                                                             }}
                                                             className={`w-full flex items-center justify-between p-3 rounded-xl cursor-pointer transition-all border text-left group ${
                                                                 selectedGrade === g.id
-                                                                    ? 'bg-gradient-to-r from-indigo-500/15 to-violet-500/10 border-indigo-500/40 text-slate-900 dark:text-white shadow-sm ring-1 ring-indigo-500/30'
-                                                                    : 'bg-slate-50/60 dark:bg-white/[0.01] border-slate-200/80 dark:border-white/[0.04] text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.03] hover:border-slate-300 dark:hover:border-white/10'
+                                                                    ? 'bg-[#25B8D9]/10 border-[#25B8D9] text-[#112A45] shadow-sm ring-1 ring-[#25B8D9]/30'
+                                                                    : 'bg-[#F4F7FA] border-[#E3E8ED] text-[#112A45] hover:bg-[#E3E8ED]/50'
                                                             }`}
                                                         >
                                                             <div className="flex items-center gap-2.5 min-w-0">
                                                                 <span className={`w-2 h-2 rounded-full shrink-0 ${
-                                                                    selectedGrade === g.id ? 'bg-indigo-500 animate-pulse ring-2 ring-indigo-500/30' : 'bg-slate-300 dark:bg-slate-700'
+                                                                    selectedGrade === g.id ? 'bg-[#25B8D9] animate-pulse ring-2 ring-[#25B8D9]/30' : 'bg-[#656D75]/40'
                                                                 }`} />
                                                                 <span className="font-bold text-xs sm:text-sm truncate">{g.name}</span>
                                                             </div>
                                                             <div className="flex items-center gap-1 shrink-0">
-                                                                <span className="text-[10px] font-mono text-slate-400 dark:text-slate-500 px-1.5 py-0.5 rounded bg-slate-200/50 dark:bg-white/5">
+                                                                <span className="text-[10px] font-mono text-[#656D75] px-1.5 py-0.5 rounded bg-white border border-[#E3E8ED]">
                                                                     #{g.display_order}
                                                                 </span>
                                                                 {/* Edit Grade Button */}
@@ -1485,7 +1312,7 @@ export default function AdminDashboard() {
                                                                         e.stopPropagation()
                                                                         openEditGradeModal(g)
                                                                     }}
-                                                                    className="opacity-0 group-hover:opacity-100 text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-white/10 transition p-1 rounded-md cursor-pointer"
+                                                                    className="opacity-0 group-hover:opacity-100 text-[#656D75] hover:text-[#112A45] hover:bg-white transition p-1 rounded-md cursor-pointer"
                                                                     title="Edit Grade"
                                                                 >
                                                                     <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -1498,7 +1325,7 @@ export default function AdminDashboard() {
                                                                         e.stopPropagation()
                                                                         handleDeleteGrade(g.id, g.name)
                                                                     }}
-                                                                    className="opacity-0 group-hover:opacity-100 text-slate-400 hover:text-red-500 hover:bg-red-500/10 transition p-1 rounded-md"
+                                                                    className="opacity-0 group-hover:opacity-100 text-[#656D75] hover:text-red-500 hover:bg-red-50 transition p-1 rounded-md"
                                                                     title="Delete Grade"
                                                                 >
                                                                     <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -1513,14 +1340,14 @@ export default function AdminDashboard() {
                                         </div>
 
                                         {/* 2. Units Card */}
-                                        <div className="bg-white dark:bg-white/[0.02] border border-slate-200/80 dark:border-white/[0.05] rounded-2xl p-4 shadow-sm dark:shadow-none backdrop-blur-xl space-y-3">
-                                            <div className="flex items-center justify-between pb-2.5 border-b border-slate-200/70 dark:border-white/5">
+                                        <div className="bg-white border border-[#E3E8ED] rounded-2xl p-4 shadow-sm space-y-3">
+                                            <div className="flex items-center justify-between pb-2.5 border-b border-[#E3E8ED]">
                                                 <div className="flex items-center gap-2">
-                                                    <h3 className="font-extrabold text-slate-900 dark:text-white text-xs uppercase tracking-wider">
+                                                    <h3 className="font-extrabold text-[#112A45] text-xs uppercase tracking-wider">
                                                         2. Units {selectedGradeObj ? `(${selectedGradeObj.name})` : ''}
                                                     </h3>
                                                     {selectedGrade !== null && (
-                                                        <span className="text-[10px] font-bold bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300 px-2 py-0.5 rounded-full">
+                                                        <span className="text-[10px] font-bold bg-[#F4F7FA] text-[#656D75] px-2 py-0.5 rounded-full border border-[#E3E8ED]">
                                                             {units.length}
                                                         </span>
                                                     )}
@@ -1528,7 +1355,7 @@ export default function AdminDashboard() {
                                                 {selectedGrade !== null && (
                                                     <button
                                                         onClick={openCreateUnitModal}
-                                                        className="text-xs text-indigo-600 dark:text-indigo-400 hover:text-indigo-500 font-bold flex items-center gap-1 hover:underline cursor-pointer"
+                                                        className="text-xs text-[#25B8D9] hover:text-[#112A45] font-bold flex items-center gap-1 hover:underline cursor-pointer"
                                                     >
                                                         + Add Unit
                                                     </button>
@@ -1536,19 +1363,19 @@ export default function AdminDashboard() {
                                             </div>
 
                                             {selectedGrade === null ? (
-                                                <div className="bg-slate-50/60 dark:bg-white/[0.01] border border-dashed border-slate-300 dark:border-white/10 rounded-xl py-8 px-4 text-center">
+                                                <div className="bg-[#F4F7FA] border border-dashed border-[#E3E8ED] rounded-xl py-8 px-4 text-center">
                                                     <span className="text-2xl block mb-2 opacity-50">👈</span>
-                                                    <p className="text-slate-600 dark:text-slate-400 text-xs font-semibold">Select a grade above</p>
-                                                    <p className="text-slate-400 dark:text-slate-600 text-[11px] mt-0.5">Click any grade to view and manage its units.</p>
+                                                    <p className="text-[#112A45] text-xs font-semibold">Select a grade above</p>
+                                                    <p className="text-[#656D75] text-[11px] mt-0.5">Click any grade to view and manage its units.</p>
                                                 </div>
                                             ) : (
                                                 <div className="space-y-2 max-h-[320px] overflow-y-auto pr-1">
                                                     {units.length === 0 ? (
                                                         <div className="py-8 text-center px-4">
-                                                            <p className="text-slate-500 dark:text-slate-400 text-xs font-medium">No units in {selectedGradeObj?.name}.</p>
+                                                            <p className="text-[#656D75] text-xs font-medium">No units in {selectedGradeObj?.name}.</p>
                                                             <button
                                                                 onClick={openCreateUnitModal}
-                                                                className="mt-2 text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline"
+                                                                className="mt-2 text-xs font-bold text-[#25B8D9] hover:underline"
                                                             >
                                                                 Create the first unit
                                                             </button>
@@ -1560,18 +1387,18 @@ export default function AdminDashboard() {
                                                                 onClick={() => setSelectedUnit(u.id)}
                                                                 className={`w-full flex items-center justify-between p-3 rounded-xl cursor-pointer transition-all border text-left group ${
                                                                     selectedUnit === u.id
-                                                                        ? 'bg-gradient-to-r from-violet-500/15 to-indigo-500/10 border-violet-500/40 text-slate-900 dark:text-white shadow-sm ring-1 ring-violet-500/30'
-                                                                        : 'bg-slate-50/60 dark:bg-white/[0.01] border-slate-200/80 dark:border-white/[0.04] text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.03] hover:border-slate-300 dark:hover:border-white/10'
+                                                                        ? 'bg-[#25B8D9]/10 border-[#25B8D9] text-[#112A45] shadow-sm ring-1 ring-[#25B8D9]/30'
+                                                                        : 'bg-[#F4F7FA] border-[#E3E8ED] text-[#112A45] hover:bg-[#E3E8ED]/50'
                                                                 }`}
                                                             >
                                                                 <div className="flex items-center gap-2.5 min-w-0">
                                                                     <span className={`w-2 h-2 rounded-full shrink-0 ${
-                                                                        selectedUnit === u.id ? 'bg-violet-500 animate-pulse ring-2 ring-violet-500/30' : 'bg-slate-300 dark:bg-slate-700'
+                                                                        selectedUnit === u.id ? 'bg-[#25B8D9] animate-pulse ring-2 ring-[#25B8D9]/30' : 'bg-[#656D75]/40'
                                                                     }`} />
                                                                     <span className="font-bold text-xs sm:text-sm truncate">{u.name}</span>
                                                                 </div>
                                                                 <div className="flex items-center gap-1 shrink-0">
-                                                                    <span className="text-[10px] font-mono text-slate-400 dark:text-slate-500 px-1.5 py-0.5 rounded bg-slate-200/50 dark:bg-white/5">
+                                                                    <span className="text-[10px] font-mono text-[#656D75] px-1.5 py-0.5 rounded bg-white border border-[#E3E8ED]">
                                                                         #{u.display_order}
                                                                     </span>
                                                                     {/* Edit Unit Button */}
@@ -1580,7 +1407,7 @@ export default function AdminDashboard() {
                                                                             e.stopPropagation()
                                                                             openEditUnitModal(u)
                                                                         }}
-                                                                        className="opacity-0 group-hover:opacity-100 text-slate-400 hover:text-violet-600 dark:hover:text-violet-400 hover:bg-slate-100 dark:hover:bg-white/10 transition p-1 rounded-md cursor-pointer"
+                                                                        className="opacity-0 group-hover:opacity-100 text-[#656D75] hover:text-[#112A45] hover:bg-white transition p-1 rounded-md cursor-pointer"
                                                                         title="Edit Unit"
                                                                     >
                                                                         <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -1593,7 +1420,7 @@ export default function AdminDashboard() {
                                                                             e.stopPropagation()
                                                                             handleDeleteUnit(u.id, u.name)
                                                                         }}
-                                                                        className="opacity-0 group-hover:opacity-100 text-slate-400 hover:text-red-500 hover:bg-red-500/10 transition p-1 rounded-md"
+                                                                        className="opacity-0 group-hover:opacity-100 text-[#656D75] hover:text-red-500 hover:bg-red-50 transition p-1 rounded-md"
                                                                         title="Delete Unit"
                                                                     >
                                                                         <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -1613,14 +1440,14 @@ export default function AdminDashboard() {
                                     <div className="lg:col-span-8 min-w-0 space-y-4">
                                         {selectedUnit === null ? (
                                             /* No Unit Selected Empty Studio */
-                                            <div className="bg-white dark:bg-white/[0.02] border border-slate-200/80 dark:border-white/[0.05] rounded-3xl p-10 sm:p-14 text-center shadow-sm dark:shadow-none backdrop-blur-xl">
-                                                <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-indigo-500/20 to-violet-500/20 border border-indigo-500/30 flex items-center justify-center mx-auto mb-4 text-indigo-600 dark:text-indigo-400 shadow-lg shadow-indigo-500/10">
+                                            <div className="bg-white border border-[#E3E8ED] rounded-3xl p-10 sm:p-14 text-center shadow-sm">
+                                                <div className="w-16 h-16 rounded-2xl bg-[#25B8D9]/15 border border-[#25B8D9]/30 flex items-center justify-center mx-auto mb-4 text-[#25B8D9] shadow-sm">
                                                     <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
                                                         <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 10.5l4.72-4.72a.75.75 0 011.28.53v11.38a.75.75 0 01-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 002.25-2.25v-9a2.25 2.25 0 00-2.25-2.25h-9A2.25 2.25 0 002.25 7.5v9a2.25 2.25 0 002.25 2.25z" />
                                                     </svg>
                                                 </div>
-                                                <h3 className="text-base sm:text-lg font-black text-slate-900 dark:text-white">Curriculum Lesson Studio</h3>
-                                                <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto mt-1 leading-relaxed">
+                                                <h3 className="text-base sm:text-lg font-black text-[#112A45]">Curriculum Lesson Studio</h3>
+                                                <p className="text-xs sm:text-sm text-[#656D75] max-w-md mx-auto mt-1 leading-relaxed">
                                                     {selectedGrade === null 
                                                         ? 'Select a Grade on the left to start browsing and managing lessons.'
                                                         : `Grade "${selectedGradeObj?.name}" selected. Now choose or create a Unit to view and edit its video lessons.`
@@ -1631,18 +1458,18 @@ export default function AdminDashboard() {
                                             /* Active Unit Lesson Studio */
                                             <div className="space-y-4">
                                                 {/* Studio Header Bar */}
-                                                <div className="bg-white dark:bg-white/[0.02] border border-slate-200/80 dark:border-white/[0.05] rounded-2xl p-4 sm:p-5 shadow-sm dark:shadow-none backdrop-blur-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                                <div className="bg-white border border-[#E3E8ED] rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                                                     <div>
                                                         <div className="flex items-center gap-2">
-                                                            <h3 className="text-base sm:text-lg font-black text-slate-900 dark:text-white truncate">
+                                                            <h3 className="text-base sm:text-lg font-black text-[#112A45] truncate">
                                                                 {selectedUnitObj?.name}
                                                             </h3>
-                                                            <span className="text-[10px] font-bold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20 px-2 py-0.5 rounded-full shrink-0">
+                                                            <span className="text-[10px] font-bold bg-[#25B8D9]/15 text-[#112A45] border border-[#25B8D9]/30 px-2 py-0.5 rounded-full shrink-0">
                                                                 {lessons.length} {lessons.length === 1 ? 'Lesson' : 'Lessons'}
                                                             </span>
                                                         </div>
-                                                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                                                            Curriculum path: <span className="font-semibold text-slate-700 dark:text-slate-300">{selectedGradeObj?.name}</span> &gt; {selectedUnitObj?.name}
+                                                        <p className="text-xs text-[#656D75] mt-0.5">
+                                                            Curriculum path: <span className="font-semibold text-[#112A45]">{selectedGradeObj?.name}</span> &gt; {selectedUnitObj?.name}
                                                         </p>
                                                     </div>
 
@@ -1655,15 +1482,15 @@ export default function AdminDashboard() {
                                                                     placeholder="Search lessons..."
                                                                     value={lessonSearchQuery}
                                                                     onChange={e => setLessonSearchQuery(e.target.value)}
-                                                                    className="w-36 sm:w-48 bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-white/10 rounded-xl pl-8 pr-3 py-1.5 text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                                                                    className="w-36 sm:w-48 bg-[#F4F7FA] border border-[#E3E8ED] rounded-xl pl-8 pr-3 py-1.5 text-xs text-[#112A45] placeholder-[#656D75] focus:outline-none focus:ring-2 focus:ring-[#25B8D9]/30"
                                                                 />
-                                                                <svg className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                                <svg className="w-3.5 h-3.5 text-[#656D75] absolute left-2.5 top-2.5 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                                                                 </svg>
                                                                 {lessonSearchQuery && (
                                                                     <button 
                                                                         onClick={() => setLessonSearchQuery('')}
-                                                                        className="absolute right-2 top-2 text-slate-400 hover:text-slate-600 text-xs"
+                                                                        className="absolute right-2 top-2 text-[#656D75] hover:text-[#112A45] text-xs"
                                                                     >
                                                                         ✕
                                                                     </button>
@@ -1673,7 +1500,7 @@ export default function AdminDashboard() {
 
                                                         <button
                                                             onClick={openCreateLessonModal}
-                                                            className="bg-gradient-to-r from-indigo-600 to-violet-600 hover:brightness-110 text-white px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-md shadow-indigo-600/20 cursor-pointer active:scale-95 shrink-0"
+                                                            className="bg-[#112A45] hover:bg-[#1a3c61] text-white px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-md shadow-[#112A45]/20 cursor-pointer active:scale-95 shrink-0"
                                                         >
                                                             <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                                                                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7-7H5" />
@@ -1683,10 +1510,10 @@ export default function AdminDashboard() {
 
                                                         <button
                                                             onClick={() => setShowBulkLessonModal(true)}
-                                                            className="px-3.5 py-2 rounded-xl text-xs font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-500/10 dark:hover:bg-emerald-500/20 border border-emerald-200 dark:border-emerald-500/20 transition flex items-center gap-1.5 cursor-pointer active:scale-95 shrink-0"
+                                                            className="px-3.5 py-2 rounded-xl text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 transition flex items-center gap-1.5 cursor-pointer active:scale-95 shrink-0"
                                                             title="Bulk upload lessons via CSV"
                                                         >
-                                                            <svg className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                                                            <svg className="w-3.5 h-3.5 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                                                                 <path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
                                                             </svg>
                                                             <span>Upload CSV</span>
@@ -1697,33 +1524,33 @@ export default function AdminDashboard() {
                                                 {/* Lessons Cards List */}
                                                 <div className="space-y-3">
                                                     {sortedLessons.length === 0 ? (
-                                                        <div className="bg-white dark:bg-white/[0.02] border border-slate-200/80 dark:border-white/[0.05] rounded-2xl py-14 text-center px-4 shadow-sm dark:shadow-none">
+                                                        <div className="bg-white border border-[#E3E8ED] rounded-2xl py-14 text-center px-4 shadow-sm">
                                                             <div className="text-3xl mb-3 opacity-40">🎬</div>
                                                             {lessonSearchQuery ? (
                                                                 <>
-                                                                    <p className="text-slate-700 dark:text-slate-300 text-xs font-bold">No lessons matched &quot;{lessonSearchQuery}&quot;</p>
+                                                                    <p className="text-[#112A45] text-xs font-bold">No lessons matched &quot;{lessonSearchQuery}&quot;</p>
                                                                     <button 
                                                                         onClick={() => setLessonSearchQuery('')}
-                                                                        className="mt-2 text-xs text-indigo-600 dark:text-indigo-400 font-bold hover:underline"
+                                                                        className="mt-2 text-xs text-[#25B8D9] font-bold hover:underline"
                                                                     >
                                                                         Clear search query
                                                                     </button>
                                                                 </>
                                                             ) : (
                                                                 <>
-                                                                    <p className="text-slate-700 dark:text-slate-300 text-xs font-bold">No lessons in this unit yet.</p>
-                                                                    <p className="text-slate-400 dark:text-slate-500 text-[11px] mt-0.5">Attach your first Google Drive video lesson to this unit.</p>
+                                                                    <p className="text-[#112A45] text-xs font-bold">No lessons in this unit yet.</p>
+                                                                    <p className="text-[#656D75] text-[11px] mt-0.5">Attach your first Google Drive video lesson to this unit.</p>
                                                                     <button
                                                                         onClick={openCreateLessonModal}
-                                                                        className="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-500 transition shadow-md shadow-indigo-600/20 cursor-pointer"
+                                                                        className="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-white bg-[#112A45] hover:bg-[#1a3c61] transition shadow-md shadow-[#112A45]/20 cursor-pointer"
                                                                     >
                                                                         + Create First Lesson
                                                                     </button>
                                                                     <button
                                                                         onClick={() => setShowBulkLessonModal(true)}
-                                                                        className="mt-4 ml-3 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-500/10 dark:hover:bg-emerald-500/20 border border-emerald-200 dark:border-emerald-500/20 transition cursor-pointer"
+                                                                        className="mt-4 ml-3 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 transition cursor-pointer"
                                                                     >
-                                                                        <svg className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                                                                        <svg className="w-3.5 h-3.5 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                                                                             <path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
                                                                         </svg>
                                                                         <span>Upload CSV</span>
@@ -1735,10 +1562,10 @@ export default function AdminDashboard() {
                                                         sortedLessons.map((lesson, idx) => (
                                                             <div 
                                                                 key={lesson.id} 
-                                                                className="bg-white dark:bg-white/[0.02] border border-slate-200/80 dark:border-white/[0.05] hover:border-indigo-500/30 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row gap-4 sm:gap-5 items-start sm:items-center shadow-xs hover:shadow-md transition-all duration-200 group"
+                                                                className="bg-white border border-[#E3E8ED] hover:border-[#25B8D9]/50 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row gap-4 sm:gap-5 items-start sm:items-center shadow-xs hover:shadow-md transition-all duration-200 group"
                                                             >
                                                                 {/* Video Thumbnail Box */}
-                                                                <div className="w-full sm:w-28 h-32 sm:h-20 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200/80 dark:border-white/10 flex items-center justify-center shrink-0 overflow-hidden shadow-inner relative group-hover:ring-1 group-hover:ring-indigo-500/30 transition">
+                                                                <div className="w-full sm:w-28 h-32 sm:h-20 rounded-xl bg-[#F4F7FA] border border-[#E3E8ED] flex items-center justify-center shrink-0 overflow-hidden shadow-inner relative group-hover:ring-1 group-hover:ring-[#25B8D9]/40 transition">
                                                                     {getLessonThumbnail(lesson.thumbnail_url, lesson.drive_url) && !brokenThumbnails[lesson.id] ? (
                                                                         <img 
                                                                             src={getLessonThumbnail(lesson.thumbnail_url, lesson.drive_url)!} 
@@ -1757,8 +1584,8 @@ export default function AdminDashboard() {
                                                                             className="w-full h-full object-cover" 
                                                                         />
                                                                     ) : (
-                                                                        <div className="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500">
-                                                                            <svg className="w-7 h-7 text-indigo-500/60" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                                                                        <div className="flex flex-col items-center justify-center text-[#656D75]">
+                                                                            <svg className="w-7 h-7 text-[#25B8D9]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
                                                                                 <path strokeLinecap="round" strokeLinejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                                                                                 <path strokeLinecap="round" strokeLinejoin="round" d="M15.91 11.672a.375.375 0 010 .656l-5.603 3.113a.375.375 0 01-.557-.328V8.887c0-.286.307-.466.557-.327l5.603 3.112z" />
                                                                             </svg>
@@ -1770,7 +1597,7 @@ export default function AdminDashboard() {
                                                                 {/* Content Details */}
                                                                 <div className="flex-1 min-w-0">
                                                                     <div className="flex flex-wrap items-center gap-2 mb-1">
-                                                                        <span className="text-[10px] font-bold font-mono px-2 py-0.5 rounded-md bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300">
+                                                                        <span className="text-[10px] font-bold font-mono px-2 py-0.5 rounded-md bg-[#F4F7FA] border border-[#E3E8ED] text-[#656D75]">
                                                                             Lesson #{lesson.display_order}
                                                                         </span>
 
@@ -1778,7 +1605,7 @@ export default function AdminDashboard() {
                                                                             href={lesson.drive_url}
                                                                             target="_blank"
                                                                             rel="noopener noreferrer"
-                                                                            className="inline-flex items-center gap-1 text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-500 bg-indigo-50 dark:bg-indigo-500/10 px-2 py-0.5 rounded-md border border-indigo-200 dark:border-indigo-500/20 hover:brightness-105 transition"
+                                                                            className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#112A45] hover:text-[#25B8D9] bg-[#25B8D9]/15 px-2 py-0.5 rounded-md border border-[#25B8D9]/30 hover:brightness-105 transition"
                                                                             title="Open Google Drive video in new tab"
                                                                         >
                                                                             <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -1788,22 +1615,22 @@ export default function AdminDashboard() {
                                                                         </a>
                                                                     </div>
 
-                                                                    <h4 className="font-bold text-slate-900 dark:text-white text-sm sm:text-base leading-snug">
+                                                                    <h4 className="font-bold text-[#112A45] text-sm sm:text-base leading-snug">
                                                                         {lesson.title}
                                                                     </h4>
 
-                                                                    <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 mt-1 leading-relaxed">
+                                                                    <p className="text-xs text-[#656D75] line-clamp-2 mt-1 leading-relaxed">
                                                                         {lesson.description || 'No description provided for this lesson.'}
                                                                     </p>
                                                                 </div>
 
                                                                 {/* Action Controls & Reordering */}
-                                                                <div className="flex items-center gap-1.5 shrink-0 self-end sm:self-center border-t sm:border-t-0 pt-3 sm:pt-0 w-full sm:w-auto justify-end border-slate-100 dark:border-white/5">
+                                                                <div className="flex items-center gap-1.5 shrink-0 self-end sm:self-center border-t sm:border-t-0 pt-3 sm:pt-0 w-full sm:w-auto justify-end border-[#E3E8ED]">
                                                                     {/* Move Up */}
                                                                     <button
                                                                         onClick={() => handleReorderLesson(lesson, 'up')}
                                                                         disabled={idx === 0}
-                                                                        className="p-1.5 rounded-lg text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-white/5 disabled:opacity-30 disabled:pointer-events-none transition cursor-pointer"
+                                                                        className="p-1.5 rounded-lg text-[#656D75] hover:text-[#112A45] hover:bg-[#F4F7FA] disabled:opacity-30 disabled:pointer-events-none transition cursor-pointer"
                                                                         title="Move lesson up"
                                                                     >
                                                                         <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -1815,7 +1642,7 @@ export default function AdminDashboard() {
                                                                     <button
                                                                         onClick={() => handleReorderLesson(lesson, 'down')}
                                                                         disabled={idx === sortedLessons.length - 1}
-                                                                        className="p-1.5 rounded-lg text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-white/5 disabled:opacity-30 disabled:pointer-events-none transition cursor-pointer"
+                                                                        className="p-1.5 rounded-lg text-[#656D75] hover:text-[#112A45] hover:bg-[#F4F7FA] disabled:opacity-30 disabled:pointer-events-none transition cursor-pointer"
                                                                         title="Move lesson down"
                                                                     >
                                                                         <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -1832,10 +1659,10 @@ export default function AdminDashboard() {
                                                                             })
                                                                             setActiveTab('broadcast')
                                                                         }}
-                                                                        className="text-xs font-bold text-cyan-600 dark:text-cyan-400 hover:text-cyan-700 dark:hover:text-cyan-300 px-2.5 py-1.5 rounded-lg bg-cyan-50 dark:bg-cyan-500/10 hover:bg-cyan-100 dark:hover:bg-cyan-500/20 transition flex items-center gap-1 cursor-pointer"
+                                                                        className="text-xs font-bold text-[#112A45] hover:text-[#25B8D9] px-2.5 py-1.5 rounded-lg bg-[#25B8D9]/15 hover:bg-[#25B8D9]/25 transition flex items-center gap-1 cursor-pointer"
                                                                         title="Create Announcement Banner for this lesson"
                                                                     >
-                                                                        <svg className="w-3.5 h-3.5 text-cyan-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                                                                        <svg className="w-3.5 h-3.5 text-[#25B8D9]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                                                                             <path strokeLinecap="round" strokeLinejoin="round" d="m15.75 10.5 4.72-4.72a.75.75 0 0 1 1.28.53v11.38a.75.75 0 0 1-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 0 0 2.25-2.25v-9a2.25 2.25 0 0 0-2.25-2.25h-9A2.25 2.25 0 0 0 2.25 7.5v9a2.25 2.25 0 0 0 2.25 2.25Z" />
                                                                         </svg>
                                                                         <span className="hidden sm:inline">Banner</span>
@@ -1844,7 +1671,7 @@ export default function AdminDashboard() {
                                                                     {/* Edit Button */}
                                                                     <button
                                                                         onClick={() => openEditLessonModal(lesson)}
-                                                                        className="text-xs font-bold text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-white/[0.04] hover:bg-slate-200 dark:hover:bg-white/[0.08] transition flex items-center gap-1 cursor-pointer"
+                                                                        className="text-xs font-bold text-[#112A45] hover:text-[#25B8D9] px-3 py-1.5 rounded-lg bg-[#F4F7FA] hover:bg-[#E3E8ED] transition flex items-center gap-1 cursor-pointer"
                                                                     >
                                                                         <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                                                                             <path strokeLinecap="round" strokeLinejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10" />
@@ -1855,7 +1682,7 @@ export default function AdminDashboard() {
                                                                     {/* Delete Button */}
                                                                     <button
                                                                         onClick={() => handleDeleteLesson(lesson.id, lesson.title)}
-                                                                        className="p-1.5 text-slate-400 hover:text-red-500 hover:bg-red-500/10 transition rounded-lg cursor-pointer"
+                                                                        className="p-1.5 text-[#656D75] hover:text-red-500 hover:bg-red-50 transition rounded-lg cursor-pointer"
                                                                         title="Delete Lesson"
                                                                     >
                                                                         <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -1909,20 +1736,20 @@ export default function AdminDashboard() {
             
             {/* ── ASSIGN GRADES MODAL ── */}
             {showAssignGradesModal && selectedStudentForGrades && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 backdrop-blur-md p-4 animate-fade-in">
-                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 rounded-3xl w-full max-w-lg shadow-2xl overflow-hidden relative">
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#112A45]/40 backdrop-blur-md p-4 animate-fade-in">
+                    <div className="bg-white border border-[#E3E8ED] rounded-3xl w-full max-w-lg shadow-2xl overflow-hidden relative">
                         {/* Modal Header */}
-                        <div className="px-6 py-5 border-b border-slate-200 dark:border-white/5 flex items-center justify-between">
+                        <div className="px-6 py-5 border-b border-[#E3E8ED] flex items-center justify-between">
                             <div className="flex items-center gap-3">
-                                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500/20 to-violet-500/20 text-indigo-600 dark:text-indigo-400 flex items-center justify-center font-black text-sm border border-indigo-500/25">
+                                <div className="w-10 h-10 rounded-xl bg-[#25B8D9]/15 text-[#112A45] flex items-center justify-center font-black text-sm border border-[#25B8D9]/30">
                                     {selectedStudentForGrades.full_name?.charAt(0).toUpperCase() || 'S'}
                                 </div>
                                 <div>
-                                    <h3 className="font-extrabold text-slate-900 dark:text-white text-base">
+                                    <h3 className="font-extrabold text-[#112A45] text-base">
                                         Assign Multiple Grades
                                     </h3>
-                                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                                        For: <span className="font-bold text-slate-700 dark:text-slate-300">{selectedStudentForGrades.full_name || 'Student'}</span>
+                                    <p className="text-xs text-[#656D75] mt-0.5">
+                                        For: <span className="font-bold text-[#112A45]">{selectedStudentForGrades.full_name || 'Student'}</span>
                                     </p>
                                 </div>
                             </div>
@@ -1931,7 +1758,7 @@ export default function AdminDashboard() {
                                     setShowAssignGradesModal(false)
                                     setSelectedStudentForGrades(null)
                                 }}
-                                className="text-slate-400 hover:text-slate-700 dark:hover:text-white transition p-1.5 rounded-xl hover:bg-slate-100 dark:hover:bg-white/5 cursor-pointer"
+                                className="text-[#656D75] hover:text-[#112A45] transition p-1.5 rounded-xl hover:bg-[#F4F7FA] cursor-pointer"
                             >
                                 <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -1942,22 +1769,22 @@ export default function AdminDashboard() {
                         {/* Modal Body */}
                         <div className="p-6 space-y-4">
                             <div className="flex items-center justify-between text-xs">
-                                <span className="text-slate-500 dark:text-slate-400 font-medium">
+                                <span className="text-[#656D75] font-medium">
                                     Select all grades this student can access:
                                 </span>
                                 <div className="flex gap-2">
                                     <button
                                         type="button"
                                         onClick={() => setSelectedGradeIdsForModal(grades.map(g => g.id))}
-                                        className="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer"
+                                        className="text-xs font-bold text-[#25B8D9] hover:underline cursor-pointer"
                                     >
                                         Select All
                                     </button>
-                                    <span className="text-slate-300 dark:text-slate-700">|</span>
+                                    <span className="text-[#E3E8ED]">|</span>
                                     <button
                                         type="button"
                                         onClick={() => setSelectedGradeIdsForModal([])}
-                                        className="text-xs font-bold text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 hover:underline cursor-pointer"
+                                        className="text-xs font-bold text-[#656D75] hover:text-[#112A45] hover:underline cursor-pointer"
                                     >
                                         Clear All
                                     </button>
@@ -1965,7 +1792,7 @@ export default function AdminDashboard() {
                             </div>
 
                             {grades.length === 0 ? (
-                                <div className="py-8 text-center text-slate-500 text-xs italic">
+                                <div className="py-8 text-center text-[#656D75] text-xs italic">
                                     No curriculum grades exist yet.
                                 </div>
                             ) : (
@@ -1984,15 +1811,15 @@ export default function AdminDashboard() {
                                                 }}
                                                 className={`p-3.5 rounded-2xl border transition-all cursor-pointer flex items-center justify-between gap-3 ${
                                                     isSelected
-                                                        ? 'bg-indigo-50/80 dark:bg-indigo-950/40 border-indigo-500 text-indigo-900 dark:text-white shadow-xs'
-                                                        : 'bg-slate-50 dark:bg-white/[0.02] border-slate-200 dark:border-white/5 hover:border-slate-300 dark:hover:border-white/15 text-slate-700 dark:text-slate-300'
+                                                        ? 'bg-[#25B8D9]/10 border-[#25B8D9] text-[#112A45] shadow-xs'
+                                                        : 'bg-[#F4F7FA] border-[#E3E8ED] hover:border-[#25B8D9]/50 text-[#112A45]'
                                                 }`}
                                             >
                                                 <div className="flex items-center gap-3">
                                                     <div className={`w-5 h-5 rounded-lg flex items-center justify-center border transition-all ${
                                                         isSelected
-                                                            ? 'bg-indigo-600 border-indigo-600 text-white'
-                                                            : 'border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800'
+                                                            ? 'bg-[#112A45] border-[#112A45] text-white'
+                                                            : 'border-[#E3E8ED] bg-white'
                                                     }`}>
                                                         {isSelected && (
                                                             <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
@@ -2002,11 +1829,11 @@ export default function AdminDashboard() {
                                                     </div>
                                                     <div>
                                                         <p className="font-extrabold text-sm">{grade.name}</p>
-                                                        <p className="text-[10px] text-slate-400 font-mono">Order #{grade.display_order}</p>
+                                                        <p className="text-[10px] text-[#656D75] font-mono">Order #{grade.display_order}</p>
                                                     </div>
                                                 </div>
                                                 {isSelected && (
-                                                    <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 bg-indigo-500/10 px-2 py-0.5 rounded-full">
+                                                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#112A45] bg-[#25B8D9]/20 px-2 py-0.5 rounded-full">
                                                         Selected
                                                     </span>
                                                 )}
@@ -2016,21 +1843,21 @@ export default function AdminDashboard() {
                                 </div>
                             )}
 
-                            <div className="pt-2 text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
-                                <span className="w-2 h-2 rounded-full bg-indigo-500" />
+                            <div className="pt-2 text-[11px] text-[#656D75] flex items-center gap-1.5">
+                                <span className="w-2 h-2 rounded-full bg-[#25B8D9]" />
                                 <span>{selectedGradeIdsForModal.length} grade(s) assigned</span>
                             </div>
                         </div>
 
                         {/* Modal Footer */}
-                        <div className="px-6 py-4 border-t border-slate-200 dark:border-white/5 bg-slate-50/50 dark:bg-white/[0.01] flex justify-end gap-2.5">
+                        <div className="px-6 py-4 border-t border-[#E3E8ED] bg-[#F4F7FA] flex justify-end gap-2.5">
                             <button
                                 type="button"
                                 onClick={() => {
                                     setShowAssignGradesModal(false)
                                     setSelectedStudentForGrades(null)
                                 }}
-                                className="px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 transition cursor-pointer"
+                                className="px-4 py-2.5 rounded-xl text-xs font-semibold text-[#656D75] hover:bg-[#E3E8ED] transition cursor-pointer"
                             >
                                 Cancel
                             </button>
@@ -2038,7 +1865,7 @@ export default function AdminDashboard() {
                                 type="button"
                                 disabled={savingStudentGrades}
                                 onClick={handleSaveStudentGrades}
-                                className="px-5 py-2.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white shadow-md shadow-indigo-600/20 transition cursor-pointer flex items-center gap-2 disabled:opacity-50"
+                                className="px-5 py-2.5 rounded-xl text-xs font-bold bg-[#112A45] hover:bg-[#1a3c61] text-white shadow-md shadow-[#112A45]/20 transition cursor-pointer flex items-center gap-2 disabled:opacity-50"
                             >
                                 {savingStudentGrades ? (
                                     <>
@@ -2056,14 +1883,14 @@ export default function AdminDashboard() {
 
             {/* ── ADD GRADE MODAL ── */}
             {showAddGrade && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 backdrop-blur-md p-4 animate-fade-in">
-                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 rounded-2xl w-full max-w-md shadow-2xl overflow-hidden relative">
-                        <div className="px-6 py-4 border-b border-slate-200 dark:border-white/5 flex items-center justify-between">
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#112A45]/40 backdrop-blur-md p-4 animate-fade-in">
+                    <div className="bg-white border border-[#E3E8ED] rounded-2xl w-full max-w-md shadow-2xl overflow-hidden relative">
+                        <div className="px-6 py-4 border-b border-[#E3E8ED] flex items-center justify-between">
                             <div className="flex items-center gap-2.5">
-                                <div className="w-8 h-8 rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center font-bold">
+                                <div className="w-8 h-8 rounded-lg bg-[#25B8D9]/15 text-[#112A45] flex items-center justify-center font-bold">
                                     📚
                                 </div>
-                                <h3 className="font-extrabold text-slate-900 dark:text-white text-sm sm:text-base">
+                                <h3 className="font-extrabold text-[#112A45] text-sm sm:text-base">
                                     {editingGrade ? 'Edit Grade' : 'Create New Grade'}
                                 </h3>
                             </div>
@@ -2072,7 +1899,7 @@ export default function AdminDashboard() {
                                     setShowAddGrade(false)
                                     setEditingGrade(null)
                                 }}
-                                className="text-slate-400 hover:text-slate-700 dark:hover:text-white transition p-1 cursor-pointer"
+                                className="text-[#656D75] hover:text-[#112A45] transition p-1 cursor-pointer"
                             >
                                 ✕
                             </button>
@@ -2080,7 +1907,7 @@ export default function AdminDashboard() {
 
                         <form onSubmit={handleSaveGrade} className="p-6 space-y-4">
                             <div>
-                                <label className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider block mb-1.5">
+                                <label className="text-xs font-bold text-[#112A45] uppercase tracking-wider block mb-1.5">
                                     Grade Name *
                                 </label>
                                 <input
@@ -2088,39 +1915,39 @@ export default function AdminDashboard() {
                                     placeholder="e.g. Grade 12 (Advanced ICT)"
                                     value={newGradeName}
                                     onChange={e => setNewGradeName(e.target.value)}
-                                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
+                                    className="w-full bg-[#F4F7FA] border border-[#E3E8ED] rounded-xl px-4 py-2.5 text-sm text-[#112A45] placeholder-[#656D75] focus:outline-none focus:ring-2 focus:ring-[#25B8D9]/30"
                                     required
                                     autoFocus
                                 />
                             </div>
 
                             <div>
-                                <label className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider block mb-1.5">
+                                <label className="text-xs font-bold text-[#112A45] uppercase tracking-wider block mb-1.5">
                                     Display Order
                                 </label>
                                 <input
                                     type="number"
                                     value={newGradeOrder}
                                     onChange={e => setNewGradeOrder(parseInt(e.target.value) || 0)}
-                                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
+                                    className="w-full bg-[#F4F7FA] border border-[#E3E8ED] rounded-xl px-4 py-2.5 text-sm text-[#112A45] placeholder-[#656D75] focus:outline-none focus:ring-2 focus:ring-[#25B8D9]/30"
                                 />
-                                <p className="text-[11px] text-slate-400 mt-1">Controls sorting in student curriculum views.</p>
+                                <p className="text-[11px] text-[#656D75] mt-1">Controls sorting in student curriculum views.</p>
                             </div>
 
-                            <div className="flex gap-2.5 justify-end pt-3 border-t border-slate-200 dark:border-white/5">
+                            <div className="flex gap-2.5 justify-end pt-3 border-t border-[#E3E8ED]">
                                 <button
                                     type="button"
                                     onClick={() => {
                                         setShowAddGrade(false)
                                         setEditingGrade(null)
                                     }}
-                                    className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 transition cursor-pointer"
+                                    className="px-4 py-2 rounded-xl text-xs font-semibold text-[#656D75] hover:bg-[#F4F7FA] transition cursor-pointer"
                                 >
                                     Cancel
                                 </button>
                                 <button
                                     type="submit"
-                                    className="px-5 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white shadow-md shadow-indigo-600/20 transition cursor-pointer"
+                                    className="px-5 py-2 rounded-xl text-xs font-bold bg-[#112A45] hover:bg-[#1a3c61] text-white shadow-md shadow-[#112A45]/20 transition cursor-pointer"
                                 >
                                     {editingGrade ? 'Save Changes' : 'Create Grade'}
                                 </button>
@@ -2132,18 +1959,18 @@ export default function AdminDashboard() {
 
             {/* ── ADD / EDIT UNIT MODAL ── */}
             {showAddUnit && selectedGrade !== null && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 backdrop-blur-md p-4 animate-fade-in">
-                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 rounded-2xl w-full max-w-md shadow-2xl overflow-hidden relative">
-                        <div className="px-6 py-4 border-b border-slate-200 dark:border-white/5 flex items-center justify-between">
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#112A45]/40 backdrop-blur-md p-4 animate-fade-in">
+                    <div className="bg-white border border-[#E3E8ED] rounded-2xl w-full max-w-md shadow-2xl overflow-hidden relative">
+                        <div className="px-6 py-4 border-b border-[#E3E8ED] flex items-center justify-between">
                             <div className="flex items-center gap-2.5">
-                                <div className="w-8 h-8 rounded-lg bg-violet-500/10 text-violet-600 dark:text-violet-400 flex items-center justify-center font-bold">
+                                <div className="w-8 h-8 rounded-lg bg-[#25B8D9]/15 text-[#112A45] flex items-center justify-center font-bold">
                                     📁
                                 </div>
                                 <div>
-                                    <h3 className="font-extrabold text-slate-900 dark:text-white text-sm sm:text-base">
+                                    <h3 className="font-extrabold text-[#112A45] text-sm sm:text-base">
                                         {editingUnit ? 'Edit Unit' : 'Create New Unit'}
                                     </h3>
-                                    <p className="text-[11px] text-slate-500">
+                                    <p className="text-[11px] text-[#656D75]">
                                         Target: {grades.find(g => g.id === selectedGrade)?.name}
                                     </p>
                                 </div>
@@ -2153,7 +1980,7 @@ export default function AdminDashboard() {
                                     setShowAddUnit(false)
                                     setEditingUnit(null)
                                 }}
-                                className="text-slate-400 hover:text-slate-700 dark:hover:text-white transition p-1 cursor-pointer"
+                                className="text-[#656D75] hover:text-[#112A45] transition p-1 cursor-pointer"
                             >
                                 ✕
                             </button>
@@ -2161,7 +1988,7 @@ export default function AdminDashboard() {
 
                         <form onSubmit={handleSaveUnit} className="p-6 space-y-4">
                             <div>
-                                <label className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider block mb-1.5">
+                                <label className="text-xs font-bold text-[#112A45] uppercase tracking-wider block mb-1.5">
                                     Unit Name *
                                 </label>
                                 <input
@@ -2169,39 +1996,39 @@ export default function AdminDashboard() {
                                     placeholder="e.g. Unit 1: Programming Concepts"
                                     value={newUnitName}
                                     onChange={e => setNewUnitName(e.target.value)}
-                                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-violet-500/30"
+                                    className="w-full bg-[#F4F7FA] border border-[#E3E8ED] rounded-xl px-4 py-2.5 text-sm text-[#112A45] placeholder-[#656D75] focus:outline-none focus:ring-2 focus:ring-[#25B8D9]/30"
                                     required
                                     autoFocus
                                 />
                             </div>
 
                             <div>
-                                <label className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider block mb-1.5">
+                                <label className="text-xs font-bold text-[#112A45] uppercase tracking-wider block mb-1.5">
                                     Display Order
                                 </label>
                                 <input
                                     type="number"
                                     value={newUnitOrder}
                                     onChange={e => setNewUnitOrder(parseInt(e.target.value) || 0)}
-                                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-violet-500/30"
+                                    className="w-full bg-[#F4F7FA] border border-[#E3E8ED] rounded-xl px-4 py-2.5 text-sm text-[#112A45] placeholder-[#656D75] focus:outline-none focus:ring-2 focus:ring-[#25B8D9]/30"
                                 />
-                                <p className="text-[11px] text-slate-400 mt-1">Controls order inside the parent grade.</p>
+                                <p className="text-[11px] text-[#656D75] mt-1">Controls order inside the parent grade.</p>
                             </div>
 
-                            <div className="flex gap-2.5 justify-end pt-3 border-t border-slate-200 dark:border-white/5">
+                            <div className="flex gap-2.5 justify-end pt-3 border-t border-[#E3E8ED]">
                                 <button
                                     type="button"
                                     onClick={() => {
                                         setShowAddUnit(false)
                                         setEditingUnit(null)
                                     }}
-                                    className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 transition cursor-pointer"
+                                    className="px-4 py-2 rounded-xl text-xs font-semibold text-[#656D75] hover:bg-[#F4F7FA] transition cursor-pointer"
                                 >
                                     Cancel
                                 </button>
                                 <button
                                     type="submit"
-                                    className="px-5 py-2 rounded-xl text-xs font-bold bg-violet-600 hover:bg-violet-500 text-white shadow-md shadow-violet-600/20 transition cursor-pointer"
+                                    className="px-5 py-2 rounded-xl text-xs font-bold bg-[#112A45] hover:bg-[#1a3c61] text-white shadow-md shadow-[#112A45]/20 transition cursor-pointer"
                                 >
                                     {editingUnit ? 'Save Changes' : 'Create Unit'}
                                 </button>
@@ -2213,25 +2040,25 @@ export default function AdminDashboard() {
 
             {/* ── LESSON MODAL OVERLAY ── */}
             {showLessonModal && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 backdrop-blur-md p-3 sm:p-4 animate-fade-in overflow-y-auto">
-                    <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-white/10 rounded-3xl w-full max-w-xl shadow-2xl overflow-hidden relative max-h-[92vh] flex flex-col my-auto">
-                        <div className="px-6 py-4.5 border-b border-slate-200/80 dark:border-white/5 flex items-center justify-between shrink-0 bg-slate-50/50 dark:bg-white/[0.01]">
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#112A45]/40 backdrop-blur-md p-3 sm:p-4 animate-fade-in overflow-y-auto">
+                    <div className="bg-white border border-[#E3E8ED] rounded-3xl w-full max-w-xl shadow-2xl overflow-hidden relative max-h-[92vh] flex flex-col my-auto">
+                        <div className="px-6 py-4.5 border-b border-[#E3E8ED] flex items-center justify-between shrink-0 bg-[#F4F7FA]">
                             <div className="flex items-center gap-2.5">
-                                <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-indigo-500 to-violet-600 text-white flex items-center justify-center text-sm shadow-md shadow-indigo-500/20">
+                                <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#112A45] to-[#25B8D9] text-white flex items-center justify-center text-sm shadow-md shadow-[#25B8D9]/20">
                                     📹
                                 </div>
                                 <div>
-                                    <h3 className="font-extrabold text-slate-900 dark:text-white text-sm sm:text-base">
+                                    <h3 className="font-extrabold text-[#112A45] text-sm sm:text-base">
                                         {lessonModalMode === 'create' ? 'Create New Lesson' : 'Edit Lesson'}
                                     </h3>
-                                    <p className="text-[11px] text-slate-500">
+                                    <p className="text-[11px] text-[#656D75]">
                                         Unit: {units.find(u => u.id === selectedUnit)?.name || 'Current Unit'}
                                     </p>
                                 </div>
                             </div>
                             <button
                                 onClick={() => setShowLessonModal(false)}
-                                className="text-slate-400 hover:text-slate-700 dark:hover:text-white transition p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-white/5"
+                                className="text-[#656D75] hover:text-[#112A45] transition p-1.5 rounded-lg hover:bg-[#E3E8ED]"
                             >
                                 ✕
                             </button>
@@ -2239,7 +2066,7 @@ export default function AdminDashboard() {
 
                         <form onSubmit={handleSaveLesson} className="p-5 sm:p-6 space-y-4 overflow-y-auto">
                             <div>
-                                <label className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider block mb-1.5">
+                                <label className="text-xs font-bold text-[#112A45] uppercase tracking-wider block mb-1.5">
                                     Lesson Title *
                                 </label>
                                 <input
@@ -2247,25 +2074,25 @@ export default function AdminDashboard() {
                                     placeholder="e.g. Introduction to Python Functions"
                                     value={lessonForm.title}
                                     onChange={e => setLessonForm({ ...lessonForm, title: e.target.value })}
-                                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
+                                    className="w-full bg-[#F4F7FA] border border-[#E3E8ED] rounded-xl px-4 py-2.5 text-sm text-[#112A45] placeholder-[#656D75] focus:outline-none focus:ring-2 focus:ring-[#25B8D9]/30"
                                     required
                                 />
                             </div>
 
                             <div>
-                                <label className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider block mb-1.5">
+                                <label className="text-xs font-bold text-[#112A45] uppercase tracking-wider block mb-1.5">
                                     Description
                                 </label>
                                 <textarea
                                     placeholder="Summary of topics covered, prerequisites, or notes..."
                                     value={lessonForm.description}
                                     onChange={e => setLessonForm({ ...lessonForm, description: e.target.value })}
-                                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 h-20 resize-none"
+                                    className="w-full bg-[#F4F7FA] border border-[#E3E8ED] rounded-xl px-4 py-2.5 text-sm text-[#112A45] placeholder-[#656D75] focus:outline-none focus:ring-2 focus:ring-[#25B8D9]/30 h-20 resize-none"
                                 />
                             </div>
 
                             <div>
-                                <label className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider block mb-1.5">
+                                <label className="text-xs font-bold text-[#112A45] uppercase tracking-wider block mb-1.5">
                                     Google Drive Video Link *
                                 </label>
                                 <input
@@ -2276,23 +2103,23 @@ export default function AdminDashboard() {
                                         setPreviewBroken(false)
                                         setLessonForm({ ...lessonForm, drive_url: e.target.value })
                                     }}
-                                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
+                                    className="w-full bg-[#F4F7FA] border border-[#E3E8ED] rounded-xl px-4 py-2.5 text-sm text-[#112A45] placeholder-[#656D75] focus:outline-none focus:ring-2 focus:ring-[#25B8D9]/30"
                                     required
                                 />
-                                <p className="text-[11px] text-slate-400 mt-1">Paste any Google Drive share link to the video file.</p>
+                                <p className="text-[11px] text-[#656D75] mt-1">Paste any Google Drive share link to the video file.</p>
                             </div>
 
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                                 <div>
                                     <div className="flex justify-between items-center mb-1.5">
-                                        <label className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+                                        <label className="text-xs font-bold text-[#112A45] uppercase tracking-wider">
                                             Thumbnail URL
                                         </label>
                                         {lessonForm.drive_url && !lessonForm.thumbnail_url && (
                                             <button
                                                 type="button"
                                                 onClick={() => setLessonForm({ ...lessonForm, thumbnail_url: lessonForm.drive_url })}
-                                                className="text-[10px] text-indigo-600 dark:text-indigo-400 hover:underline font-semibold cursor-pointer"
+                                                className="text-[10px] text-[#25B8D9] hover:underline font-semibold cursor-pointer"
                                             >
                                                 Use Drive Link
                                             </button>
@@ -2306,26 +2133,26 @@ export default function AdminDashboard() {
                                             setPreviewBroken(false)
                                             setLessonForm({ ...lessonForm, thumbnail_url: e.target.value })
                                         }}
-                                        className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
+                                        className="w-full bg-[#F4F7FA] border border-[#E3E8ED] rounded-xl px-4 py-2.5 text-sm text-[#112A45] placeholder-[#656D75] focus:outline-none focus:ring-2 focus:ring-[#25B8D9]/30"
                                     />
                                 </div>
                                 <div>
-                                    <label className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider block mb-1.5">
+                                    <label className="text-xs font-bold text-[#112A45] uppercase tracking-wider block mb-1.5">
                                         Display Order
                                     </label>
                                     <input
                                         type="number"
                                         value={lessonForm.display_order}
                                         onChange={e => setLessonForm({ ...lessonForm, display_order: parseInt(e.target.value) || 0 })}
-                                        className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-white/10 rounded-xl px-4 py-2.5 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
+                                        className="w-full bg-[#F4F7FA] border border-[#E3E8ED] rounded-xl px-4 py-2.5 text-sm text-[#112A45] placeholder-[#656D75] focus:outline-none focus:ring-2 focus:ring-[#25B8D9]/30"
                                     />
                                 </div>
                             </div>
 
                             {/* Live Thumbnail Preview & Status */}
                             {(lessonForm.thumbnail_url || lessonForm.drive_url) && (
-                                <div className="bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-white/10 rounded-2xl p-3.5 flex gap-3.5 items-center">
-                                    <div className="w-20 h-14 rounded-xl bg-slate-200 dark:bg-slate-900 border border-slate-300 dark:border-white/10 flex items-center justify-center shrink-0 overflow-hidden relative shadow-inner">
+                                <div className="bg-[#F4F7FA] border border-[#E3E8ED] rounded-2xl p-3.5 flex gap-3.5 items-center">
+                                    <div className="w-20 h-14 rounded-xl bg-white border border-[#E3E8ED] flex items-center justify-center shrink-0 overflow-hidden relative shadow-inner">
                                         {getLessonThumbnail(lessonForm.thumbnail_url, lessonForm.drive_url) && !previewBroken ? (
                                             <img 
                                                 src={getLessonThumbnail(lessonForm.thumbnail_url, lessonForm.drive_url)!} 
@@ -2345,7 +2172,7 @@ export default function AdminDashboard() {
                                                 className="w-full h-full object-cover" 
                                             />
                                         ) : (
-                                            <div className="text-[10px] text-slate-400 font-mono text-center px-1">
+                                            <div className="text-[10px] text-[#656D75] font-mono text-center px-1">
                                                 {previewBroken ? "No Preview" : "Loading..."}
                                             </div>
                                         )}
@@ -2353,14 +2180,14 @@ export default function AdminDashboard() {
                                     <div className="flex-1 min-w-0">
                                         <div className="flex items-center gap-1.5 text-xs font-semibold">
                                             {extractDriveFileId(lessonForm.thumbnail_url || lessonForm.drive_url) ? (
-                                                <span className="text-indigo-600 dark:text-indigo-400 flex items-center gap-1 font-bold">
+                                                <span className="text-[#112A45] flex items-center gap-1 font-bold">
                                                     <span>📁 Google Drive File Detected</span>
                                                 </span>
                                             ) : (
-                                                <span className="text-slate-600 dark:text-slate-300">Custom Image Link</span>
+                                                <span className="text-[#656D75]">Custom Image Link</span>
                                             )}
                                         </div>
-                                        <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
+                                        <p className="text-[11px] text-[#656D75] mt-1">
                                             {!previewBroken 
                                                 ? "✅ Thumbnail preview ready for student dashboard" 
                                                 : "⚠️ Preview not available. Please verify the Google Drive file is shared to 'Anyone with the link' (Viewer)"
@@ -2371,25 +2198,25 @@ export default function AdminDashboard() {
                             )}
 
                             {/* Google Drive Tip Box */}
-                            <div className="bg-indigo-500/5 dark:bg-indigo-500/10 border border-indigo-500/20 rounded-xl p-3 text-[11px] text-slate-600 dark:text-slate-400 flex items-start gap-2.5">
+                            <div className="bg-[#25B8D9]/10 border border-[#25B8D9]/25 rounded-xl p-3 text-[11px] text-[#656D75] flex items-start gap-2.5">
                                 <span className="text-base shrink-0">💡</span>
                                 <div>
-                                    <strong className="text-slate-800 dark:text-slate-200">Google Drive Access Notice:</strong> Ensure the file&apos;s General Access in Google Drive is set to <span className="text-indigo-600 dark:text-indigo-400 font-bold">&quot;Anyone with the link&quot; (Viewer)</span> so verified students can stream the video.
+                                    <strong className="text-[#112A45]">Google Drive Access Notice:</strong> Ensure the file&apos;s General Access in Google Drive is set to <span className="text-[#112A45] font-bold">&quot;Anyone with the link&quot; (Viewer)</span> so verified students can stream the video.
                                 </div>
                             </div>
 
-                            <div className="flex gap-2.5 justify-end pt-3 border-t border-slate-200/80 dark:border-white/5">
+                            <div className="flex gap-2.5 justify-end pt-3 border-t border-[#E3E8ED]">
                                 <button
                                     type="button"
                                     onClick={() => setShowLessonModal(false)}
-                                    className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 transition"
+                                    className="px-4 py-2 rounded-xl text-xs font-semibold text-[#656D75] hover:bg-[#F4F7FA] transition"
                                 >
                                     Cancel
                                 </button>
                                 <button
                                     type="submit"
                                     disabled={savingLesson}
-                                    className="px-5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-indigo-600 to-violet-600 hover:brightness-110 text-white shadow-md shadow-indigo-600/20 transition disabled:opacity-50 cursor-pointer"
+                                    className="px-5 py-2 rounded-xl text-xs font-bold bg-[#112A45] hover:bg-[#1a3c61] text-white shadow-md shadow-[#112A45]/20 transition disabled:opacity-50 cursor-pointer"
                                 >
                                     {savingLesson ? 'Saving...' : 'Save Lesson'}
                                 </button>
@@ -2416,14 +2243,14 @@ export default function AdminDashboard() {
 
             {/* ── CUSTOM CONFIRMATION DIALOG OVERLAY ── */}
             {confirmDialog.show && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 backdrop-blur-md px-4 animate-fade-in">
-                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 rounded-2xl w-full max-w-md shadow-2xl p-6 relative">
-                        <h4 className="font-extrabold text-slate-900 dark:text-white text-base tracking-tight mb-2">{confirmDialog.title}</h4>
-                        <p className="text-slate-500 dark:text-slate-400 text-xs leading-relaxed mb-6">{confirmDialog.message}</p>
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#112A45]/40 backdrop-blur-md px-4 animate-fade-in">
+                    <div className="bg-white border border-[#E3E8ED] rounded-2xl w-full max-w-md shadow-2xl p-6 relative">
+                        <h4 className="font-extrabold text-[#112A45] text-base tracking-tight mb-2">{confirmDialog.title}</h4>
+                        <p className="text-[#656D75] text-xs leading-relaxed mb-6">{confirmDialog.message}</p>
                         <div className="flex justify-end gap-3">
                             <button
                                 onClick={() => setConfirmDialog(prev => ({ ...prev, show: false }))}
-                                className="text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/5 px-4 py-2 rounded-xl transition"
+                                className="text-xs font-semibold text-[#656D75] hover:bg-[#F4F7FA] px-4 py-2 rounded-xl transition"
                             >
                                 Cancel
                             </button>
@@ -2443,10 +2270,10 @@ export default function AdminDashboard() {
                 {toasts.map(t => (
                     <div
                         key={t.id}
-                        className={`p-4 rounded-xl border backdrop-blur-xl shadow-2xl flex items-start gap-3 transition-all duration-300 animate-slide-in ${
-                            t.type === 'success' ? 'bg-green-500/10 border-green-500/20 text-green-300' :
-                            t.type === 'error' ? 'bg-red-500/10 border-red-500/20 text-red-300' :
-                            'bg-indigo-500/10 border-indigo-500/20 text-indigo-300'
+                        className={`p-4 rounded-xl border backdrop-blur-xl shadow-xl flex items-start gap-3 transition-all duration-300 animate-slide-in ${
+                            t.type === 'success' ? 'bg-emerald-50 border-emerald-200 text-emerald-800' :
+                            t.type === 'error' ? 'bg-red-50 border-red-200 text-red-700' :
+                            'bg-white border-[#25B8D9]/40 text-[#112A45]'
                         }`}
                     >
                         {t.type === 'success' && (
