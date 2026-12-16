@@ -317,23 +317,23 @@ export function BulkLessonUploadModal({
   const selectedUnitObj = units.find(u => u.id === targetUnitId)
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 overflow-y-auto animate-in fade-in duration-200">
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 rounded-3xl max-w-3xl w-full p-6 sm:p-7 shadow-2xl space-y-6 my-8 max-h-[92vh] flex flex-col">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#112A45]/40 backdrop-blur-sm p-4 overflow-y-auto animate-in fade-in duration-200">
+      <div className="bg-white border border-[#E3E8ED] rounded-3xl max-w-3xl w-full p-6 sm:p-7 shadow-2xl space-y-6 my-8 max-h-[92vh] flex flex-col">
         
         {/* Header */}
-        <div className="flex items-start justify-between pb-4 border-b border-slate-100 dark:border-white/5 shrink-0">
+        <div className="flex items-start justify-between pb-4 border-b border-[#E3E8ED] shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
-              <FileSpreadsheet className="w-5 h-5" />
+            <div className="w-10 h-10 rounded-2xl bg-[#25B8D9]/10 border border-[#25B8D9]/25 text-[#112A45] flex items-center justify-center shrink-0">
+              <FileSpreadsheet className="w-5 h-5 text-[#25B8D9]" />
             </div>
             <div>
-              <h3 className="text-lg font-black text-slate-900 dark:text-white flex items-center gap-2">
+              <h3 className="text-lg font-black text-[#112A45] flex items-center gap-2">
                 <span>Bulk Lesson CSV Uploader</span>
-                <span className="text-[10px] font-extrabold uppercase bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20 px-2 py-0.5 rounded-full">
+                <span className="text-[10px] font-extrabold uppercase bg-[#25B8D9]/10 text-[#112A45] border border-[#25B8D9]/25 px-2 py-0.5 rounded-full">
                   Batch
                 </span>
               </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+              <p className="text-xs text-[#656D75] mt-0.5">
                 Upload multiple video lessons at once from a CSV spreadsheet.
               </p>
             </div>
@@ -344,7 +344,7 @@ export function BulkLessonUploadModal({
               handleResetModal()
               onClose()
             }}
-            className="p-1 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+            className="p-1 rounded-xl text-[#656D75] hover:text-[#112A45] hover:bg-[#F4F7FA] transition"
           >
             <X className="w-5 h-5" />
           </button>
@@ -354,21 +354,21 @@ export function BulkLessonUploadModal({
         <div className="flex-1 overflow-y-auto space-y-5 pr-1">
           
           {/* Target Grade & Unit Selection */}
-          <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-white/5 space-y-3">
+          <div className="p-4 rounded-2xl bg-[#F4F7FA] border border-[#E3E8ED] space-y-3">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#656D75] mb-1">
                   Target Curriculum Unit *
                 </label>
-                <div className="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-300">
-                  <span className="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 font-bold">
+                <div className="flex items-center gap-2 text-xs font-semibold text-[#112A45]">
+                  <span className="px-2.5 py-1 rounded-lg bg-[#25B8D9]/10 border border-[#25B8D9]/25 text-[#112A45] font-bold">
                     📚 {gradeName || 'Selected Grade'}
                   </span>
-                  <span className="text-slate-400">/</span>
+                  <span className="text-[#656D75]">/</span>
                   <select
                     value={targetUnitId || ''}
                     onChange={(e) => setSelectedUnitOverride(Number(e.target.value) || null)}
-                    className="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+                    className="px-3 py-1.5 rounded-xl bg-white border border-[#E3E8ED] text-xs font-bold text-[#112A45] focus:outline-none focus:ring-2 focus:ring-[#25B8D9]/40"
                   >
                     {units.map(u => (
                       <option key={u.id} value={u.id}>
@@ -383,10 +383,10 @@ export function BulkLessonUploadModal({
               <button
                 type="button"
                 onClick={handleDownloadTemplate}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-indigo-200 dark:border-indigo-800/80 bg-indigo-50/50 dark:bg-indigo-950/30 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-100/50 dark:hover:bg-indigo-900/40 font-bold text-xs transition shrink-0 shadow-xs cursor-pointer active:scale-95"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#25B8D9]/30 bg-white text-[#112A45] hover:bg-[#25B8D9]/10 font-bold text-xs transition shrink-0 shadow-xs cursor-pointer active:scale-95"
                 title="Download CSV format template"
               >
-                <Download className="w-3.5 h-3.5" />
+                <Download className="w-3.5 h-3.5 text-[#25B8D9]" />
                 <span>Download Sample CSV</span>
               </button>
             </div>
@@ -403,10 +403,10 @@ export function BulkLessonUploadModal({
             onClick={() => fileInputRef.current?.click()}
             className={`border-2 border-dashed rounded-2xl p-6 sm:p-8 text-center cursor-pointer transition-all ${
               isDragging
-                ? 'border-indigo-500 bg-indigo-50/50 dark:bg-indigo-950/20 scale-[1.01]'
+                ? 'border-[#25B8D9] bg-[#25B8D9]/5 scale-[1.01]'
                 : file
-                ? 'border-emerald-500/50 bg-emerald-50/20 dark:bg-emerald-950/10'
-                : 'border-slate-300 dark:border-white/10 hover:border-indigo-400 dark:hover:border-indigo-500/40 hover:bg-slate-50 dark:hover:bg-slate-800/30'
+                ? 'border-emerald-500/50 bg-emerald-50/40'
+                : 'border-[#E3E8ED] hover:border-[#25B8D9] hover:bg-[#F4F7FA]'
             }`}
           >
             <input
@@ -421,28 +421,28 @@ export function BulkLessonUploadModal({
               }}
             />
 
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-indigo-500/10 to-violet-500/10 border border-indigo-500/20 flex items-center justify-center mx-auto mb-3 text-indigo-600 dark:text-indigo-400">
+            <div className="w-12 h-12 rounded-2xl bg-[#25B8D9]/10 border border-[#25B8D9]/25 flex items-center justify-center mx-auto mb-3 text-[#25B8D9]">
               <Upload className="w-6 h-6" />
             </div>
 
             {file ? (
               <div className="space-y-1">
-                <p className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white flex items-center justify-center gap-1.5">
+                <p className="text-xs sm:text-sm font-bold text-[#112A45] flex items-center justify-center gap-1.5">
                   <FileSpreadsheet className="w-4 h-4 text-emerald-500" />
                   <span>{file.name}</span>
-                  <span className="text-slate-400 font-normal">({(file.size / 1024).toFixed(1)} KB)</span>
+                  <span className="text-[#656D75] font-normal">({(file.size / 1024).toFixed(1)} KB)</span>
                 </p>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                <p className="text-[11px] text-[#656D75]">
                   Click or drag another file to replace.
                 </p>
               </div>
             ) : (
               <div className="space-y-1">
-                <p className="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-200">
-                  Drop your CSV file here, or <span className="text-indigo-600 dark:text-indigo-400 underline">browse</span>
+                <p className="text-xs sm:text-sm font-bold text-[#112A45]">
+                  Drop your CSV file here, or <span className="text-[#25B8D9] underline">browse</span>
                 </p>
-                <p className="text-[11px] text-slate-400 dark:text-slate-500">
-                  Supports .csv with columns: <code className="font-mono text-indigo-500">title, drive_url, description, display_order</code>
+                <p className="text-[11px] text-[#656D75]">
+                  Supports .csv with columns: <code className="font-mono text-[#112A45]">title, drive_url, description, display_order</code>
                 </p>
               </div>
             )}
@@ -450,7 +450,7 @@ export function BulkLessonUploadModal({
 
           {/* Parse Error Alert */}
           {parseError && (
-            <div className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-700 dark:text-rose-400 text-xs flex items-center gap-2">
+            <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs flex items-center gap-2">
               <AlertCircle className="w-4 h-4 shrink-0" />
               <span>{parseError}</span>
             </div>
@@ -461,10 +461,10 @@ export function BulkLessonUploadModal({
             <div className="space-y-3">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-[#112A45]">
                     Preview Parsed Lessons
                   </h4>
-                  <span className="text-xs font-bold text-slate-400">({parsedRows.length} total)</span>
+                  <span className="text-xs font-bold text-[#656D75]">({parsedRows.length} total)</span>
                 </div>
 
                 {/* Filter Pills */}
@@ -474,8 +474,8 @@ export function BulkLessonUploadModal({
                     onClick={() => setFilterMode('all')}
                     className={`px-2.5 py-1 rounded-lg font-bold transition ${
                       filterMode === 'all'
-                        ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900'
-                        : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200'
+                        ? 'bg-[#112A45] text-white'
+                        : 'bg-[#F4F7FA] text-[#656D75] hover:bg-[#E3E8ED]'
                     }`}
                   >
                     All ({parsedRows.length})
@@ -486,7 +486,7 @@ export function BulkLessonUploadModal({
                     className={`px-2.5 py-1 rounded-lg font-bold transition flex items-center gap-1 ${
                       filterMode === 'valid'
                         ? 'bg-emerald-600 text-white'
-                        : 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/20'
+                        : 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
                     }`}
                   >
                     <CheckCircle2 className="w-3 h-3" />
@@ -499,7 +499,7 @@ export function BulkLessonUploadModal({
                       className={`px-2.5 py-1 rounded-lg font-bold transition flex items-center gap-1 ${
                         filterMode === 'errors'
                           ? 'bg-rose-600 text-white'
-                          : 'bg-rose-500/10 text-rose-600 dark:text-rose-400 hover:bg-rose-500/20'
+                          : 'bg-rose-50 text-rose-700 hover:bg-rose-100'
                       }`}
                     >
                       <XCircle className="w-3 h-3" />
@@ -510,9 +510,9 @@ export function BulkLessonUploadModal({
               </div>
 
               {/* Table */}
-              <div className="rounded-xl border border-slate-200 dark:border-white/10 overflow-hidden max-h-56 overflow-y-auto">
+              <div className="rounded-xl border border-[#E3E8ED] overflow-hidden max-h-56 overflow-y-auto">
                 <table className="w-full text-left border-collapse text-xs">
-                  <thead className="bg-slate-50 dark:bg-slate-800/60 sticky top-0 border-b border-slate-200 dark:border-white/10 text-[10px] uppercase font-bold text-slate-500 dark:text-slate-400">
+                  <thead className="bg-[#F4F7FA] sticky top-0 border-b border-[#E3E8ED] text-[10px] uppercase font-bold text-[#656D75]">
                     <tr>
                       <th className="py-2 px-3 w-10 text-center">#</th>
                       <th className="py-2 px-3 w-20">Status</th>
@@ -521,40 +521,40 @@ export function BulkLessonUploadModal({
                       <th className="py-2 px-3">Description</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 dark:divide-white/5">
+                  <tbody className="divide-y divide-[#E3E8ED]">
                     {displayedRows.map((r) => (
                       <tr
                         key={r.index}
-                        className={`hover:bg-slate-50/80 dark:hover:bg-white/[0.02] ${
-                          !r.isValid ? 'bg-rose-500/[0.04]' : ''
+                        className={`hover:bg-[#F4F7FA] ${
+                          !r.isValid ? 'bg-rose-50/50' : ''
                         }`}
                       >
-                        <td className="py-2 px-3 text-center text-slate-400 font-mono text-[11px]">
+                        <td className="py-2 px-3 text-center text-[#656D75] font-mono text-[11px]">
                           {r.index}
                         </td>
                         <td className="py-2 px-3">
                           {r.isValid ? (
-                            <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-600 dark:text-emerald-400">
+                            <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-600">
                               <CheckCircle2 className="w-3 h-3" />
                               <span>Ready</span>
                             </span>
                           ) : (
-                            <span className="inline-flex items-center gap-1 text-[10px] font-bold text-rose-600 dark:text-rose-400" title={r.errorReason}>
+                            <span className="inline-flex items-center gap-1 text-[10px] font-bold text-rose-600" title={r.errorReason}>
                               <XCircle className="w-3 h-3" />
                               <span>{r.errorReason}</span>
                             </span>
                           )}
                         </td>
-                        <td className="py-2 px-3 font-semibold text-slate-900 dark:text-white max-w-[200px] truncate">
+                        <td className="py-2 px-3 font-semibold text-[#112A45] max-w-[200px] truncate">
                           {r.title || <span className="text-rose-400 italic">Empty</span>}
                         </td>
-                        <td className="py-2 px-3 text-slate-500 dark:text-slate-400 font-mono text-[11px] max-w-[180px] truncate">
+                        <td className="py-2 px-3 text-[#656D75] font-mono text-[11px] max-w-[180px] truncate">
                           {r.drive_url ? (
                             <a
                               href={r.drive_url}
                               target="_blank"
                               rel="noreferrer"
-                              className="inline-flex items-center gap-1 hover:text-indigo-500 hover:underline"
+                              className="inline-flex items-center gap-1 hover:text-[#25B8D9] hover:underline"
                             >
                               <span className="truncate max-w-[150px]">{r.drive_url}</span>
                               <ExternalLink className="w-2.5 h-2.5 shrink-0" />
@@ -563,7 +563,7 @@ export function BulkLessonUploadModal({
                             <span className="text-rose-400 italic">Missing</span>
                           )}
                         </td>
-                        <td className="py-2 px-3 text-slate-400 text-[11px] max-w-[160px] truncate">
+                        <td className="py-2 px-3 text-[#656D75] text-[11px] max-w-[160px] truncate">
                           {r.description || '—'}
                         </td>
                       </tr>
@@ -573,8 +573,8 @@ export function BulkLessonUploadModal({
               </div>
 
               {/* Instructions Tip */}
-              <div className="flex items-start gap-2 text-[11px] text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-white/[0.02] p-3 rounded-xl border border-slate-200/60 dark:border-white/5">
-                <HelpCircle className="w-3.5 h-3.5 text-indigo-500 shrink-0 mt-0.5" />
+              <div className="flex items-start gap-2 text-[11px] text-[#656D75] bg-[#F4F7FA] p-3 rounded-xl border border-[#E3E8ED]">
+                <HelpCircle className="w-3.5 h-3.5 text-[#25B8D9] shrink-0 mt-0.5" />
                 <p>
                   Rows with errors will be skipped automatically during upload. Display orders will automatically continue sequentially after existing lessons in <strong>{selectedUnitObj?.name || 'this unit'}</strong>.
                 </p>
@@ -585,10 +585,10 @@ export function BulkLessonUploadModal({
         </div>
 
         {/* Modal Actions Footer */}
-        <div className="flex items-center justify-between pt-4 border-t border-slate-100 dark:border-white/5 shrink-0">
-          <div className="text-xs text-slate-500 dark:text-slate-400">
+        <div className="flex items-center justify-between pt-4 border-t border-[#E3E8ED] shrink-0">
+          <div className="text-xs text-[#656D75]">
             {validCount > 0 ? (
-              <span className="font-semibold text-emerald-600 dark:text-emerald-400">
+              <span className="font-semibold text-emerald-600">
                 {validCount} {validCount === 1 ? 'lesson' : 'lessons'} ready to upload
               </span>
             ) : (
@@ -603,7 +603,7 @@ export function BulkLessonUploadModal({
                 handleResetModal()
                 onClose()
               }}
-              className="px-4 py-2 rounded-xl border border-slate-200 dark:border-white/10 text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+              className="px-4 py-2 rounded-xl border border-[#E3E8ED] text-xs font-bold text-[#112A45] hover:bg-[#F4F7FA] transition"
             >
               Cancel
             </button>
@@ -614,8 +614,8 @@ export function BulkLessonUploadModal({
               disabled={validCount === 0 || uploading || !targetUnitId}
               className={`px-5 py-2.5 rounded-xl font-bold text-xs shadow-md transition flex items-center gap-2 ${
                 validCount > 0 && !uploading && targetUnitId
-                  ? 'bg-gradient-to-r from-indigo-600 to-violet-600 hover:brightness-110 text-white shadow-indigo-600/25 active:scale-95 cursor-pointer'
-                  : 'bg-slate-200 dark:bg-slate-800 text-slate-400 cursor-not-allowed shadow-none'
+                  ? 'bg-[#112A45] hover:bg-[#1a3c61] text-white shadow-[#112A45]/25 active:scale-95 cursor-pointer'
+                  : 'bg-[#E3E8ED] text-[#656D75] cursor-not-allowed shadow-none'
               }`}
             >
               {uploading ? (

@@ -5,7 +5,6 @@ import { useRouter } from 'next/navigation'
 import { useAuthStore } from '@/store/authStore'
 import api from '@/lib/api'
 import Link from 'next/link'
-import { ThemeToggle } from '@/components/ThemeToggle'
 import { 
   GraduationCap, 
   BookOpen, 
@@ -60,10 +59,10 @@ export default function Dashboard() {
   }, [user, loading, router])
 
   const gradeGradients = [
-    'from-indigo-600 via-indigo-500 to-blue-600 shadow-indigo-500/20 hover:shadow-indigo-500/35',
-    'from-purple-600 via-violet-500 to-pink-600 shadow-purple-500/20 hover:shadow-purple-500/35',
-    'from-emerald-600 via-teal-500 to-cyan-600 shadow-emerald-500/20 hover:shadow-emerald-500/35',
-    'from-blue-600 via-indigo-500 to-violet-600 shadow-blue-500/20 hover:shadow-blue-500/35',
+    'from-[#112A45] to-[#25B8D9] shadow-[#25B8D9]/20 hover:shadow-[#25B8D9]/35',
+    'from-[#25B8D9] to-[#112A45] shadow-[#112A45]/20 hover:shadow-[#112A45]/35',
+    'from-[#112A45] to-[#1a3d63] shadow-[#112A45]/20 hover:shadow-[#25B8D9]/30',
+    'from-[#25B8D9] to-[#1fa3c2] shadow-[#25B8D9]/20 hover:shadow-[#25B8D9]/35',
   ]
 
   const gradeIcons = [
@@ -79,46 +78,48 @@ export default function Dashboard() {
     return (
       <div className="min-h-screen flex items-center justify-center bg-transparent">
         <div className="relative z-10 flex flex-col items-center gap-4">
-          <div className="animate-spin rounded-full h-12 w-12 border-4 border-indigo-600 dark:border-indigo-400 border-t-transparent"></div>
-          <span className="text-slate-500 dark:text-slate-400 font-medium text-sm tracking-wide">Loading workspace...</span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/graduation.svg"
+            alt="Loading"
+            className="w-24 h-24 object-contain animate-pulse"
+          />
+          <span className="text-[#112A45] font-bold text-sm tracking-wide animate-pulse">Loading workspace...</span>
         </div>
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen bg-transparent text-slate-900 dark:text-slate-100 relative overflow-hidden transition-colors duration-300">
+    <div className="min-h-screen bg-transparent text-[#112A45] relative overflow-hidden transition-colors duration-300">
 
       {/* Header / Navbar */}
-      <header className="sticky top-0 z-40 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl border-b border-slate-200/80 dark:border-white/5 px-6 py-4 transition-all">
+      <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-xl border-b border-[#E3E8ED] px-6 py-4 transition-all">
         <div className="max-w-6xl mx-auto flex justify-between items-center">
           {/* Logo */}
           <Link href="/dashboard" className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center text-white shadow-lg shadow-indigo-500/20">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#112A45] to-[#25B8D9] flex items-center justify-center text-white shadow-lg shadow-[#25B8D9]/20">
               <GraduationCap className="w-5 h-5" />
             </div>
             <div className="flex flex-col">
-              <span className="text-lg sm:text-xl font-black tracking-tight bg-gradient-to-r from-indigo-600 to-violet-600 dark:from-white dark:to-slate-300 bg-clip-text text-transparent">
+              <span className="text-lg sm:text-xl font-black tracking-tight bg-gradient-to-r from-[#112A45] to-[#25B8D9] bg-clip-text text-transparent">
                 #ict_for_future
               </span>
-              <span className="text-[9px] uppercase font-bold tracking-widest text-slate-400 dark:text-slate-500 -mt-1">
+              <span className="text-[9px] uppercase font-bold tracking-widest text-[#656D75] -mt-1">
                 Student Workspace
               </span>
             </div>
           </Link>
 
-          {/* Right Action Bar (Profile + Theme Toggle + Sign Out) */}
+          {/* Right Action Bar (Profile + Sign Out) */}
           <div className="flex items-center gap-3 sm:gap-4">
-            {/* Top-Right Theme Toggle Button */}
-            <ThemeToggle />
-
             {/* Profile Info Badge (Desktop / Tablet view) */}
             <Link
               href="/profile"
-              className="hidden md:flex items-center gap-3 bg-white dark:bg-white/[0.03] hover:bg-slate-50 dark:hover:bg-white/[0.06] border border-slate-200 dark:border-white/[0.08] rounded-2xl px-3.5 py-1.5 shadow-sm transition group"
+              className="hidden md:flex items-center gap-3 bg-white hover:bg-[#E3E8ED]/40 border border-[#E3E8ED] rounded-2xl px-3.5 py-1.5 shadow-sm transition group"
               title="View and Edit Profile"
             >
-              <div className="w-8 h-8 rounded-xl overflow-hidden bg-indigo-500/15 dark:bg-indigo-500/20 flex items-center justify-center text-indigo-600 dark:text-indigo-400 font-bold text-xs shrink-0 border border-indigo-500/20">
+              <div className="w-8 h-8 rounded-xl overflow-hidden bg-[#25B8D9]/15 flex items-center justify-center text-[#112A45] font-bold text-xs shrink-0 border border-[#25B8D9]/30">
                 {profile?.avatar_url ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
@@ -131,22 +132,22 @@ export default function Dashboard() {
                 )}
               </div>
               <div className="hidden sm:block text-left">
-                <p className="text-xs font-bold text-slate-800 dark:text-slate-200 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition leading-tight">
+                <p className="text-xs font-bold text-[#112A45] group-hover:text-[#25B8D9] transition leading-tight">
                   {profile?.full_name || user?.email?.split('@')[0]}
                 </p>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-tight truncate max-w-[130px]">
+                <p className="text-[11px] text-[#656D75] leading-tight truncate max-w-[130px]">
                   {user?.email}
                 </p>
               </div>
               
               {/* Verification Status Badge */}
               {profile?.is_verified ? (
-                <span className="flex items-center gap-1 bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-[10px] font-semibold px-2 py-0.5 rounded-full">
-                  <CheckCircle2 className="w-2.5 h-2.5" />
+                <span className="flex items-center gap-1 bg-[#25B8D9]/15 border border-[#25B8D9]/30 text-[#112A45] text-[10px] font-semibold px-2 py-0.5 rounded-full">
+                  <CheckCircle2 className="w-2.5 h-2.5 text-[#25B8D9]" />
                   <span>Verified</span>
                 </span>
               ) : (
-                <span className="flex items-center gap-1 bg-amber-500/10 border border-amber-500/20 text-amber-600 dark:text-amber-400 text-[10px] font-semibold px-2 py-0.5 rounded-full">
+                <span className="flex items-center gap-1 bg-amber-500/10 border border-amber-500/20 text-amber-700 text-[10px] font-semibold px-2 py-0.5 rounded-full">
                   <ShieldAlert className="w-2.5 h-2.5" />
                   <span>Pending</span>
                 </span>
@@ -156,7 +157,7 @@ export default function Dashboard() {
             {/* Sign Out Button (Desktop / Tablet view) */}
             <button
               onClick={signOut}
-              className="hidden md:flex items-center gap-1.5 bg-red-500/10 hover:bg-red-500/20 border border-red-500/20 hover:border-red-500/30 text-red-600 dark:text-red-400 text-xs font-semibold px-3.5 py-2.5 rounded-xl transition duration-200"
+              className="hidden md:flex items-center gap-1.5 bg-red-500/10 hover:bg-red-500/20 border border-red-500/20 hover:border-red-500/30 text-red-600 text-xs font-semibold px-3.5 py-2.5 rounded-xl transition duration-200"
               title="Sign Out"
             >
               <LogOut className="w-4 h-4" />
@@ -170,24 +171,24 @@ export default function Dashboard() {
       <main className="max-w-6xl mx-auto px-6 py-8 sm:py-10 relative z-10 space-y-10">
         
         {/* Hero Greeting Section */}
-        <section className="bg-gradient-to-r from-indigo-50 via-white to-violet-50 dark:from-indigo-950/40 dark:via-slate-900/40 dark:to-violet-950/40 border border-slate-200/80 dark:border-white/[0.06] rounded-3xl p-6 sm:p-10 relative overflow-hidden shadow-xl dark:shadow-2xl">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-500/10 rounded-full blur-3xl -z-10" />
+        <section className="bg-gradient-to-r from-white via-[#F4F7FA] to-[#E3E8ED]/60 border border-[#E3E8ED] rounded-3xl p-6 sm:p-10 relative overflow-hidden shadow-xl shadow-[#112A45]/5">
+          <div className="absolute top-0 right-0 w-64 h-64 bg-[#25B8D9]/10 rounded-full blur-3xl -z-10" />
           
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
             <div className="space-y-2">
-              <div className="flex items-center gap-2 text-indigo-600 dark:text-indigo-400 text-xs font-bold tracking-wider uppercase">
+              <div className="flex items-center gap-2 text-[#25B8D9] text-xs font-bold tracking-wider uppercase">
                 <Sparkles className="w-4 h-4" />
                 <span>Student Learning Space</span>
                 {isAdmin && (
-                  <span className="bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20 text-[10px] px-2 py-0.5 rounded-full uppercase tracking-wider font-extrabold ml-2">
+                  <span className="bg-[#112A45]/10 text-[#112A45] border border-[#112A45]/20 text-[10px] px-2 py-0.5 rounded-full uppercase tracking-wider font-extrabold ml-2">
                     Admin Preview
                   </span>
                 )}
               </div>
-              <h2 className="text-2xl sm:text-4xl font-black tracking-tight text-slate-900 dark:text-white">
+              <h2 className="text-2xl sm:text-4xl font-black tracking-tight text-[#112A45]">
                 {greeting}, {profile?.full_name || 'Student'}! 👋
               </h2>
-              <p className="text-slate-600 dark:text-slate-400 text-sm sm:text-base max-w-xl leading-relaxed">
+              <p className="text-[#656D75] text-sm sm:text-base max-w-xl leading-relaxed">
                 {isAdmin
                   ? 'Viewing all published curriculum grades with administrative privileges.'
                   : grades.length === 1
@@ -199,15 +200,15 @@ export default function Dashboard() {
               <div className="flex items-center gap-3 pt-1">
                 <Link
                   href="/profile"
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 bg-white dark:bg-slate-900/80 hover:bg-slate-50 dark:hover:bg-slate-800 border border-slate-200 dark:border-white/[0.08] px-3.5 py-1.5 rounded-xl shadow-xs transition"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#112A45] hover:text-[#25B8D9] bg-white hover:bg-[#E3E8ED]/40 border border-[#E3E8ED] px-3.5 py-1.5 rounded-xl shadow-xs transition"
                 >
-                  <User className="w-3.5 h-3.5 text-indigo-500" />
+                  <User className="w-3.5 h-3.5 text-[#25B8D9]" />
                   <span>Manage Profile</span>
                 </Link>
                 {isAdmin && (
                   <Link
                     href="/admin/dashboard"
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-purple-600 dark:text-purple-400 hover:text-purple-700 bg-purple-500/10 border border-purple-500/20 px-3.5 py-1.5 rounded-xl transition"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#112A45] hover:text-[#25B8D9] bg-[#25B8D9]/15 border border-[#25B8D9]/30 px-3.5 py-1.5 rounded-xl transition"
                   >
                     <span>Admin Dashboard</span>
                   </Link>
@@ -216,12 +217,12 @@ export default function Dashboard() {
             </div>
             
             {/* Metrics card */}
-            <div className="flex items-center gap-3.5 bg-white dark:bg-slate-900/60 backdrop-blur border border-slate-200 dark:border-white/[0.08] rounded-2xl p-4 w-full md:w-auto min-w-[200px] shadow-sm">
-              <div className="w-11 h-11 rounded-xl bg-indigo-500/10 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
+            <div className="flex items-center gap-3.5 bg-white backdrop-blur border border-[#E3E8ED] rounded-2xl p-4 w-full md:w-auto min-w-[200px] shadow-sm">
+              <div className="w-11 h-11 rounded-xl bg-[#25B8D9]/15 flex items-center justify-center text-[#25B8D9]">
                 <BookOpen className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
+                <p className="text-xl sm:text-2xl font-black text-[#112A45]">
                   {isAdmin
                     ? `${grades.length} Grades`
                     : grades.length === 1
@@ -230,7 +231,7 @@ export default function Dashboard() {
                         ? `${grades.length} Grades`
                         : 'Not Assigned'}
                 </p>
-                <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">
+                <p className="text-xs text-[#656D75] font-medium">
                   {isAdmin ? 'Available Grades' : grades.length > 1 ? 'Enrolled Classes' : 'Assigned Grade'}
                 </p>
               </div>
@@ -240,10 +241,10 @@ export default function Dashboard() {
           {/* Pending Verification Notice */}
           {!profile?.is_verified && (
             <div className="mt-6 flex items-start gap-3.5 bg-amber-500/10 border border-amber-500/20 rounded-2xl p-4">
-              <ShieldAlert className="w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+              <ShieldAlert className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
               <div>
-                <h4 className="font-bold text-amber-800 dark:text-amber-300 text-xs sm:text-sm">Account Verification Pending</h4>
-                <p className="text-amber-700/90 dark:text-amber-400/80 text-xs mt-0.5 leading-relaxed">
+                <h4 className="font-bold text-amber-800 text-xs sm:text-sm">Account Verification Pending</h4>
+                <p className="text-amber-700/90 text-xs mt-0.5 leading-relaxed">
                   Your registered student account is currently awaiting administrative approval. You can explore curriculum units, and lesson material links will unlock once the admin approves your account.
                 </p>
               </div>
@@ -255,10 +256,10 @@ export default function Dashboard() {
         <section className="space-y-6">
           <div className="flex items-center justify-between">
             <div>
-              <h3 className="text-xl sm:text-2xl font-black tracking-tight text-slate-900 dark:text-white">
+              <h3 className="text-xl sm:text-2xl font-black tracking-tight text-[#112A45]">
                 {isAdmin ? 'Curriculum Grades' : 'Your Assigned Curriculum'}
               </h3>
-              <p className="text-slate-500 dark:text-slate-400 text-xs sm:text-sm">
+              <p className="text-[#656D75] text-xs sm:text-sm">
                 {isAdmin
                   ? 'All class levels available in the system'
                   : 'Access your enrolled grade curriculum units and lesson archives'}
@@ -267,19 +268,19 @@ export default function Dashboard() {
           </div>
 
           {fetchingGrades ? (
-            <div className="text-center py-16 bg-white dark:bg-slate-900/30 border border-slate-200 dark:border-white/5 rounded-3xl">
-              <div className="animate-spin rounded-full h-8 w-8 border-3 border-indigo-600 dark:border-indigo-400 border-t-transparent mx-auto mb-3"></div>
-              <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">Loading your assigned curriculum...</p>
+            <div className="text-center py-16 bg-white border border-[#E3E8ED] rounded-3xl">
+              <div className="animate-spin rounded-full h-8 w-8 border-3 border-[#25B8D9] border-t-transparent mx-auto mb-3"></div>
+              <p className="text-xs text-[#656D75] font-medium">Loading your assigned curriculum...</p>
             </div>
           ) : grades.length === 0 ? (
-            <div className="text-center py-16 px-6 bg-white dark:bg-slate-900/30 border border-slate-200 dark:border-white/5 rounded-3xl max-w-2xl mx-auto shadow-sm">
-              <div className="w-16 h-16 bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center mx-auto mb-4 rounded-2xl border border-amber-500/20">
+            <div className="text-center py-16 px-6 bg-white border border-[#E3E8ED] rounded-3xl max-w-2xl mx-auto shadow-sm">
+              <div className="w-16 h-16 bg-amber-500/10 text-amber-600 flex items-center justify-center mx-auto mb-4 rounded-2xl border border-amber-500/20">
                 <AlertCircle className="w-8 h-8" />
               </div>
-              <h4 className="text-slate-800 dark:text-slate-200 font-bold text-lg mb-2">
+              <h4 className="text-[#112A45] font-bold text-lg mb-2">
                 {isAdmin ? 'No Grades Created Yet' : 'No Grades Assigned Yet'}
               </h4>
-              <p className="text-slate-600 dark:text-slate-400 text-xs sm:text-sm leading-relaxed max-w-md mx-auto">
+              <p className="text-[#656D75] text-xs sm:text-sm leading-relaxed max-w-md mx-auto">
                 {isAdmin
                   ? 'You can create curriculum grades from the Admin Dashboard Studio.'
                   : 'Your student account is active, but an administrator has not assigned you to any class grades yet. Please contact your instructor or wait until your grade is assigned.'}
@@ -288,7 +289,7 @@ export default function Dashboard() {
                 <div className="mt-5">
                   <Link
                     href="/admin/dashboard"
-                    className="inline-flex items-center gap-2 bg-indigo-600 text-white text-xs font-bold px-4 py-2.5 rounded-xl hover:bg-indigo-700 transition"
+                    className="inline-flex items-center gap-2 bg-[#112A45] text-white text-xs font-bold px-4 py-2.5 rounded-xl hover:bg-[#1a3d63] transition"
                   >
                     Go to Admin Dashboard
                   </Link>

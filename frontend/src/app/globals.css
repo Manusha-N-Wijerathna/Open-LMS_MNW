@@ -1,15 +1,12 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where(.dark, .dark *));
-
 :root {
-  --background: #f8fafc;
-  --foreground: #0f172a;
-}
-
-.dark {
-  --background: #020617;
-  --foreground: #f8fafc;
+  --background: #F4F7FA;
+  --foreground: #112A45;
+  --glacier-white: #E3E8ED;
+  --iceberg-cyan: #25B8D9;
+  --arctic-navy: #112A45;
+  --moraine-grey: #656D75;
 }
 
 @theme inline {

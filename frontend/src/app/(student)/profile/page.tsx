@@ -4,7 +4,6 @@ import { useEffect, useState, useRef, useTransition } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { useAuthStore } from '@/store/authStore'
-import { ThemeToggle } from '@/components/ThemeToggle'
 import api from '@/lib/api'
 import {
   GraduationCap,
@@ -254,39 +253,44 @@ export default function ProfilePage() {
     return (
       <div className="min-h-screen flex items-center justify-center bg-transparent">
         <div className="flex flex-col items-center gap-4">
-          <div className="animate-spin rounded-full h-12 w-12 border-4 border-indigo-600 dark:border-indigo-400 border-t-transparent"></div>
-          <span className="text-slate-500 dark:text-slate-400 font-medium text-sm">Loading profile...</span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/graduation.svg"
+            alt="Loading"
+            className="w-24 h-24 object-contain animate-pulse"
+          />
+          <span className="text-[#112A45] font-bold text-sm animate-pulse">Loading profile...</span>
         </div>
       </div>
     )
   }
 
-  const initialLetter = (profile?.full_name || user?.email || 'S')[0].toUpperCase()
   const avatarUrl = profile?.avatar_url
+  const initialLetter = (profile?.full_name || user?.email || 'S').charAt(0).toUpperCase()
 
   return (
-    <div className="min-h-screen bg-transparent text-slate-900 dark:text-slate-100 relative overflow-hidden transition-colors duration-300">
+    <div className="min-h-screen bg-transparent text-[#112A45] relative overflow-hidden transition-colors duration-300">
 
       {/* Header */}
-      <header className="sticky top-0 z-40 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl border-b border-slate-200/80 dark:border-white/5 px-6 py-4 transition-all">
+      <header className="sticky top-0 z-40 bg-white/85 backdrop-blur-xl border-b border-[#E3E8ED] px-6 py-4 transition-all">
         <div className="max-w-5xl mx-auto flex justify-between items-center">
           {/* Logo & Navigation */}
           <div className="flex items-center gap-4">
             <Link
               href="/dashboard"
-              className="flex items-center gap-2 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white bg-white dark:bg-white/[0.04] border border-slate-200 dark:border-white/[0.08] hover:bg-slate-100 dark:hover:bg-white/[0.08] px-3.5 py-2 rounded-xl text-xs font-bold transition shadow-sm"
+              className="flex items-center gap-2 text-[#656D75] hover:text-[#112A45] bg-white border border-[#E3E8ED] hover:bg-[#F4F7FA] px-3.5 py-2 rounded-xl text-xs font-bold transition shadow-sm"
             >
               <ChevronLeft className="w-4 h-4" />
               <span>Back to Dashboard</span>
             </Link>
 
-            <div className="h-6 w-px bg-slate-200 dark:bg-slate-800 hidden sm:block" />
+            <div className="h-6 w-px bg-[#E3E8ED] hidden sm:block" />
 
             <Link href="/dashboard" className="hidden sm:flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center text-white shadow-md shadow-indigo-500/20">
+              <div className="w-8 h-8 rounded-lg bg-[#112A45] flex items-center justify-center text-white shadow-md shadow-[#112A45]/20">
                 <GraduationCap className="w-4 h-4" />
               </div>
-              <span className="text-base font-black tracking-tight bg-gradient-to-r from-indigo-600 to-violet-600 dark:from-white dark:to-slate-300 bg-clip-text text-transparent">
+              <span className="text-base font-black tracking-tight text-[#112A45]">
                 #ict_for_future
               </span>
             </Link>
@@ -294,10 +298,9 @@ export default function ProfilePage() {
 
           {/* Right Actions */}
           <div className="flex items-center gap-3">
-            <ThemeToggle />
             <button
               onClick={signOut}
-              className="hidden md:flex items-center gap-1.5 bg-red-500/10 hover:bg-red-500/20 border border-red-500/20 hover:border-red-500/30 text-red-600 dark:text-red-400 text-xs font-semibold px-3.5 py-2 rounded-xl transition duration-200"
+              className="hidden md:flex items-center gap-1.5 bg-red-50 hover:bg-red-100 border border-red-200 hover:border-red-300 text-red-600 text-xs font-semibold px-3.5 py-2 rounded-xl transition duration-200"
               title="Sign Out"
             >
               <LogOut className="w-4 h-4" />
@@ -311,13 +314,13 @@ export default function ProfilePage() {
       <main className="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-8 relative z-10">
         
         {/* Profile Hero Header Card */}
-        <section className="bg-gradient-to-r from-indigo-50 via-white to-violet-50 dark:from-indigo-950/30 dark:via-slate-900/50 dark:to-violet-950/30 border border-slate-200/80 dark:border-white/[0.08] rounded-3xl p-6 sm:p-8 relative overflow-hidden shadow-xl backdrop-blur-xl">
-          <div className="absolute top-0 right-0 w-80 h-80 bg-gradient-to-bl from-indigo-500/10 to-violet-500/10 rounded-full blur-3xl -z-10" />
+        <section className="bg-white border border-[#E3E8ED] rounded-3xl p-6 sm:p-8 relative overflow-hidden shadow-sm">
+          <div className="absolute top-0 right-0 w-80 h-80 bg-gradient-to-bl from-[#25B8D9]/10 to-[#112A45]/5 rounded-full blur-3xl -z-10" />
 
           <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 sm:gap-8">
             {/* Avatar Uploader Section */}
             <div className="relative group shrink-0">
-              <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl overflow-hidden border-4 border-white dark:border-slate-800 shadow-2xl relative bg-gradient-to-br from-indigo-500 via-indigo-600 to-violet-600 flex items-center justify-center text-white">
+              <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl overflow-hidden border-4 border-[#E3E8ED] shadow-lg relative bg-gradient-to-br from-[#112A45] to-[#25B8D9] flex items-center justify-center text-white">
                 {avatarUrl ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
@@ -335,7 +338,7 @@ export default function ProfilePage() {
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="absolute inset-0 bg-black/60 backdrop-blur-xs opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center text-white gap-1.5 cursor-pointer"
+                  className="absolute inset-0 bg-[#112A45]/60 backdrop-blur-xs opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center text-white gap-1.5 cursor-pointer"
                   title="Upload profile picture"
                 >
                   <Camera className="w-6 h-6" />
@@ -357,7 +360,7 @@ export default function ProfilePage() {
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl shadow-md shadow-indigo-600/20 transition-all active:scale-95"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-[#112A45] hover:bg-[#1a3c61] text-white rounded-xl shadow-md shadow-[#112A45]/20 transition-all active:scale-95"
                 >
                   <Camera className="w-3.5 h-3.5" />
                   <span>Upload</span>
@@ -367,7 +370,7 @@ export default function ProfilePage() {
                   <button
                     type="button"
                     onClick={handleRemoveAvatar}
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-bold text-red-600 dark:text-red-400 hover:bg-red-500/10 border border-red-500/20 rounded-xl transition-all active:scale-95"
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-bold text-red-600 hover:bg-red-50 border border-red-200 rounded-xl transition-all active:scale-95"
                     title="Remove custom photo"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
@@ -380,19 +383,19 @@ export default function ProfilePage() {
             <div className="flex-1 text-center sm:text-left space-y-3">
               <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
                 {/* Role Badge */}
-                <span className="inline-flex items-center gap-1.5 bg-indigo-500/10 border border-indigo-500/20 text-indigo-600 dark:text-indigo-400 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
-                  <Sparkles className="w-3.5 h-3.5" />
+                <span className="inline-flex items-center gap-1.5 bg-[#25B8D9]/10 border border-[#25B8D9]/25 text-[#112A45] text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                  <Sparkles className="w-3.5 h-3.5 text-[#25B8D9]" />
                   {profile?.role === 'admin' ? 'Administrator' : 'Student Account'}
                 </span>
 
                 {/* Verification Badge */}
                 {profile?.is_verified ? (
-                  <span className="inline-flex items-center gap-1.5 bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-bold px-3 py-1 rounded-full">
+                  <span className="inline-flex items-center gap-1.5 bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold px-3 py-1 rounded-full">
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     <span>Verified</span>
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-1.5 bg-amber-500/10 border border-amber-500/20 text-amber-600 dark:text-amber-400 text-xs font-bold px-3 py-1 rounded-full">
+                  <span className="inline-flex items-center gap-1.5 bg-amber-50 border border-amber-200 text-amber-700 text-xs font-bold px-3 py-1 rounded-full">
                     <ShieldAlert className="w-3.5 h-3.5" />
                     <span>Pending Approval</span>
                   </span>
@@ -402,13 +405,13 @@ export default function ProfilePage() {
                 {profile?.role !== 'admin' && (
                   assignedGrades.length > 0 ? (
                     assignedGrades.map(g => (
-                      <span key={g.id} className="inline-flex items-center gap-1.5 bg-blue-500/10 border border-blue-500/20 text-blue-600 dark:text-blue-400 text-xs font-bold px-3 py-1 rounded-full">
-                        <GraduationCap className="w-3.5 h-3.5" />
+                      <span key={g.id} className="inline-flex items-center gap-1.5 bg-[#25B8D9]/10 border border-[#25B8D9]/25 text-[#112A45] text-xs font-bold px-3 py-1 rounded-full">
+                        <GraduationCap className="w-3.5 h-3.5 text-[#25B8D9]" />
                         <span>{g.name}</span>
                       </span>
                     ))
                   ) : (
-                    <span className="inline-flex items-center gap-1.5 bg-slate-500/10 border border-slate-500/20 text-slate-600 dark:text-slate-400 text-xs font-bold px-3 py-1 rounded-full">
+                    <span className="inline-flex items-center gap-1.5 bg-[#E3E8ED]/60 border border-[#E3E8ED] text-[#656D75] text-xs font-bold px-3 py-1 rounded-full">
                       <GraduationCap className="w-3.5 h-3.5" />
                       <span>No Grades Assigned</span>
                     </span>
@@ -417,28 +420,28 @@ export default function ProfilePage() {
               </div>
 
               <div>
-                <h1 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight">
+                <h1 className="text-2xl sm:text-3xl font-black text-[#112A45] tracking-tight">
                   {profile?.full_name || 'Student'}
                 </h1>
-                <p className="text-slate-500 dark:text-slate-400 text-sm font-medium mt-0.5">
+                <p className="text-[#656D75] text-sm font-medium mt-0.5">
                   {user?.email}
                 </p>
               </div>
 
               {/* Privacy badge notice */}
-              <div className="inline-flex items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400 bg-white/60 dark:bg-white/[0.03] border border-slate-200 dark:border-white/[0.06] rounded-xl px-3 py-1.5">
-                <ShieldCheck className="w-3.5 h-3.5 text-indigo-500" />
+              <div className="inline-flex items-center gap-2 text-[11px] text-[#656D75] bg-[#F4F7FA] border border-[#E3E8ED] rounded-xl px-3 py-1.5">
+                <ShieldCheck className="w-3.5 h-3.5 text-[#25B8D9]" />
                 <span>Profile photo is kept private to your own account on this device.</span>
               </div>
 
               {/* Feedback messages for Avatar */}
               {avatarSuccess && (
-                <div className="p-3 text-xs bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 rounded-xl font-medium">
+                <div className="p-3 text-xs bg-emerald-50 border border-emerald-200 text-emerald-700 rounded-xl font-medium">
                   {avatarSuccess}
                 </div>
               )}
               {avatarError && (
-                <div className="p-3 text-xs bg-red-500/10 border border-red-500/20 text-red-600 dark:text-red-400 rounded-xl font-medium">
+                <div className="p-3 text-xs bg-red-50 border border-red-200 text-red-600 rounded-xl font-medium">
                   {avatarError}
                 </div>
               )}
@@ -453,30 +456,30 @@ export default function ProfilePage() {
           <div className="lg:col-span-8 space-y-8">
             
             {/* Card 1: Change Full Name */}
-            <section className="bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-white/[0.08] rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
-              <div className="flex items-center gap-3 border-b border-slate-100 dark:border-white/[0.06] pb-4">
-                <div className="w-10 h-10 rounded-xl bg-indigo-500/10 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
-                  <User className="w-5 h-5" />
+            <section className="bg-white border border-[#E3E8ED] rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="flex items-center gap-3 border-b border-[#E3E8ED] pb-4">
+                <div className="w-10 h-10 rounded-xl bg-[#25B8D9]/15 text-[#112A45] flex items-center justify-center">
+                  <User className="w-5 h-5 text-[#25B8D9]" />
                 </div>
                 <div>
-                  <h2 className="text-lg font-bold text-slate-900 dark:text-white tracking-tight">
+                  <h2 className="text-lg font-bold text-[#112A45] tracking-tight">
                     Personal Information
                   </h2>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                  <p className="text-xs text-[#656D75]">
                     Update your display name across lessons and progress records.
                   </p>
                 </div>
               </div>
 
               {nameSuccess && (
-                <div className="flex items-center gap-2 p-3.5 bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 rounded-2xl text-xs font-semibold">
+                <div className="flex items-center gap-2 p-3.5 bg-emerald-50 border border-emerald-200 text-emerald-700 rounded-2xl text-xs font-semibold">
                   <CheckCircle2 className="w-4 h-4 shrink-0" />
                   <span>{nameSuccess}</span>
                 </div>
               )}
 
               {nameError && (
-                <div className="flex items-center gap-2 p-3.5 bg-red-500/10 border border-red-500/20 text-red-600 dark:text-red-400 rounded-2xl text-xs font-semibold">
+                <div className="flex items-center gap-2 p-3.5 bg-red-50 border border-red-200 text-red-600 rounded-2xl text-xs font-semibold">
                   <ShieldAlert className="w-4 h-4 shrink-0" />
                   <span>{nameError}</span>
                 </div>
@@ -484,7 +487,7 @@ export default function ProfilePage() {
 
               <form onSubmit={handleSaveName} className="space-y-5">
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#112A45] mb-2">
                     Full Name
                   </label>
                   <div className="relative">
@@ -493,14 +496,14 @@ export default function ProfilePage() {
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
                       placeholder="e.g. John Doe"
-                      className="w-full bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-white/[0.08] focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 rounded-2xl px-4 py-3 text-sm text-slate-900 dark:text-white transition placeholder:text-slate-400"
+                      className="w-full bg-[#F4F7FA] border border-[#E3E8ED] focus:border-[#25B8D9] focus:ring-2 focus:ring-[#25B8D9]/20 rounded-2xl px-4 py-3 text-sm text-[#112A45] transition placeholder:text-[#656D75]"
                       required
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#112A45] mb-2">
                     Registered Email (Read-Only)
                   </label>
                   <div className="relative">
@@ -508,13 +511,13 @@ export default function ProfilePage() {
                       type="email"
                       value={user?.email || ''}
                       disabled
-                      className="w-full bg-slate-100 dark:bg-slate-950/40 border border-slate-200 dark:border-white/[0.04] rounded-2xl px-4 py-3 text-sm text-slate-500 dark:text-slate-400 cursor-not-allowed"
+                      className="w-full bg-[#E3E8ED]/50 border border-[#E3E8ED] rounded-2xl px-4 py-3 text-sm text-[#656D75] cursor-not-allowed"
                     />
-                    <div className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400">
+                    <div className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#656D75]">
                       <Mail className="w-4 h-4" />
                     </div>
                   </div>
-                  <p className="text-[11px] text-slate-400 dark:text-slate-500 mt-1.5">
+                  <p className="text-[11px] text-[#656D75] mt-1.5">
                     Your email address is permanently associated with your login credentials.
                   </p>
                 </div>
@@ -523,7 +526,7 @@ export default function ProfilePage() {
                   <button
                     type="submit"
                     disabled={nameSaving}
-                    className="flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white text-xs font-bold px-5 py-2.5 rounded-xl shadow-lg shadow-indigo-600/25 transition active:scale-95 cursor-pointer"
+                    className="flex items-center gap-2 bg-[#112A45] hover:bg-[#1a3c61] disabled:opacity-50 text-white text-xs font-bold px-5 py-2.5 rounded-xl shadow-lg shadow-[#112A45]/20 transition active:scale-95 cursor-pointer"
                   >
                     {nameSaving ? (
                       <>
@@ -542,30 +545,30 @@ export default function ProfilePage() {
             </section>
 
             {/* Card 2: Security & Change Password */}
-            <section className="bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-white/[0.08] rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
-              <div className="flex items-center gap-3 border-b border-slate-100 dark:border-white/[0.06] pb-4">
-                <div className="w-10 h-10 rounded-xl bg-violet-500/10 dark:bg-violet-500/20 text-violet-600 dark:text-violet-400 flex items-center justify-center">
-                  <KeyRound className="w-5 h-5" />
+            <section className="bg-white border border-[#E3E8ED] rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
+              <div className="flex items-center gap-3 border-b border-[#E3E8ED] pb-4">
+                <div className="w-10 h-10 rounded-xl bg-[#25B8D9]/15 text-[#112A45] flex items-center justify-center">
+                  <KeyRound className="w-5 h-5 text-[#25B8D9]" />
                 </div>
                 <div>
-                  <h2 className="text-lg font-bold text-slate-900 dark:text-white tracking-tight">
+                  <h2 className="text-lg font-bold text-[#112A45] tracking-tight">
                     Security & Password
                   </h2>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                  <p className="text-xs text-[#656D75]">
                     Change your account password to protect your learning progress.
                   </p>
                 </div>
               </div>
 
               {pwSuccess && (
-                <div className="flex items-center gap-2 p-3.5 bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 rounded-2xl text-xs font-semibold">
+                <div className="flex items-center gap-2 p-3.5 bg-emerald-50 border border-emerald-200 text-emerald-700 rounded-2xl text-xs font-semibold">
                   <CheckCircle2 className="w-4 h-4 shrink-0" />
                   <span>{pwSuccess}</span>
                 </div>
               )}
 
               {pwError && (
-                <div className="flex items-center gap-2 p-3.5 bg-red-500/10 border border-red-500/20 text-red-600 dark:text-red-400 rounded-2xl text-xs font-semibold">
+                <div className="flex items-center gap-2 p-3.5 bg-red-50 border border-red-200 text-red-600 rounded-2xl text-xs font-semibold">
                   <ShieldAlert className="w-4 h-4 shrink-0" />
                   <span>{pwError}</span>
                 </div>
@@ -574,7 +577,7 @@ export default function ProfilePage() {
               <form onSubmit={handleSavePassword} className="space-y-4">
                 {/* Current Password */}
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#112A45] mb-2">
                     Current Password
                   </label>
                   <div className="relative">
@@ -583,13 +586,13 @@ export default function ProfilePage() {
                       value={currentPassword}
                       onChange={(e) => setCurrentPassword(e.target.value)}
                       placeholder="Enter your current password"
-                      className="w-full bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-white/[0.08] focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 rounded-2xl px-4 py-3 pr-11 text-sm text-slate-900 dark:text-white transition placeholder:text-slate-400"
+                      className="w-full bg-[#F4F7FA] border border-[#E3E8ED] focus:border-[#25B8D9] focus:ring-2 focus:ring-[#25B8D9]/20 rounded-2xl px-4 py-3 pr-11 text-sm text-[#112A45] transition placeholder:text-[#656D75]"
                       required
                     />
                     <button
                       type="button"
                       onClick={() => setShowCurrentPw(!showCurrentPw)}
-                      className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                      className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#656D75] hover:text-[#112A45]"
                     >
                       {showCurrentPw ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </button>
@@ -598,7 +601,7 @@ export default function ProfilePage() {
 
                 {/* New Password */}
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#112A45] mb-2">
                     New Password
                   </label>
                   <div className="relative">
@@ -607,14 +610,14 @@ export default function ProfilePage() {
                       value={newPassword}
                       onChange={(e) => setNewPassword(e.target.value)}
                       placeholder="Enter new password (min. 6 characters)"
-                      className="w-full bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-white/[0.08] focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 rounded-2xl px-4 py-3 pr-11 text-sm text-slate-900 dark:text-white transition placeholder:text-slate-400"
+                      className="w-full bg-[#F4F7FA] border border-[#E3E8ED] focus:border-[#25B8D9] focus:ring-2 focus:ring-[#25B8D9]/20 rounded-2xl px-4 py-3 pr-11 text-sm text-[#112A45] transition placeholder:text-[#656D75]"
                       minLength={6}
                       required
                     />
                     <button
                       type="button"
                       onClick={() => setShowNewPw(!showNewPw)}
-                      className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                      className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#656D75] hover:text-[#112A45]"
                     >
                       {showNewPw ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </button>
@@ -623,7 +626,7 @@ export default function ProfilePage() {
 
                 {/* Confirm Password */}
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#112A45] mb-2">
                     Confirm New Password
                   </label>
                   <div className="relative">
@@ -632,14 +635,14 @@ export default function ProfilePage() {
                       value={confirmPassword}
                       onChange={(e) => setConfirmPassword(e.target.value)}
                       placeholder="Confirm your new password"
-                      className="w-full bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-white/[0.08] focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 rounded-2xl px-4 py-3 pr-11 text-sm text-slate-900 dark:text-white transition placeholder:text-slate-400"
+                      className="w-full bg-[#F4F7FA] border border-[#E3E8ED] focus:border-[#25B8D9] focus:ring-2 focus:ring-[#25B8D9]/20 rounded-2xl px-4 py-3 pr-11 text-sm text-[#112A45] transition placeholder:text-[#656D75]"
                       minLength={6}
                       required
                     />
                     <button
                       type="button"
                       onClick={() => setShowConfirmPw(!showConfirmPw)}
-                      className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                      className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#656D75] hover:text-[#112A45]"
                     >
                       {showConfirmPw ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </button>
@@ -650,7 +653,7 @@ export default function ProfilePage() {
                   <button
                     type="submit"
                     disabled={pwSaving}
-                    className="flex items-center gap-2 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-700 hover:to-indigo-700 disabled:opacity-50 text-white text-xs font-bold px-5 py-2.5 rounded-xl shadow-lg shadow-violet-600/25 transition active:scale-95 cursor-pointer"
+                    className="flex items-center gap-2 bg-[#112A45] hover:bg-[#1a3c61] disabled:opacity-50 text-white text-xs font-bold px-5 py-2.5 rounded-xl shadow-lg shadow-[#112A45]/20 transition active:scale-95 cursor-pointer"
                   >
                     {pwSaving ? (
                       <>
@@ -673,22 +676,22 @@ export default function ProfilePage() {
           <div className="lg:col-span-4 space-y-6">
             
             {/* Account Metadata Card */}
-            <div className="bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-white/[0.08] rounded-3xl p-6 shadow-sm space-y-5">
-              <h3 className="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <div className="bg-white border border-[#E3E8ED] rounded-3xl p-6 shadow-sm space-y-5">
+              <h3 className="text-sm font-bold uppercase tracking-wider text-[#656D75]">
                 Account Summary
               </h3>
 
               {/* Status */}
               <div className="space-y-1">
-                <span className="text-xs text-slate-400 font-medium">Access Permission</span>
+                <span className="text-xs text-[#656D75] font-medium">Access Permission</span>
                 <div className="flex items-center gap-2">
                   {profile?.is_verified ? (
-                    <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600 dark:text-emerald-400">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600">
                       <CheckCircle2 className="w-4 h-4" />
                       Approved Student
                     </span>
                   ) : (
-                    <span className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-600 dark:text-amber-400">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-600">
                       <ShieldAlert className="w-4 h-4" />
                       Pending Approval
                     </span>
@@ -696,20 +699,20 @@ export default function ProfilePage() {
                 </div>
               </div>
 
-                                          {/* Assigned Grades */}
+              {/* Assigned Grades */}
               {profile?.role !== 'admin' && (
                 <div className="space-y-1">
-                  <span className="text-xs text-slate-400 font-medium">Assigned Class / Grade(s)</span>
+                  <span className="text-xs text-[#656D75] font-medium">Assigned Class / Grade(s)</span>
                   <div className="flex flex-wrap items-center gap-1.5">
                     {assignedGrades.length > 0 ? (
                       assignedGrades.map(g => (
-                        <span key={g.id} className="inline-flex items-center gap-1 bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-200 dark:border-indigo-500/20 text-indigo-600 dark:text-indigo-400 px-2.5 py-0.5 rounded-lg text-xs font-bold">
-                          <GraduationCap className="w-3.5 h-3.5" />
+                        <span key={g.id} className="inline-flex items-center gap-1 bg-[#25B8D9]/10 border border-[#25B8D9]/25 text-[#112A45] px-2.5 py-0.5 rounded-lg text-xs font-bold">
+                          <GraduationCap className="w-3.5 h-3.5 text-[#25B8D9]" />
                           {g.name}
                         </span>
                       ))
                     ) : (
-                      <span className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-600 dark:text-amber-400">
+                      <span className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-600">
                         <GraduationCap className="w-4 h-4" />
                         Not Assigned Yet
                       </span>
@@ -720,15 +723,15 @@ export default function ProfilePage() {
 
               {/* Unique ID */}
               <div className="space-y-1">
-                <span className="text-xs text-slate-400 font-medium">Account ID</span>
-                <div className="flex items-center justify-between gap-2 bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-white/[0.06] rounded-xl px-3 py-2">
-                  <span className="text-[11px] font-mono text-slate-600 dark:text-slate-300 truncate max-w-[190px]">
+                <span className="text-xs text-[#656D75] font-medium">Account ID</span>
+                <div className="flex items-center justify-between gap-2 bg-[#F4F7FA] border border-[#E3E8ED] rounded-xl px-3 py-2">
+                  <span className="text-[11px] font-mono text-[#112A45] truncate max-w-[190px]">
                     {user?.id}
                   </span>
                   <button
                     type="button"
                     onClick={handleCopyId}
-                    className="text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition"
+                    className="text-[#656D75] hover:text-[#25B8D9] transition"
                     title="Copy ID"
                   >
                     {copiedId ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
@@ -738,9 +741,9 @@ export default function ProfilePage() {
 
               {/* Member Since */}
               <div className="space-y-1">
-                <span className="text-xs text-slate-400 font-medium">Enrolled Date</span>
-                <div className="flex items-center gap-2 text-xs font-bold text-slate-700 dark:text-slate-300">
-                  <Calendar className="w-4 h-4 text-indigo-500" />
+                <span className="text-xs text-[#656D75] font-medium">Enrolled Date</span>
+                <div className="flex items-center gap-2 text-xs font-bold text-[#112A45]">
+                  <Calendar className="w-4 h-4 text-[#25B8D9]" />
                   <span>
                     {profile?.created_at
                       ? new Date(profile.created_at).toLocaleDateString(undefined, {
@@ -754,9 +757,9 @@ export default function ProfilePage() {
               </div>
 
               {/* Privacy Guarantee Card */}
-              <div className="pt-3 border-t border-slate-100 dark:border-white/[0.06]">
-                <div className="flex items-start gap-2.5 text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed bg-indigo-500/5 dark:bg-indigo-500/10 border border-indigo-500/15 rounded-2xl p-3.5">
-                  <Info className="w-4 h-4 text-indigo-500 shrink-0 mt-0.5" />
+              <div className="pt-3 border-t border-[#E3E8ED]">
+                <div className="flex items-start gap-2.5 text-[11px] text-[#656D75] leading-relaxed bg-[#25B8D9]/10 border border-[#25B8D9]/25 rounded-2xl p-3.5">
+                  <Info className="w-4 h-4 text-[#25B8D9] shrink-0 mt-0.5" />
                   <span>
                     Your profile photo is kept private to your account only and is never stored in public databases.
                   </span>
@@ -765,14 +768,14 @@ export default function ProfilePage() {
             </div>
 
             {/* Quick Navigation Card */}
-            <div className="bg-gradient-to-br from-indigo-600 to-violet-700 text-white rounded-3xl p-6 shadow-xl space-y-3">
+            <div className="bg-gradient-to-br from-[#112A45] to-[#1a3c61] text-white rounded-3xl p-6 shadow-xl space-y-3">
               <h4 className="font-black text-lg">Curriculum Hub</h4>
               <p className="text-white/80 text-xs leading-relaxed">
                 Ready to continue your lessons? Access video resources, unit materials, and progress tracks.
               </p>
               <Link
                 href="/dashboard"
-                className="inline-flex items-center gap-2 bg-white text-indigo-600 font-bold text-xs px-4 py-2 rounded-xl shadow-md hover:bg-slate-100 transition active:scale-95"
+                className="inline-flex items-center gap-2 bg-white text-[#112A45] font-bold text-xs px-4 py-2 rounded-xl shadow-md hover:bg-[#E3E8ED] transition active:scale-95"
               >
                 <span>Go to Dashboard</span>
                 <ChevronLeft className="w-3.5 h-3.5 rotate-180" />

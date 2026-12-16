@@ -149,17 +149,17 @@ export function ExamCountdownSection() {
   }
 
   return (
-    <section id="exam-countdown" className="py-12 sm:py-20 md:py-28 bg-white dark:bg-slate-900/60 border-y border-slate-200/80 dark:border-white/5 relative overflow-hidden transition-colors duration-300">
+    <section id="exam-countdown" className="py-12 sm:py-20 md:py-28 bg-white/85 border-y border-[#E3E8ED] relative overflow-hidden transition-colors duration-300">
       
       {/* Ambient background glows */}
-      <div className="absolute top-1/4 -left-32 w-80 sm:w-96 h-80 sm:h-96 bg-indigo-500/10 dark:bg-indigo-500/15 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-10 right-0 w-72 sm:w-80 h-72 sm:h-80 bg-violet-500/10 dark:bg-violet-500/15 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-1/4 -left-32 w-80 sm:w-96 h-80 sm:h-96 bg-[#25B8D9]/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-10 right-0 w-72 sm:w-80 h-72 sm:h-80 bg-[#112A45]/5 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Heading */}
         <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-10 space-y-2">
-          <h2 className="text-2xl sm:text-4xl md:text-5xl font-black tracking-tight text-slate-900 dark:text-white">
+          <h2 className="text-2xl sm:text-4xl md:text-5xl font-black tracking-tight text-[#112A45]">
             Target Your Exam Success
           </h2>
         </div>
@@ -172,19 +172,19 @@ export function ExamCountdownSection() {
             onTouchEnd={handleTouchEnd}
           >
             {/* Outer gradient glow effect */}
-            <div className="absolute -inset-1 bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-500 rounded-3xl blur-xl opacity-25 dark:opacity-35 pointer-events-none" />
+            <div className="absolute -inset-1 bg-gradient-to-r from-[#112A45] via-[#25B8D9] to-[#112A45] rounded-3xl blur-xl opacity-15 pointer-events-none" />
             
 
-            <div className="relative bg-white/95 dark:bg-slate-950/85 backdrop-blur-2xl border border-slate-200/90 dark:border-white/10 rounded-2xl sm:rounded-3xl p-4 sm:p-8 md:p-10 shadow-2xl space-y-5 sm:space-y-7">
+            <div className="relative bg-white/95 backdrop-blur-2xl border border-[#E3E8ED] rounded-2xl sm:rounded-3xl p-4 sm:p-8 md:p-10 shadow-2xl shadow-[#112A45]/10 space-y-5 sm:space-y-7">
               
               {/* Top Navigation & Pagination Bar (Arrows on Mobile + Indicators) */}
               {exams.length > 1 && (
-                <div className="flex items-center justify-between pb-3.5 border-b border-slate-200/70 dark:border-white/5 select-none">
+                <div className="flex items-center justify-between pb-3.5 border-b border-[#E3E8ED] select-none">
                   {/* Left Arrow Button */}
                   <button
                     onClick={handlePrev}
                     aria-label="Previous exam"
-                    className="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/[0.06] dark:hover:bg-white/10 text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 border border-slate-200/80 dark:border-white/10 transition active:scale-95 text-xs font-bold shadow-xs cursor-pointer"
+                    className="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#E3E8ED]/60 hover:bg-[#E3E8ED] text-[#112A45] hover:text-[#25B8D9] border border-[#E3E8ED] transition active:scale-95 text-xs font-bold shadow-xs cursor-pointer"
                   >
                     <ChevronLeft className="w-4 h-4" />
                     <span className="hidden sm:inline">Previous</span>
@@ -192,8 +192,8 @@ export function ExamCountdownSection() {
 
                   {/* Center Carousel Dots & Counter */}
                   <div className="flex items-center gap-2">
-                    <span className="text-[11px] sm:text-xs font-bold text-slate-500 dark:text-slate-400">
-                      <span className="text-indigo-600 dark:text-indigo-400 font-black">{currentIndex + 1}</span> of {exams.length}
+                    <span className="text-[11px] sm:text-xs font-bold text-[#656D75]">
+                      <span className="text-[#25B8D9] font-black">{currentIndex + 1}</span> of {exams.length}
                     </span>
                     <div className="flex items-center gap-1.5 ml-1">
                       {exams.map((_, i) => (
@@ -203,8 +203,8 @@ export function ExamCountdownSection() {
                           aria-label={`Switch to exam ${i + 1}`}
                           className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
                             i === currentIndex
-                              ? 'w-6 bg-gradient-to-r from-indigo-600 to-violet-600'
-                              : 'w-2 bg-slate-300 dark:bg-slate-700 hover:bg-slate-400'
+                              ? 'w-6 bg-gradient-to-r from-[#112A45] to-[#25B8D9]'
+                              : 'w-2 bg-[#E3E8ED] hover:bg-[#656D75]/40'
                           }`}
                         />
                       ))}
@@ -215,7 +215,7 @@ export function ExamCountdownSection() {
                   <button
                     onClick={handleNext}
                     aria-label="Next exam"
-                    className="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-white/[0.06] dark:hover:bg-white/10 text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 border border-slate-200/80 dark:border-white/10 transition active:scale-95 text-xs font-bold shadow-xs cursor-pointer"
+                    className="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#E3E8ED]/60 hover:bg-[#E3E8ED] text-[#112A45] hover:text-[#25B8D9] border border-[#E3E8ED] transition active:scale-95 text-xs font-bold shadow-xs cursor-pointer"
                   >
                     <span className="hidden sm:inline">Next</span>
                     <ChevronRight className="w-4 h-4" />
@@ -224,37 +224,37 @@ export function ExamCountdownSection() {
               )}
 
               {/* Card Header Info */}
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4 pb-4 sm:pb-6 border-b border-slate-200/80 dark:border-white/5">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4 pb-4 sm:pb-6 border-b border-[#E3E8ED]">
                 <div className="space-y-2">
                   <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/10 border border-amber-500/20 text-amber-600 dark:text-amber-400">
-                      <Flame className="w-3 h-3 fill-current" />
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#112A45]/10 border border-[#112A45]/15 text-[#112A45]">
+                      <Flame className="w-3 h-3 fill-current text-[#25B8D9]" />
                       <span>{selectedExam.target_grade || 'National Exam'}</span>
                     </span>
-                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-500/10 border border-indigo-500/20 text-indigo-600 dark:text-indigo-400">
-                      <Clock className="w-3 h-3" />
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#25B8D9]/15 border border-[#25B8D9]/30 text-[#112A45]">
+                      <Clock className="w-3 h-3 text-[#25B8D9]" />
                       <span>Duration: {selectedExam.duration}</span>
                     </span>
                   </div>
 
-                  <h3 className="text-lg sm:text-2xl md:text-3xl font-black tracking-tight text-slate-900 dark:text-white leading-tight">
+                  <h3 className="text-lg sm:text-2xl md:text-3xl font-black tracking-tight text-[#112A45] leading-tight">
                     {selectedExam.title}
                   </h3>
 
                   {selectedExam.description && (
-                    <p className="text-slate-600 dark:text-slate-400 text-xs sm:text-sm max-w-2xl leading-relaxed">
+                    <p className="text-[#656D75] text-xs sm:text-sm max-w-2xl leading-relaxed">
                       {selectedExam.description}
                     </p>
                   )}
                 </div>
 
                 {/* Scheduled Exam Date Badge */}
-                <div className="self-start md:self-auto shrink-0 bg-slate-50 dark:bg-slate-900/90 border border-slate-200/80 dark:border-white/10 rounded-xl sm:rounded-2xl px-3.5 py-2 sm:p-4 text-left md:text-right">
-                  <div className="flex items-center md:justify-end gap-1.5 text-slate-500 dark:text-slate-400 text-[10px] sm:text-xs font-semibold">
-                    <Calendar className="w-3.5 h-3.5 text-indigo-500" />
+                <div className="self-start md:self-auto shrink-0 bg-[#E3E8ED]/50 border border-[#E3E8ED] rounded-xl sm:rounded-2xl px-3.5 py-2 sm:p-4 text-left md:text-right">
+                  <div className="flex items-center md:justify-end gap-1.5 text-[#656D75] text-[10px] sm:text-xs font-semibold">
+                    <Calendar className="w-3.5 h-3.5 text-[#25B8D9]" />
                     <span>Exam Date & Time</span>
                   </div>
-                  <p className="text-xs sm:text-sm md:text-base font-extrabold text-slate-900 dark:text-white mt-0.5">
+                  <p className="text-xs sm:text-sm md:text-base font-extrabold text-[#112A45] mt-0.5">
                     {formatScheduledDate(selectedExam.exam_date)}
                   </p>
                 </div>
@@ -262,14 +262,14 @@ export function ExamCountdownSection() {
 
               {/* 5-Unit Real-time Countdown Tiles: Years, Days, Hours, Minutes, Seconds */}
               <div className="space-y-2.5 sm:space-y-3">
-                <div className="flex items-center justify-between text-[10px] sm:text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider px-0.5">
+                <div className="flex items-center justify-between text-[10px] sm:text-xs font-bold text-[#656D75] uppercase tracking-wider px-0.5">
                   <span>Countdown Timer</span>
                   {timeLeft.isExpired ? (
                     <span className="text-rose-500 font-extrabold flex items-center gap-1">
                       <AlertCircle className="w-3 h-3" /> Date Reached
                     </span>
                   ) : (
-                    <span className="text-emerald-500 dark:text-emerald-400 font-extrabold flex items-center gap-1">
+                    <span className="text-[#25B8D9] font-extrabold flex items-center gap-1">
                       <CheckCircle2 className="w-3 h-3" /> Active
                     </span>
                   )}
@@ -279,54 +279,54 @@ export function ExamCountdownSection() {
                 <div className="grid grid-cols-5 gap-1.5 sm:gap-3.5 md:gap-4">
                   
                   {/* Years Tile */}
-                  <div className="bg-slate-50/90 dark:bg-slate-900/90 border border-slate-200/80 dark:border-white/10 rounded-xl sm:rounded-2xl p-2 sm:p-4 md:p-6 text-center shadow-xs flex flex-col justify-center items-center">
-                    <span className="font-mono text-xl sm:text-3xl md:text-5xl lg:text-6xl font-black text-slate-900 dark:text-white tracking-tight leading-none">
+                  <div className="bg-[#E3E8ED]/45 border border-[#E3E8ED] rounded-xl sm:rounded-2xl p-2 sm:p-4 md:p-6 text-center shadow-xs flex flex-col justify-center items-center">
+                    <span className="font-mono text-xl sm:text-3xl md:text-5xl lg:text-6xl font-black text-[#112A45] tracking-tight leading-none">
                       {String(timeLeft.years).padStart(2, '0')}
                     </span>
-                    <span className="text-[9px] sm:text-xs font-extrabold tracking-widest uppercase text-indigo-600 dark:text-indigo-400 mt-1.5 sm:mt-2.5">
+                    <span className="text-[9px] sm:text-xs font-extrabold tracking-widest uppercase text-[#656D75] mt-1.5 sm:mt-2.5">
                       <span className="sm:hidden">Yrs</span>
                       <span className="hidden sm:inline">Years</span>
                     </span>
                   </div>
 
                   {/* Days Tile */}
-                  <div className="bg-slate-50/90 dark:bg-slate-900/90 border border-slate-200/80 dark:border-white/10 rounded-xl sm:rounded-2xl p-2 sm:p-4 md:p-6 text-center shadow-xs flex flex-col justify-center items-center">
-                    <span className="font-mono text-xl sm:text-3xl md:text-5xl lg:text-6xl font-black text-slate-900 dark:text-white tracking-tight leading-none">
+                  <div className="bg-[#E3E8ED]/45 border border-[#E3E8ED] rounded-xl sm:rounded-2xl p-2 sm:p-4 md:p-6 text-center shadow-xs flex flex-col justify-center items-center">
+                    <span className="font-mono text-xl sm:text-3xl md:text-5xl lg:text-6xl font-black text-[#112A45] tracking-tight leading-none">
                       {String(timeLeft.days).padStart(2, '0')}
                     </span>
-                    <span className="text-[9px] sm:text-xs font-extrabold tracking-widest uppercase text-indigo-600 dark:text-indigo-400 mt-1.5 sm:mt-2.5">
+                    <span className="text-[9px] sm:text-xs font-extrabold tracking-widest uppercase text-[#656D75] mt-1.5 sm:mt-2.5">
                       Days
                     </span>
                   </div>
 
                   {/* Hours Tile */}
-                  <div className="bg-slate-50/90 dark:bg-slate-900/90 border border-slate-200/80 dark:border-white/10 rounded-xl sm:rounded-2xl p-2 sm:p-4 md:p-6 text-center shadow-xs flex flex-col justify-center items-center">
-                    <span className="font-mono text-xl sm:text-3xl md:text-5xl lg:text-6xl font-black text-slate-900 dark:text-white tracking-tight leading-none">
+                  <div className="bg-[#E3E8ED]/45 border border-[#E3E8ED] rounded-xl sm:rounded-2xl p-2 sm:p-4 md:p-6 text-center shadow-xs flex flex-col justify-center items-center">
+                    <span className="font-mono text-xl sm:text-3xl md:text-5xl lg:text-6xl font-black text-[#112A45] tracking-tight leading-none">
                       {String(timeLeft.hours).padStart(2, '0')}
                     </span>
-                    <span className="text-[9px] sm:text-xs font-extrabold tracking-widest uppercase text-indigo-600 dark:text-indigo-400 mt-1.5 sm:mt-2.5">
+                    <span className="text-[9px] sm:text-xs font-extrabold tracking-widest uppercase text-[#656D75] mt-1.5 sm:mt-2.5">
                       <span className="sm:hidden">Hrs</span>
                       <span className="hidden sm:inline">Hours</span>
                     </span>
                   </div>
 
                   {/* Minutes Tile */}
-                  <div className="bg-slate-50/90 dark:bg-slate-900/90 border border-slate-200/80 dark:border-white/10 rounded-xl sm:rounded-2xl p-2 sm:p-4 md:p-6 text-center shadow-xs flex flex-col justify-center items-center">
-                    <span className="font-mono text-xl sm:text-3xl md:text-5xl lg:text-6xl font-black text-slate-900 dark:text-white tracking-tight leading-none">
+                  <div className="bg-[#E3E8ED]/45 border border-[#E3E8ED] rounded-xl sm:rounded-2xl p-2 sm:p-4 md:p-6 text-center shadow-xs flex flex-col justify-center items-center">
+                    <span className="font-mono text-xl sm:text-3xl md:text-5xl lg:text-6xl font-black text-[#112A45] tracking-tight leading-none">
                       {String(timeLeft.minutes).padStart(2, '0')}
                     </span>
-                    <span className="text-[9px] sm:text-xs font-extrabold tracking-widest uppercase text-indigo-600 dark:text-indigo-400 mt-1.5 sm:mt-2.5">
+                    <span className="text-[9px] sm:text-xs font-extrabold tracking-widest uppercase text-[#656D75] mt-1.5 sm:mt-2.5">
                       <span className="sm:hidden">Min</span>
                       <span className="hidden sm:inline">Minutes</span>
                     </span>
                   </div>
 
                   {/* Seconds Tile (accented) */}
-                  <div className="bg-gradient-to-b from-indigo-50/80 to-violet-50/50 dark:from-indigo-950/40 dark:to-slate-900/90 border border-indigo-300/80 dark:border-indigo-500/40 rounded-xl sm:rounded-2xl p-2 sm:p-4 md:p-6 text-center shadow-xs flex flex-col justify-center items-center">
-                    <span className="font-mono text-xl sm:text-3xl md:text-5xl lg:text-6xl font-black text-indigo-600 dark:text-indigo-400 tracking-tight leading-none animate-pulse">
+                  <div className="bg-gradient-to-b from-[#25B8D9]/15 to-[#E3E8ED]/40 border border-[#25B8D9]/50 rounded-xl sm:rounded-2xl p-2 sm:p-4 md:p-6 text-center shadow-xs flex flex-col justify-center items-center">
+                    <span className="font-mono text-xl sm:text-3xl md:text-5xl lg:text-6xl font-black text-[#25B8D9] tracking-tight leading-none animate-pulse">
                       {String(timeLeft.seconds).padStart(2, '0')}
                     </span>
-                    <span className="text-[9px] sm:text-xs font-extrabold tracking-widest uppercase text-indigo-600 dark:text-indigo-400 mt-1.5 sm:mt-2.5">
+                    <span className="text-[9px] sm:text-xs font-extrabold tracking-widest uppercase text-[#112A45] mt-1.5 sm:mt-2.5">
                       <span className="sm:hidden">Sec</span>
                       <span className="hidden sm:inline">Seconds</span>
                     </span>
@@ -336,13 +336,13 @@ export function ExamCountdownSection() {
               </div>
 
               {/* Card Footer Actions */}
-              <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 sm:pt-4 border-t border-slate-200/80 dark:border-white/5">
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 sm:pt-4 border-t border-[#E3E8ED]">
                 <Link
                   href="/dashboard"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white text-xs sm:text-sm font-bold shadow-md shadow-indigo-500/20 transition-all hover:scale-[1.02] active:scale-[0.98]"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#112A45] hover:bg-[#1a3d63] text-white text-xs sm:text-sm font-bold shadow-md shadow-[#112A45]/20 transition-all hover:scale-[1.02] active:scale-[0.98]"
                 >
                   <span>Start Revision</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <ArrowRight className="w-3.5 h-3.5 text-[#25B8D9]" />
                 </Link>
               </div>
 
@@ -352,12 +352,12 @@ export function ExamCountdownSection() {
 
         {/* Empty state if no exams configured */}
         {!loading && exams.length === 0 && (
-          <div className="max-w-md mx-auto py-12 text-center border border-dashed border-slate-200 dark:border-slate-800 rounded-2xl bg-slate-50/50 dark:bg-slate-900/20 p-6">
-            <Calendar className="w-8 h-8 text-slate-400 mx-auto mb-2" />
-            <h4 className="font-bold text-slate-800 dark:text-slate-200 text-sm mb-1">
+          <div className="max-w-md mx-auto py-12 text-center border border-dashed border-[#E3E8ED] rounded-2xl bg-[#E3E8ED]/30 p-6">
+            <Calendar className="w-8 h-8 text-[#656D75] mx-auto mb-2" />
+            <h4 className="font-bold text-[#112A45] text-sm mb-1">
               No Exam Schedules Configured
             </h4>
-            <p className="text-slate-500 text-xs">
+            <p className="text-[#656D75] text-xs">
               The administrator has not scheduled any examination dates yet. Check back soon for updated timetables.
             </p>
           </div>
