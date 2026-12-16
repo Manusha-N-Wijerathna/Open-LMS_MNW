@@ -14,6 +14,10 @@
   --color-foreground: var(--foreground);
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   background-color: var(--background);
   color: var(--foreground);
@@ -103,4 +107,29 @@ body {
 
 .animate-techPulse {
   animation: techPulse 14s ease-in-out infinite;
+}
+
+/* Global smooth scroll fade-in reveal */
+[data-scroll-reveal="pending"] {
+  opacity: 0;
+  transform: translateY(18px);
+  will-change: opacity, transform;
+}
+
+[data-scroll-reveal="visible"] {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  [data-scroll-reveal="pending"],
+  [data-scroll-reveal="visible"] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }

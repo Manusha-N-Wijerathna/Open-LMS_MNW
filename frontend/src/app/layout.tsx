@@ -7,6 +7,7 @@ import { ThemeProvider } from '@/components/ThemeProvider'
 import { TechAnimatedBackground } from '@/components/TechAnimatedBackground'
 import { InitialLoadingScreen } from '@/components/InitialLoadingScreen'
 import { PwaManager } from '@/components/PwaManager'
+import { ScrollRevealObserver } from '@/components/ScrollRevealObserver'
 import api from '@/lib/api'
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -83,6 +84,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ThemeProvider>
           <InitialLoadingScreen />
           <TechAnimatedBackground />
+          <ScrollRevealObserver />
           <PwaManager />
           {children}
         </ThemeProvider>
