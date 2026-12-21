@@ -205,7 +205,14 @@ export default function Dashboard() {
                       ? `Welcome back. Select from your ${grades.length} assigned grade curriculums below to view study units and lessons.`
                       : 'Welcome to your student workspace. Please wait for an administrator to assign your curriculum grade(s).'}
               </p>
-              <div className="flex items-center gap-3 pt-1">
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <Link
+                  href="/dashboard/tutes"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-[#112A45] hover:bg-[#1a3d63] px-4 py-1.5 rounded-xl shadow-sm shadow-[#112A45]/20 transition"
+                >
+                  <BookOpen className="w-3.5 h-3.5 text-[#25B8D9]" />
+                  <span>Study Tutes</span>
+                </Link>
                 <Link
                   href="/profile"
                   className="inline-flex items-center gap-1.5 text-xs font-bold text-[#112A45] hover:text-[#25B8D9] bg-white hover:bg-[#E3E8ED]/40 border border-[#E3E8ED] px-3.5 py-1.5 rounded-xl shadow-xs transition"

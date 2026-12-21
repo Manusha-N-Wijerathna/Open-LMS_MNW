@@ -3,9 +3,10 @@
 import React from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
+import { BookOpen } from 'lucide-react'
 import { supabase } from '@/lib/supabase'
 
-export type AdminTab = 'users' | 'content' | 'past-papers' | 'exams' | 'exam-results' | 'broadcast'
+export type AdminTab = 'users' | 'content' | 'tute-assignment' | 'past-papers' | 'exams' | 'exam-results' | 'broadcast'
 
 interface AdminSidebarProps {
   activeTab: AdminTab
@@ -36,18 +37,27 @@ export function AdminSidebar({
     }
   }
 
-  const handleItemClick = (tab: AdminTab) => {
-    if (onTabChange) {
-      onTabChange(tab)
+  const handleItemClick = (item: { id: AdminTab; href?: string }) => {
+    if (item.href) {
+      router.push(item.href)
+    } else if (onTabChange) {
+      onTabChange(item.id)
     } else {
-      router.push(`/admin/dashboard?tab=${tab}`)
+      router.push(`/admin/dashboard?tab=${item.id}`)
     }
     if (typeof window !== 'undefined' && window.innerWidth < 768) {
       onClose()
     }
   }
 
-  const navItems = [
+  const navItems: Array<{
+    id: AdminTab
+    label: string
+    href?: string
+    icon: React.ReactNode
+    badge?: React.ReactNode
+    activeColor: string
+  }> = [
     {
       id: 'users' as AdminTab,
       label: 'Users Management',
@@ -71,6 +81,14 @@ export function AdminSidebar({
           <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
         </svg>
       ),
+      badge: null,
+      activeColor: 'bg-[#25B8D9]/15 border-l-2 border-[#25B8D9] text-white shadow-sm font-bold',
+    },
+    {
+      id: 'tute-assignment' as AdminTab,
+      label: 'Tute Assignment',
+      href: '/admin/tute-assignment',
+      icon: <BookOpen className="w-5 h-5 transition-colors group-hover:text-[#25B8D9]" />,
       badge: null,
       activeColor: 'bg-[#25B8D9]/15 border-l-2 border-[#25B8D9] text-white shadow-sm font-bold',
     },
@@ -167,7 +185,7 @@ export function AdminSidebar({
                 return (
                   <button
                     key={item.id}
-                    onClick={() => handleItemClick(item.id)}
+                    onClick={() => handleItemClick(item)}
                     className={`w-full flex items-center justify-between px-4 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 group cursor-pointer ${
                       isActive
                         ? item.activeColor

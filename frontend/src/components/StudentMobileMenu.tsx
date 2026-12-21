@@ -11,6 +11,7 @@ import {
   X,
   Download,
   Award,
+  BookOpen,
 } from 'lucide-react'
 
 export function StudentMobileMenu() {
@@ -109,6 +110,24 @@ export function StudentMobileMenu() {
                   : 'bg-white text-[#112A45] border-[#E3E8ED]'
               }`}>
                 <GraduationCap className="w-5 h-5" />
+              </div>
+            </Link>
+
+            {/* 3.25. Study Tutes Button */}
+            <Link
+              href="/dashboard/tutes"
+              onClick={() => setIsOpen(false)}
+              className="flex items-center gap-3 group animate-slideUp [animation-delay:90ms]"
+            >
+              <span className="bg-white/95 backdrop-blur-md text-[#112A45] border border-[#E3E8ED] text-xs font-bold px-3 py-1.5 rounded-full shadow-lg">
+                Study Tutes
+              </span>
+              <div className={`w-12 h-12 rounded-full shadow-lg flex items-center justify-center transition-transform active:scale-95 border-2 ${
+                pathname.startsWith('/dashboard/tutes')
+                  ? 'bg-[#112A45] text-white border-[#25B8D9] ring-2 ring-[#25B8D9]/40'
+                  : 'bg-white text-[#25B8D9] border-[#E3E8ED]'
+              }`}>
+                <BookOpen className="w-5 h-5" />
               </div>
             </Link>
 

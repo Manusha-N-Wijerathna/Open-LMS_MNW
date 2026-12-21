@@ -45,17 +45,15 @@ export default function LoginPage() {
     }
 
     try {
-      console.log('Authenticating with Supabase at:', supabaseUrl)
       const cleanEmail = email.trim().toLowerCase()
       const { data, error: signInError } = await supabase.auth.signInWithPassword({ email: cleanEmail, password })
       if (signInError) {
-        console.error('Supabase Auth error:', signInError)
         if (signInError.message.toLowerCase().includes('email not confirmed')) {
-          setError('Email not confirmed. If email confirmation is enabled in your project, please check your inbox for the confirmation link.')
+          setError('Your email address is not confirmed yet. Please check your inbox (and spam folder) for the confirmation link.')
         } else if (signInError.message.toLowerCase().includes('invalid login credentials')) {
-          setError('Invalid email or password. Please verify your credentials or register a new account.')
+          setError('Invalid Login Credentials. Please try again with the correct ones.')
         } else if (signInError.message.toLowerCase().includes('fetch')) {
-          setError('Unable to reach Supabase authentication server. Please check your internet connection, ensure NEXT_PUBLIC_SUPABASE_URL is configured in your environment, or disable ad-blockers.')
+          setError('Unable to reach the authentication server. Please check your internet connection or disable ad-blockers and try again.')
         } else {
           setError(signInError.message)
         }
@@ -155,12 +153,29 @@ export default function LoginPage() {
 
               {/* Error Notification */}
               {error && (
-                <div className="space-y-2">
-                  <div className="flex items-start gap-3 bg-red-500/10 border border-red-500/20 rounded-2xl px-4 py-3 text-red-600 text-xs font-medium">
-                    <AlertCircle className="w-4.5 h-4.5 shrink-0 mt-0.5" />
-                    <span>{error}</span>
+                <div className="space-y-2.5 animate-fadeIn">
+                  <div className="flex items-start gap-3.5 bg-rose-50/95 border border-rose-200 rounded-2xl p-4 text-rose-900 shadow-sm shadow-rose-500/5">
+                    <div className="w-9 h-9 rounded-xl bg-rose-100 border border-rose-200 text-rose-600 flex items-center justify-center shrink-0">
+                      <AlertCircle className="w-5 h-5" />
+                    </div>
+                    <div className="flex-1 min-w-0 pt-0.5">
+                      <p className="text-xs font-extrabold uppercase tracking-wider text-rose-700">
+                        Sign In Failed
+                      </p>
+                      <p className="text-xs sm:text-[13px] font-medium text-rose-800/90 mt-0.5 leading-relaxed">
+                        {error}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setError('')}
+                      className="text-rose-400 hover:text-rose-700 text-xs font-bold px-1.5 py-0.5 rounded-lg hover:bg-rose-100 transition cursor-pointer"
+                      aria-label="Dismiss error"
+                    >
+                      ✕
+                    </button>
                   </div>
-                  {error.toLowerCase().includes('email not confirmed') && email && (
+                  {error.toLowerCase().includes('not confirmed') && email && (
                     <button
                       type="button"
                       onClick={async () => {
@@ -171,10 +186,18 @@ export default function LoginPage() {
                           setError('Failed to resend confirmation email.')
                         }
                       }}
-                      className="w-full text-xs text-[#25B8D9] hover:underline font-bold text-center py-1"
+                      className="w-full text-xs text-[#112A45] hover:text-[#25B8D9] bg-[#F4F7FA] hover:bg-[#E3E8ED]/50 border border-[#E3E8ED] rounded-xl font-bold text-center py-2 transition cursor-pointer"
                     >
                       Resend Confirmation Link to {email} &rarr;
                     </button>
+                  )}
+                  {error.toLowerCase().includes('invalid login credentials') && (
+                    <Link
+                      href="/register"
+                      className="block w-full text-xs text-[#112A45] hover:text-[#25B8D9] bg-[#F4F7FA] hover:bg-[#E3E8ED]/50 border border-[#E3E8ED] rounded-xl font-bold text-center py-2 transition"
+                    >
+                      New student? Create a free account &rarr;
+                    </Link>
                   )}
                 </div>
               )}
