@@ -44,7 +44,7 @@ export default function AdminLogin() {
       const { error: authError } = await supabase.auth.signInWithPassword({ email: cleanEmail, password })
 
       if (authError) {
-        console.error('Supabase Auth error:', authError)
+        console.warn('Supabase Auth warning:', authError.message)
         if (authError.message.toLowerCase().includes('fetch')) {
           setError('Unable to reach Supabase authentication server. Please verify NEXT_PUBLIC_SUPABASE_URL in your environment variables or check your network.')
         } else if (authError.message.toLowerCase().includes('invalid login credentials')) {

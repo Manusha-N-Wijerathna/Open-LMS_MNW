@@ -117,3 +117,86 @@ export function getLessonThumbnail(thumbnailUrl?: string | null, driveUrl?: stri
   return null
 }
 
+export interface DriveValidationResult {
+  valid: boolean
+  normalizedUrl: string | null
+  previewUrl: string | null
+  fileId: string | null
+  error?: string
+}
+
+/**
+ * Validates that a URL is an HTTPS Google Drive link (drive.google.com)
+ * and normalizes it for safe viewing and previewing.
+ */
+export function validateAndNormalizeDriveLink(url?: string | null): DriveValidationResult {
+  if (!url || typeof url !== 'string' || !url.trim()) {
+    return {
+      valid: false,
+      normalizedUrl: null,
+      previewUrl: null,
+      fileId: null,
+      error: 'Google Drive link is required.',
+    }
+  }
+
+  const trimmed = url.trim()
+  let parsed: URL
+  try {
+    parsed = new URL(trimmed)
+  } catch {
+    return {
+      valid: false,
+      normalizedUrl: null,
+      previewUrl: null,
+      fileId: null,
+      error: 'Please enter a valid URL starting with https://drive.google.com/',
+    }
+  }
+
+  if (parsed.protocol !== 'https:') {
+    return {
+      valid: false,
+      normalizedUrl: null,
+      previewUrl: null,
+      fileId: null,
+      error: 'Google Drive link must use https://.',
+    }
+  }
+
+  const host = parsed.hostname.toLowerCase()
+  if (host !== 'drive.google.com' && !host.endsWith('.drive.google.com')) {
+    return {
+      valid: false,
+      normalizedUrl: null,
+      previewUrl: null,
+      fileId: null,
+      error: 'URL must be a valid Google Drive link (drive.google.com).',
+    }
+  }
+
+  const fileId = extractDriveFileId(trimmed)
+  if (!fileId) {
+    return {
+      valid: false,
+      normalizedUrl: null,
+      previewUrl: null,
+      fileId: null,
+      error: 'Could not extract a valid Google Drive file or folder ID from this link.',
+    }
+  }
+
+  const isFolder = /\/drive\/(?:u\/\d+\/)?folders\//i.test(parsed.pathname)
+  const normalizedUrl = isFolder
+    ? `https://drive.google.com/drive/folders/${fileId}`
+    : `https://drive.google.com/file/d/${fileId}/view?usp=sharing`
+  const previewUrl = isFolder ? normalizedUrl : `https://drive.google.com/file/d/${fileId}/preview`
+
+  return {
+    valid: true,
+    normalizedUrl,
+    previewUrl,
+    fileId,
+  }
+}
+
