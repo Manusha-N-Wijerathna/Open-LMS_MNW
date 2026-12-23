@@ -5,7 +5,7 @@ import React, { useEffect, useRef } from 'react'
 interface Snowflake {
   x: number
   y: number
-  radius: number
+  size: number
   vy: number
   vx: number
   swayPhase: number
@@ -14,8 +14,82 @@ interface Snowflake {
   rotation: number
   rotationSpeed: number
   opacity: number
-  kind: 'crystal' | 'dot'
-  points: 6 | 8
+  spriteIndex: number
+  isCrystal: boolean
+}
+
+function createCrystalSprite(points: 6 | 8, spriteSize = 48): HTMLCanvasElement {
+  const offscreen = document.createElement('canvas')
+  offscreen.width = spriteSize
+  offscreen.height = spriteSize
+  const ctx = offscreen.getContext('2d')
+  if (!ctx) return offscreen
+
+  const half = spriteSize / 2
+  const radius = half * 0.72
+
+  ctx.translate(half, half)
+  ctx.shadowColor = 'rgba(17, 42, 69, 0.32)'
+  ctx.shadowBlur = 3
+  ctx.strokeStyle = '#FFFFFF'
+  ctx.fillStyle = '#FFFFFF'
+  ctx.lineCap = 'round'
+  ctx.lineWidth = Math.max(1.4, radius * 0.14)
+
+  ctx.beginPath()
+  for (let i = 0; i < points; i++) {
+    const angle = (i * Math.PI * 2) / points
+    const cos = Math.cos(angle)
+    const sin = Math.sin(angle)
+
+    ctx.moveTo(0, 0)
+    ctx.lineTo(cos * radius, sin * radius)
+
+    const branchStart = radius * 0.56
+    const branchLen = radius * 0.28
+    const bx = cos * branchStart
+    const by = sin * branchStart
+
+    ctx.moveTo(bx, by)
+    ctx.lineTo(
+      bx + Math.cos(angle - 0.6) * branchLen,
+      by + Math.sin(angle - 0.6) * branchLen
+    )
+    ctx.moveTo(bx, by)
+    ctx.lineTo(
+      bx + Math.cos(angle + 0.6) * branchLen,
+      by + Math.sin(angle + 0.6) * branchLen
+    )
+  }
+  ctx.stroke()
+
+  ctx.beginPath()
+  ctx.arc(0, 0, Math.max(2, radius * 0.24), 0, Math.PI * 2)
+  ctx.fill()
+
+  return offscreen
+}
+
+function createDotSprite(spriteSize = 24): HTMLCanvasElement {
+  const offscreen = document.createElement('canvas')
+  offscreen.width = spriteSize
+  offscreen.height = spriteSize
+  const ctx = offscreen.getContext('2d')
+  if (!ctx) return offscreen
+
+  const half = spriteSize / 2
+  const grad = ctx.createRadialGradient(half, half, 0, half, half, half * 0.75)
+  grad.addColorStop(0, 'rgba(255, 255, 255, 1)')
+  grad.addColorStop(0.55, 'rgba(255, 255, 255, 0.85)')
+  grad.addColorStop(0.8, 'rgba(37, 184, 217, 0.35)')
+  grad.addColorStop(1, 'rgba(37, 184, 217, 0)')
+
+  ctx.fillStyle = grad
+  ctx.beginPath()
+  ctx.arc(half, half, half * 0.75, 0, Math.PI * 2)
+  ctx.fill()
+
+  return offscreen
 }
 
 export function ChristmasSnowOverlay() {
@@ -25,7 +99,7 @@ export function ChristmasSnowOverlay() {
     const canvas = canvasRef.current
     if (!canvas) return
 
-    const ctx = canvas.getContext('2d')
+    const ctx = canvas.getContext('2d', { alpha: true })
     if (!ctx) return
 
     const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -33,15 +107,35 @@ export function ChristmasSnowOverlay() {
       return
     }
 
+    // Pre-render sprites once so the animation loop only uses fast drawImage() with zero shadowBlur overhead
+    const crystalSprites = [
+      createCrystalSprite(6, 48),
+      createCrystalSprite(8, 48),
+    ]
+    const dotSprite = createDotSprite(24)
+
     let animationFrameId = 0
     let width = window.innerWidth
     let height = window.innerHeight
-    let dpr = Math.min(window.devicePixelRatio || 1, 2)
+    let lastTime = performance.now()
+    let isPaused = document.hidden
+
+    const getDpr = () => {
+      // Keep DPR at 1 on mobile to avoid unnecessary GPU fill-rate lag
+      if (window.innerWidth < 768) return 1
+      return Math.min(window.devicePixelRatio || 1, 1.5)
+    }
+
+    const getTargetCount = () => {
+      if (width < 640) return 22
+      if (width < 1024) return 36
+      return 55
+    }
 
     const resize = () => {
       width = window.innerWidth
       height = window.innerHeight
-      dpr = Math.min(window.devicePixelRatio || 1, 2)
+      const dpr = getDpr()
       canvas.width = Math.floor(width * dpr)
       canvas.height = Math.floor(height * dpr)
       canvas.style.width = `${width}px`
@@ -51,32 +145,26 @@ export function ChristmasSnowOverlay() {
 
     resize()
 
-    const getTargetCount = () => {
-      if (width < 640) return 36
-      if (width < 1024) return 52
-      return 70
-    }
-
     const createFlake = (randomY: boolean): Snowflake => {
       const isCrystal = Math.random() < 0.42
-      const radius = isCrystal
-        ? 4.5 + Math.random() * 6.5
-        : 1.5 + Math.random() * 2.8
+      const size = isCrystal
+        ? 14 + Math.random() * 14
+        : 6 + Math.random() * 8
 
       return {
         x: Math.random() * width,
-        y: randomY ? Math.random() * height : -20 - Math.random() * 40,
-        radius,
-        vy: (isCrystal ? 0.55 : 0.45) + (radius / 10) * 0.7 + Math.random() * 0.35,
-        vx: (Math.random() - 0.5) * 0.2,
+        y: randomY ? Math.random() * height : -30 - Math.random() * 40,
+        size,
+        vy: (isCrystal ? 34 : 28) + (size / 24) * 32 + Math.random() * 18, // px per second
+        vx: (Math.random() - 0.5) * 10,
         swayPhase: Math.random() * Math.PI * 2,
-        swaySpeed: 0.008 + Math.random() * 0.015,
-        swayAmp: 0.25 + Math.random() * 0.55,
+        swaySpeed: 0.7 + Math.random() * 0.9,
+        swayAmp: 12 + Math.random() * 18,
         rotation: Math.random() * Math.PI * 2,
-        rotationSpeed: (Math.random() - 0.5) * 0.012,
-        opacity: isCrystal ? 0.68 + Math.random() * 0.3 : 0.45 + Math.random() * 0.4,
-        kind: isCrystal ? 'crystal' : 'dot',
-        points: Math.random() < 0.5 ? 8 : 6,
+        rotationSpeed: (Math.random() - 0.5) * 0.7,
+        opacity: isCrystal ? 0.72 + Math.random() * 0.28 : 0.5 + Math.random() * 0.4,
+        spriteIndex: Math.random() < 0.5 ? 0 : 1,
+        isCrystal,
       }
     }
 
@@ -84,103 +172,68 @@ export function ChristmasSnowOverlay() {
       createFlake(true)
     )
 
-    const drawCrystalFlake = (flake: Snowflake) => {
-      const { x, y, radius, rotation, opacity, points } = flake
-      ctx.save()
-      ctx.translate(x, y)
-      ctx.rotate(rotation)
-      ctx.globalAlpha = opacity
+    const render = (now: number) => {
+      if (isPaused) return
 
-      // Subtle icy-cyan/navy shadow so white crystals stay crisp on light & dark surfaces
-      ctx.shadowColor = 'rgba(17, 42, 69, 0.32)'
-      ctx.shadowBlur = 4
-      ctx.strokeStyle = '#FFFFFF'
-      ctx.fillStyle = '#FFFFFF'
-      ctx.lineCap = 'round'
-      ctx.lineWidth = Math.max(1, radius * 0.14)
+      // Clamp delta time so tab switching doesn't cause big jumps
+      const dt = Math.min((now - lastTime) / 1000, 0.05)
+      lastTime = now
 
-      for (let i = 0; i < points; i++) {
-        const angle = (i * Math.PI * 2) / points
-        const cos = Math.cos(angle)
-        const sin = Math.sin(angle)
-
-        // Main spoke
-        ctx.beginPath()
-        ctx.moveTo(0, 0)
-        ctx.lineTo(cos * radius, sin * radius)
-        ctx.stroke()
-
-        // Small crystalline branches near the tip
-        const branchStart = radius * 0.56
-        const branchLen = radius * 0.28
-        const bx = cos * branchStart
-        const by = sin * branchStart
-
-        const leftAngle = angle - 0.6
-        const rightAngle = angle + 0.6
-
-        ctx.beginPath()
-        ctx.moveTo(bx, by)
-        ctx.lineTo(bx + Math.cos(leftAngle) * branchLen, by + Math.sin(leftAngle) * branchLen)
-        ctx.moveTo(bx, by)
-        ctx.lineTo(bx + Math.cos(rightAngle) * branchLen, by + Math.sin(rightAngle) * branchLen)
-        ctx.stroke()
-      }
-
-      // Bright center core
-      ctx.beginPath()
-      ctx.arc(0, 0, Math.max(1.4, radius * 0.24), 0, Math.PI * 2)
-      ctx.fill()
-
-      ctx.restore()
-    }
-
-    const drawDotFlake = (flake: Snowflake) => {
-      const { x, y, radius, opacity } = flake
-      ctx.save()
-      ctx.globalAlpha = opacity
-      ctx.shadowColor = 'rgba(37, 184, 217, 0.45)'
-      ctx.shadowBlur = 5
-      ctx.fillStyle = '#FFFFFF'
-      ctx.beginPath()
-      ctx.arc(x, y, radius, 0, Math.PI * 2)
-      ctx.fill()
-      ctx.restore()
-    }
-
-    const render = () => {
       ctx.clearRect(0, 0, width, height)
 
       for (let i = 0; i < flakes.length; i++) {
         const f = flakes[i]
-        f.swayPhase += f.swaySpeed
-        f.y += f.vy
-        f.x += f.vx + Math.sin(f.swayPhase) * f.swayAmp
-        f.rotation += f.rotationSpeed
+        f.swayPhase += f.swaySpeed * dt
+        f.y += f.vy * dt
+        f.x += (f.vx + Math.sin(f.swayPhase) * f.swayAmp) * dt
+        if (f.isCrystal) {
+          f.rotation += f.rotationSpeed * dt
+        }
 
-        if (f.y > height + 24) {
+        if (f.y > height + 30) {
           flakes[i] = createFlake(false)
           continue
         }
-        if (f.x > width + 24) f.x = -20
-        if (f.x < -24) f.x = width + 20
+        if (f.x > width + 30) f.x = -25
+        if (f.x < -30) f.x = width + 25
 
-        if (f.kind === 'crystal') {
-          drawCrystalFlake(f)
+        const half = f.size / 2
+        ctx.globalAlpha = f.opacity
+
+        if (f.isCrystal) {
+          ctx.save()
+          ctx.translate(f.x, f.y)
+          ctx.rotate(f.rotation)
+          ctx.drawImage(crystalSprites[f.spriteIndex], -half, -half, f.size, f.size)
+          ctx.restore()
         } else {
-          drawDotFlake(f)
+          ctx.drawImage(dotSprite, f.x - half, f.y - half, f.size, f.size)
         }
       }
 
+      ctx.globalAlpha = 1
       animationFrameId = window.requestAnimationFrame(render)
     }
 
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        isPaused = true
+        window.cancelAnimationFrame(animationFrameId)
+      } else {
+        isPaused = false
+        lastTime = performance.now()
+        animationFrameId = window.requestAnimationFrame(render)
+      }
+    }
+
     animationFrameId = window.requestAnimationFrame(render)
-    window.addEventListener('resize', resize)
+    window.addEventListener('resize', resize, { passive: true })
+    document.addEventListener('visibilitychange', handleVisibilityChange)
 
     return () => {
       window.cancelAnimationFrame(animationFrameId)
       window.removeEventListener('resize', resize)
+      document.removeEventListener('visibilitychange', handleVisibilityChange)
     }
   }, [])
 
@@ -188,7 +241,7 @@ export function ChristmasSnowOverlay() {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="fixed inset-0 pointer-events-none z-30 select-none"
+      className="fixed inset-0 pointer-events-none z-30 select-none will-change-transform"
     />
   )
 }
