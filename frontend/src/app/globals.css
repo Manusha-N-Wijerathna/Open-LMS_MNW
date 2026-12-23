@@ -132,4 +132,47 @@ body {
     transform: none;
     transition: none;
   }
+  .christmas-snowflake,
+  .christmas-snowflake-inner {
+    animation: none !important;
+    display: none !important;
+  }
+}
+
+@keyframes snowFall {
+  0% {
+    transform: translate3d(0, -10vh, 0);
+  }
+  100% {
+    transform: translate3d(0, 112vh, 0);
+  }
+}
+
+@keyframes snowSway {
+  0% {
+    transform: translate3d(calc(var(--snow-sway, 16px) * -1), 0, 0) rotate(0deg);
+  }
+  100% {
+    transform: translate3d(var(--snow-sway, 16px), 0, 0) rotate(180deg);
+  }
+}
+
+.christmas-snowflake {
+  position: fixed;
+  top: 0;
+  will-change: transform;
+  backface-visibility: hidden;
+  contain: layout style;
+  animation-name: snowFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.christmas-snowflake-inner {
+  will-change: transform;
+  backface-visibility: hidden;
+  animation-name: snowSway;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
 }

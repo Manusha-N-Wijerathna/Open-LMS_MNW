@@ -1,247 +1,157 @@
 'use client'
 
-import React, { useEffect, useRef } from 'react'
+import React, { useEffect, useState } from 'react'
 
-interface Snowflake {
-  x: number
-  y: number
+interface FlakeConfig {
+  id: number
+  left: string
   size: number
-  vy: number
-  vx: number
-  swayPhase: number
-  swaySpeed: number
-  swayAmp: number
-  rotation: number
-  rotationSpeed: number
+  fallDuration: string
+  fallDelay: string
+  swayDuration: string
+  swayDelay: string
+  swayDistance: string
   opacity: number
-  spriteIndex: number
-  isCrystal: boolean
+  kind: 'crystal8' | 'crystal6' | 'dot'
 }
 
-function createCrystalSprite(points: 6 | 8, spriteSize = 48): HTMLCanvasElement {
-  const offscreen = document.createElement('canvas')
-  offscreen.width = spriteSize
-  offscreen.height = spriteSize
-  const ctx = offscreen.getContext('2d')
-  if (!ctx) return offscreen
+function buildFlakes(count: number): FlakeConfig[] {
+  return Array.from({ length: count }, (_, i) => {
+    const isCrystal = i % 5 !== 0
+    const kind: FlakeConfig['kind'] = !isCrystal
+      ? 'dot'
+      : i % 2 === 0
+        ? 'crystal8'
+        : 'crystal6'
 
-  const half = spriteSize / 2
-  const radius = half * 0.72
+    const size = isCrystal
+      ? 12 + ((i * 7) % 13) // 12px - 24px
+      : 5 + ((i * 3) % 6)   // 5px - 10px
 
-  ctx.translate(half, half)
-  ctx.shadowColor = 'rgba(17, 42, 69, 0.32)'
-  ctx.shadowBlur = 3
-  ctx.strokeStyle = '#FFFFFF'
-  ctx.fillStyle = '#FFFFFF'
-  ctx.lineCap = 'round'
-  ctx.lineWidth = Math.max(1.4, radius * 0.14)
+    const fallSec = isCrystal
+      ? 9 + ((i * 1.7) % 7) // 9s - 16s
+      : 10 + ((i * 2.1) % 8)
 
-  ctx.beginPath()
-  for (let i = 0; i < points; i++) {
-    const angle = (i * Math.PI * 2) / points
-    const cos = Math.cos(angle)
-    const sin = Math.sin(angle)
+    const swaySec = 2.8 + ((i * 0.9) % 2.6)
+    const swayPx = 10 + ((i * 5) % 18)
 
-    ctx.moveTo(0, 0)
-    ctx.lineTo(cos * radius, sin * radius)
-
-    const branchStart = radius * 0.56
-    const branchLen = radius * 0.28
-    const bx = cos * branchStart
-    const by = sin * branchStart
-
-    ctx.moveTo(bx, by)
-    ctx.lineTo(
-      bx + Math.cos(angle - 0.6) * branchLen,
-      by + Math.sin(angle - 0.6) * branchLen
-    )
-    ctx.moveTo(bx, by)
-    ctx.lineTo(
-      bx + Math.cos(angle + 0.6) * branchLen,
-      by + Math.sin(angle + 0.6) * branchLen
-    )
-  }
-  ctx.stroke()
-
-  ctx.beginPath()
-  ctx.arc(0, 0, Math.max(2, radius * 0.24), 0, Math.PI * 2)
-  ctx.fill()
-
-  return offscreen
+    return {
+      id: i,
+      left: `${((i * 100) / count + ((i * 13) % 7) - 3).toFixed(2)}%`,
+      size,
+      fallDuration: `${fallSec.toFixed(2)}s`,
+      fallDelay: `-${((i * 1.9) % fallSec).toFixed(2)}s`,
+      swayDuration: `${swaySec.toFixed(2)}s`,
+      swayDelay: `-${((i * 0.7) % swaySec).toFixed(2)}s`,
+      swayDistance: `${swayPx}px`,
+      opacity: isCrystal ? 0.72 + ((i % 4) * 0.07) : 0.55 + ((i % 4) * 0.1),
+      kind,
+    }
+  })
 }
 
-function createDotSprite(spriteSize = 24): HTMLCanvasElement {
-  const offscreen = document.createElement('canvas')
-  offscreen.width = spriteSize
-  offscreen.height = spriteSize
-  const ctx = offscreen.getContext('2d')
-  if (!ctx) return offscreen
+function CrystalSvg({ points, size }: { points: 6 | 8; size: number }) {
+  const arms = Array.from({ length: points }, (_, idx) => (idx * 360) / points)
 
-  const half = spriteSize / 2
-  const grad = ctx.createRadialGradient(half, half, 0, half, half, half * 0.75)
-  grad.addColorStop(0, 'rgba(255, 255, 255, 1)')
-  grad.addColorStop(0.55, 'rgba(255, 255, 255, 0.85)')
-  grad.addColorStop(0.8, 'rgba(37, 184, 217, 0.35)')
-  grad.addColorStop(1, 'rgba(37, 184, 217, 0)')
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="-24 -24 48 48"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className="block"
+    >
+      {/* Subtle icy-navy outline baked into SVG texture (zero runtime GPU filter cost) */}
+      <g stroke="rgba(17, 42, 69, 0.28)" strokeWidth="4.4" strokeLinecap="round">
+        {arms.map((deg) => (
+          <g key={`bg-${deg}`} transform={`rotate(${deg})`}>
+            <line x1="0" y1="0" x2="0" y2="-18" />
+            <line x1="0" y1="-10" x2="-4.2" y2="-14.2" />
+            <line x1="0" y1="-10" x2="4.2" y2="-14.2" />
+          </g>
+        ))}
+        <circle cx="0" cy="0" r="4.6" fill="rgba(17, 42, 69, 0.28)" stroke="none" />
+      </g>
 
-  ctx.fillStyle = grad
-  ctx.beginPath()
-  ctx.arc(half, half, half * 0.75, 0, Math.PI * 2)
-  ctx.fill()
-
-  return offscreen
+      {/* Crisp white snowflake */}
+      <g stroke="#FFFFFF" strokeWidth="2.4" strokeLinecap="round">
+        {arms.map((deg) => (
+          <g key={`fg-${deg}`} transform={`rotate(${deg})`}>
+            <line x1="0" y1="0" x2="0" y2="-18" />
+            <line x1="0" y1="-10" x2="-4.2" y2="-14.2" />
+            <line x1="0" y1="-10" x2="4.2" y2="-14.2" />
+          </g>
+        ))}
+        <circle cx="0" cy="0" r="3.6" fill="#FFFFFF" stroke="none" />
+      </g>
+    </svg>
+  )
 }
 
 export function ChristmasSnowOverlay() {
-  const canvasRef = useRef<HTMLCanvasElement | null>(null)
+  const [flakes, setFlakes] = useState<FlakeConfig[]>([])
 
   useEffect(() => {
-    const canvas = canvasRef.current
-    if (!canvas) return
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reducedMotion) return
 
-    const ctx = canvas.getContext('2d', { alpha: true })
-    if (!ctx) return
-
-    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
-    if (reducedMotionQuery.matches) {
-      return
+    const updateCount = () => {
+      const isMobile = window.innerWidth < 768
+      setFlakes(buildFlakes(isMobile ? 20 : 38))
     }
 
-    // Pre-render sprites once so the animation loop only uses fast drawImage() with zero shadowBlur overhead
-    const crystalSprites = [
-      createCrystalSprite(6, 48),
-      createCrystalSprite(8, 48),
-    ]
-    const dotSprite = createDotSprite(24)
-
-    let animationFrameId = 0
-    let width = window.innerWidth
-    let height = window.innerHeight
-    let lastTime = performance.now()
-    let isPaused = document.hidden
-
-    const getDpr = () => {
-      // Keep DPR at 1 on mobile to avoid unnecessary GPU fill-rate lag
-      if (window.innerWidth < 768) return 1
-      return Math.min(window.devicePixelRatio || 1, 1.5)
-    }
-
-    const getTargetCount = () => {
-      if (width < 640) return 22
-      if (width < 1024) return 36
-      return 55
-    }
-
-    const resize = () => {
-      width = window.innerWidth
-      height = window.innerHeight
-      const dpr = getDpr()
-      canvas.width = Math.floor(width * dpr)
-      canvas.height = Math.floor(height * dpr)
-      canvas.style.width = `${width}px`
-      canvas.style.height = `${height}px`
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-    }
-
-    resize()
-
-    const createFlake = (randomY: boolean): Snowflake => {
-      const isCrystal = Math.random() < 0.42
-      const size = isCrystal
-        ? 14 + Math.random() * 14
-        : 6 + Math.random() * 8
-
-      return {
-        x: Math.random() * width,
-        y: randomY ? Math.random() * height : -30 - Math.random() * 40,
-        size,
-        vy: (isCrystal ? 34 : 28) + (size / 24) * 32 + Math.random() * 18, // px per second
-        vx: (Math.random() - 0.5) * 10,
-        swayPhase: Math.random() * Math.PI * 2,
-        swaySpeed: 0.7 + Math.random() * 0.9,
-        swayAmp: 12 + Math.random() * 18,
-        rotation: Math.random() * Math.PI * 2,
-        rotationSpeed: (Math.random() - 0.5) * 0.7,
-        opacity: isCrystal ? 0.72 + Math.random() * 0.28 : 0.5 + Math.random() * 0.4,
-        spriteIndex: Math.random() < 0.5 ? 0 : 1,
-        isCrystal,
-      }
-    }
-
-    const flakes: Snowflake[] = Array.from({ length: getTargetCount() }, () =>
-      createFlake(true)
-    )
-
-    const render = (now: number) => {
-      if (isPaused) return
-
-      // Clamp delta time so tab switching doesn't cause big jumps
-      const dt = Math.min((now - lastTime) / 1000, 0.05)
-      lastTime = now
-
-      ctx.clearRect(0, 0, width, height)
-
-      for (let i = 0; i < flakes.length; i++) {
-        const f = flakes[i]
-        f.swayPhase += f.swaySpeed * dt
-        f.y += f.vy * dt
-        f.x += (f.vx + Math.sin(f.swayPhase) * f.swayAmp) * dt
-        if (f.isCrystal) {
-          f.rotation += f.rotationSpeed * dt
-        }
-
-        if (f.y > height + 30) {
-          flakes[i] = createFlake(false)
-          continue
-        }
-        if (f.x > width + 30) f.x = -25
-        if (f.x < -30) f.x = width + 25
-
-        const half = f.size / 2
-        ctx.globalAlpha = f.opacity
-
-        if (f.isCrystal) {
-          ctx.save()
-          ctx.translate(f.x, f.y)
-          ctx.rotate(f.rotation)
-          ctx.drawImage(crystalSprites[f.spriteIndex], -half, -half, f.size, f.size)
-          ctx.restore()
-        } else {
-          ctx.drawImage(dotSprite, f.x - half, f.y - half, f.size, f.size)
-        }
-      }
-
-      ctx.globalAlpha = 1
-      animationFrameId = window.requestAnimationFrame(render)
-    }
-
-    const handleVisibilityChange = () => {
-      if (document.hidden) {
-        isPaused = true
-        window.cancelAnimationFrame(animationFrameId)
-      } else {
-        isPaused = false
-        lastTime = performance.now()
-        animationFrameId = window.requestAnimationFrame(render)
-      }
-    }
-
-    animationFrameId = window.requestAnimationFrame(render)
-    window.addEventListener('resize', resize, { passive: true })
-    document.addEventListener('visibilitychange', handleVisibilityChange)
-
-    return () => {
-      window.cancelAnimationFrame(animationFrameId)
-      window.removeEventListener('resize', resize)
-      document.removeEventListener('visibilitychange', handleVisibilityChange)
-    }
+    updateCount()
+    window.addEventListener('resize', updateCount, { passive: true })
+    return () => window.removeEventListener('resize', updateCount)
   }, [])
 
+  if (flakes.length === 0) return null
+
   return (
-    <canvas
-      ref={canvasRef}
+    <div
       aria-hidden="true"
-      className="fixed inset-0 pointer-events-none z-30 select-none will-change-transform"
-    />
+      className="fixed inset-0 pointer-events-none z-30 overflow-hidden select-none"
+    >
+      {flakes.map((flake) => (
+        <div
+          key={flake.id}
+          className="christmas-snowflake"
+          style={{
+            left: flake.left,
+            opacity: flake.opacity,
+            animationDuration: flake.fallDuration,
+            animationDelay: flake.fallDelay,
+          }}
+        >
+          <div
+            className="christmas-snowflake-inner"
+            style={
+              {
+                animationDuration: flake.swayDuration,
+                animationDelay: flake.swayDelay,
+                '--snow-sway': flake.swayDistance,
+              } as React.CSSProperties
+            }
+          >
+            {flake.kind === 'dot' ? (
+              <span
+                className="block rounded-full bg-white"
+                style={{
+                  width: flake.size,
+                  height: flake.size,
+                  boxShadow: '0 0 0 1px rgba(17, 42, 69, 0.16)',
+                }}
+              />
+            ) : (
+              <CrystalSvg
+                points={flake.kind === 'crystal8' ? 8 : 6}
+                size={flake.size}
+              />
+            )}
+          </div>
+        </div>
+      ))}
+    </div>
   )
 }
