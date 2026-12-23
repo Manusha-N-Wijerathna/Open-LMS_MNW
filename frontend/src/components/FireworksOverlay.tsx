@@ -6,6 +6,8 @@ import { SeasonalIntensity } from '@/lib/types/seasonal-effect'
 interface Particle {
   x: number
   y: number
+  prevX: number
+  prevY: number
   color: string
   vx: number
   vy: number
@@ -17,6 +19,8 @@ interface Particle {
 interface Firework {
   x: number
   y: number
+  prevX: number
+  prevY: number
   color: string
   vx: number
   vy: number
@@ -44,10 +48,13 @@ export function FireworksOverlay({ intensity = 'medium' }: { intensity?: Seasona
     if (!ctx) return
 
     const isMobile = window.innerWidth < 768
-    const lowCores = typeof navigator !== 'undefined' && navigator.hardwareConcurrency > 0 && navigator.hardwareConcurrency <= 4
-    const maxParticles = isMobile || lowCores ? 160 : 320
-    const burstBase = isMobile || lowCores ? 34 : 55
-    const burstVariance = isMobile || lowCores ? 20 : 35
+    const lowCores =
+      typeof navigator !== 'undefined' &&
+      navigator.hardwareConcurrency > 0 &&
+      navigator.hardwareConcurrency <= 4
+    const maxParticles = isMobile || lowCores ? 150 : 300
+    const burstBase = isMobile || lowCores ? 32 : 52
+    const burstVariance = isMobile || lowCores ? 18 : 30
 
     const rockets: Firework[] = []
     const particles: Particle[] = []
@@ -57,7 +64,6 @@ export function FireworksOverlay({ intensity = 'medium' }: { intensity?: Seasona
     let isPaused = document.hidden
 
     const updateCanvasSize = () => {
-      // Keep 1x CSS pixel buffer for smooth 60fps on high-DPI mobile screens
       canvas.width = window.innerWidth
       canvas.height = window.innerHeight
     }
@@ -75,6 +81,8 @@ export function FireworksOverlay({ intensity = 'medium' }: { intensity?: Seasona
       rockets.push({
         x: startX,
         y: startY,
+        prevX: startX,
+        prevY: startY,
         color,
         vx: Math.sin(angle) * velocity,
         vy: -Math.cos(angle) * velocity * 1.5,
@@ -94,12 +102,14 @@ export function FireworksOverlay({ intensity = 'medium' }: { intensity?: Seasona
         particles.push({
           x: firework.x,
           y: firework.y,
+          prevX: firework.x,
+          prevY: firework.y,
           color: firework.color,
           vx: Math.cos(angle) * speed * (0.5 + Math.random()),
           vy: Math.sin(angle) * speed * (0.5 + Math.random()),
           alpha: 1,
           decay: 1 / lifetime,
-          size: Math.random() * 2.5 + 1.2,
+          size: Math.random() * 2.2 + 1.4,
         })
       }
     }
@@ -116,23 +126,24 @@ export function FireworksOverlay({ intensity = 'medium' }: { intensity?: Seasona
       const dt = Math.min((nowPerf - lastFrameTime) / 16.667, 2.5)
       lastFrameTime = nowPerf
 
-      // Fade existing firework trails cleanly without tinting the underlying page
-      ctx.globalCompositeOperation = 'destination-out'
-      ctx.fillStyle = 'rgba(0, 0, 0, 0.18)'
-      ctx.fillRect(0, 0, canvas.width, canvas.height)
-      ctx.globalCompositeOperation = 'source-over'
+      // Pure clearRect avoids full-screen destination-out GPU readback on mobile devices
+      ctx.clearRect(0, 0, canvas.width, canvas.height)
+      ctx.lineCap = 'round'
 
-      // Update & draw rockets (swap-and-pop removal)
       for (let i = rockets.length - 1; i >= 0; i -= 1) {
         const f = rockets[i]
+        f.prevX = f.x
+        f.prevY = f.y
         f.x += f.vx * dt
         f.y += f.vy * dt
         f.vy += 0.1 * dt
 
+        ctx.strokeStyle = f.color
+        ctx.lineWidth = 3
         ctx.beginPath()
-        ctx.arc(f.x, f.y, 2.8, 0, Math.PI * 2)
-        ctx.fillStyle = f.color
-        ctx.fill()
+        ctx.moveTo(f.prevX, f.prevY)
+        ctx.lineTo(f.x, f.y)
+        ctx.stroke()
 
         if (
           f.y <= f.timeToExplode ||
@@ -148,9 +159,10 @@ export function FireworksOverlay({ intensity = 'medium' }: { intensity?: Seasona
         }
       }
 
-      // Update & draw burst particles (swap-and-pop removal)
       for (let j = particles.length - 1; j >= 0; j -= 1) {
         const p = particles[j]
+        p.prevX = p.x
+        p.prevY = p.y
         p.x += p.vx * dt
         p.y += p.vy * dt
         p.vy += 0.05 * dt
@@ -163,10 +175,12 @@ export function FireworksOverlay({ intensity = 'medium' }: { intensity?: Seasona
         }
 
         ctx.globalAlpha = p.alpha
+        ctx.strokeStyle = p.color
+        ctx.lineWidth = p.size
         ctx.beginPath()
-        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2)
-        ctx.fillStyle = p.color
-        ctx.fill()
+        ctx.moveTo(p.prevX, p.prevY)
+        ctx.lineTo(p.x, p.y)
+        ctx.stroke()
       }
       ctx.globalAlpha = 1
 

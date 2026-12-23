@@ -3,7 +3,7 @@
 import React from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { BookOpen, Sparkles } from 'lucide-react'
+import { BookOpen, SunSnow } from 'lucide-react'
 import { supabase } from '@/lib/supabase'
 
 export type AdminTab = 'users' | 'content' | 'tute-assignment' | 'past-papers' | 'exams' | 'exam-results' | 'broadcast' | 'seasonal-effects'
@@ -136,7 +136,7 @@ export function AdminSidebar({
       id: 'seasonal-effects' as AdminTab,
       label: 'Seasonal Effects',
       href: '/admin/seasonal-effects',
-      icon: <Sparkles className="w-5 h-5 transition-colors group-hover:text-[#25B8D9]" />,
+      icon: <SunSnow className="w-5 h-5 transition-colors group-hover:text-[#25B8D9]" />,
       badge: null,
       activeColor: 'bg-[#25B8D9]/15 border-l-2 border-[#25B8D9] text-white shadow-sm font-bold',
     },

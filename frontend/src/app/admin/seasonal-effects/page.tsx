@@ -3,7 +3,7 @@
 import React, { useCallback, useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import {
-  Sparkles,
+  SunSnow,
   Snowflake,
   Flower2,
   Leaf,
@@ -14,6 +14,7 @@ import {
   Eye,
   Save,
   PartyPopper,
+  Heart,
 } from 'lucide-react'
 import { supabase } from '@/lib/supabase'
 import api from '@/lib/api'
@@ -37,8 +38,9 @@ const PRESET_ICONS: Record<SeasonalEffectKey, React.ReactNode> = {
   snow: <Snowflake className="w-5 h-5" />,
   cherry_blossom: <Flower2 className="w-5 h-5" />,
   autumn_leaves: <Leaf className="w-5 h-5" />,
-  sparkles: <Sparkles className="w-5 h-5" />,
+  sparkles: <SunSnow className="w-5 h-5" />,
   fireworks: <PartyPopper className="w-5 h-5" />,
+  hearts: <Heart className="w-5 h-5" />,
 }
 
 function dispatchSeasonalUpdate(config: SeasonalEffectConfig) {
@@ -203,7 +205,7 @@ export default function AdminSeasonalEffectsPage() {
             </button>
             <div>
               <h1 className="text-lg sm:text-xl font-black text-[#112A45] tracking-tight flex items-center gap-2">
-                <Sparkles className="w-5 h-5 text-[#25B8D9]" />
+                <SunSnow className="w-5 h-5 text-[#25B8D9]" />
                 <span>Seasonal Animations</span>
               </h1>
               <p className="text-xs text-[#656D75] hidden sm:block">
