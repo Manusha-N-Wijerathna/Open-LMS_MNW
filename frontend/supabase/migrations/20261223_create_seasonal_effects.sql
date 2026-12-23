@@ -3,11 +3,19 @@
 
 create table if not exists public.seasonal_settings (
   id integer primary key default 1 check (id = 1),
-  active_effect text not null default 'none' check (active_effect in ('none', 'snow', 'cherry_blossom', 'autumn_leaves', 'sparkles', 'fireworks')),
+  active_effect text not null default 'none' check (active_effect in ('none', 'snow', 'cherry_blossom', 'autumn_leaves', 'sparkles', 'fireworks', 'hearts')),
   intensity text not null default 'medium' check (intensity in ('subtle', 'medium', 'heavy')),
   updated_by uuid references auth.users(id) on delete set null,
   updated_at timestamptz not null default now()
 );
+
+-- Ensure check constraint includes all seasonal presets if table already existed
+alter table public.seasonal_settings
+  drop constraint if exists seasonal_settings_active_effect_check;
+
+alter table public.seasonal_settings
+  add constraint seasonal_settings_active_effect_check
+  check (active_effect in ('none', 'snow', 'cherry_blossom', 'autumn_leaves', 'sparkles', 'fireworks', 'hearts'));
 
 -- Seed default singleton row
 insert into public.seasonal_settings (id, active_effect, intensity)

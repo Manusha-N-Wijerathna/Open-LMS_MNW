@@ -5,6 +5,7 @@ export type SeasonalEffectKey =
   | 'autumn_leaves'
   | 'sparkles'
   | 'fireworks'
+  | 'hearts'
 
 export type SeasonalIntensity = 'subtle' | 'medium' | 'heavy'
 
@@ -30,6 +31,7 @@ export const VALID_SEASONAL_EFFECTS: SeasonalEffectKey[] = [
   'autumn_leaves',
   'sparkles',
   'fireworks',
+  'hearts',
 ]
 
 export const VALID_SEASONAL_INTENSITIES: SeasonalIntensity[] = [
@@ -86,5 +88,13 @@ export const SEASONAL_PRESETS: SeasonalPresetInfo[] = [
     badge: 'Celebration',
     accentBg: 'bg-violet-100',
     accentText: 'text-violet-700',
+  },
+  {
+    key: 'hearts',
+    name: 'Valentine Hearts',
+    description: 'Soft rose and crimson hearts drifting smoothly downward for Valentine’s Day.',
+    badge: 'Valentine',
+    accentBg: 'bg-rose-100',
+    accentText: 'text-rose-600',
   },
 ]
