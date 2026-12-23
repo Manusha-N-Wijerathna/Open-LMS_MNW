@@ -5,6 +5,7 @@ import { supabase } from '@/lib/supabase'
 import { useAuthStore } from '@/store/authStore'
 import { ThemeProvider } from '@/components/ThemeProvider'
 import { TechAnimatedBackground } from '@/components/TechAnimatedBackground'
+import { ChristmasSnowOverlay } from '@/components/ChristmasSnowOverlay'
 import { InitialLoadingScreen } from '@/components/InitialLoadingScreen'
 import { PwaManager } from '@/components/PwaManager'
 import { ScrollRevealObserver } from '@/components/ScrollRevealObserver'
@@ -84,6 +85,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ThemeProvider>
           <InitialLoadingScreen />
           <TechAnimatedBackground />
+          <ChristmasSnowOverlay />
           <ScrollRevealObserver />
           <PwaManager />
           {children}
