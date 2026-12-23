@@ -89,7 +89,11 @@ function CrystalSvg({ points, size }: { points: 6 | 8; size: number }) {
   )
 }
 
-export function ChristmasSnowOverlay() {
+export function ChristmasSnowOverlay({
+  intensity = 'medium',
+}: {
+  intensity?: 'subtle' | 'medium' | 'heavy'
+}) {
   const [flakes, setFlakes] = useState<FlakeConfig[]>([])
 
   useEffect(() => {
@@ -98,20 +102,29 @@ export function ChristmasSnowOverlay() {
 
     const updateCount = () => {
       const isMobile = window.innerWidth < 768
-      setFlakes(buildFlakes(isMobile ? 20 : 38))
+      const lowCores = typeof navigator !== 'undefined' && navigator.hardwareConcurrency > 0 && navigator.hardwareConcurrency <= 4
+      const countMap = {
+        subtle: isMobile ? 10 : lowCores ? 16 : 22,
+        medium: isMobile ? 16 : lowCores ? 26 : 36,
+        heavy: isMobile ? 24 : lowCores ? 34 : 48,
+      }
+      setFlakes(buildFlakes(countMap[intensity]))
     }
 
-    updateCount()
+    const initTimer = window.setTimeout(updateCount, 0)
     window.addEventListener('resize', updateCount, { passive: true })
-    return () => window.removeEventListener('resize', updateCount)
-  }, [])
+    return () => {
+      window.clearTimeout(initTimer)
+      window.removeEventListener('resize', updateCount)
+    }
+  }, [intensity])
 
   if (flakes.length === 0) return null
 
   return (
     <div
       aria-hidden="true"
-      className="fixed inset-0 pointer-events-none z-30 overflow-hidden select-none"
+      className="fixed inset-0 pointer-events-none z-30 overflow-hidden select-none [contain:strict]"
     >
       {flakes.map((flake) => (
         <div
