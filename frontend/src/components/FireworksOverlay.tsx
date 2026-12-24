@@ -52,9 +52,9 @@ export function FireworksOverlay({ intensity = 'medium' }: { intensity?: Seasona
       typeof navigator !== 'undefined' &&
       navigator.hardwareConcurrency > 0 &&
       navigator.hardwareConcurrency <= 4
-    const maxParticles = isMobile || lowCores ? 150 : 300
-    const burstBase = isMobile || lowCores ? 32 : 52
-    const burstVariance = isMobile || lowCores ? 18 : 30
+    const maxParticles = isMobile ? 75 : lowCores ? 160 : 280
+    const burstBase = isMobile ? 20 : lowCores ? 32 : 50
+    const burstVariance = isMobile ? 12 : lowCores ? 18 : 28
 
     const rockets: Firework[] = []
     const particles: Particle[] = []
@@ -63,12 +63,24 @@ export function FireworksOverlay({ intensity = 'medium' }: { intensity?: Seasona
     let animId = 0
     let isPaused = document.hidden
 
+    let rawWidth = window.innerWidth
+    let rawHeight = window.innerHeight
     const updateCanvasSize = () => {
-      canvas.width = window.innerWidth
-      canvas.height = window.innerHeight
+      canvas.width = rawWidth
+      canvas.height = rawHeight
+    }
+    const handleResize = () => {
+      const nextW = window.innerWidth
+      const nextH = window.innerHeight
+      if (Math.abs(nextW - rawWidth) < 20 && Math.abs(nextH - rawHeight) < 120) {
+        return
+      }
+      rawWidth = nextW
+      rawHeight = nextH
+      updateCanvasSize()
     }
     updateCanvasSize()
-    window.addEventListener('resize', updateCanvasSize, { passive: true })
+    window.addEventListener('resize', handleResize, { passive: true })
 
     const createFirework = (x?: number, targetY?: number) => {
       const startX = x ?? Math.random() * canvas.width
@@ -215,7 +227,7 @@ export function FireworksOverlay({ intensity = 'medium' }: { intensity?: Seasona
     return () => {
       isPaused = true
       window.cancelAnimationFrame(animId)
-      window.removeEventListener('resize', updateCanvasSize)
+      window.removeEventListener('resize', handleResize)
       document.removeEventListener('visibilitychange', handleVisibilityChange)
     }
   }, [intensity])

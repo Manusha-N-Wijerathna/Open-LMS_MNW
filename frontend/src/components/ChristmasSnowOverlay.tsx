@@ -52,7 +52,6 @@ function createCrystalSprite(points: 6 | 8, size: number): HTMLCanvasElement {
     ctx.fill()
   }
 
-  // Subtle icy-navy outline baked once into offscreen sprite
   drawArms('rgba(17, 42, 69, 0.28)', 4.4, 4.6)
   drawArms('#FFFFFF', 2.4, 3.6)
 
@@ -103,17 +102,18 @@ export function ChristmasSnowOverlay({
       navigator.hardwareConcurrency <= 4
 
     const countMap: Record<SeasonalIntensity, number> = {
-      subtle: isMobile ? 14 : lowCores ? 20 : 28,
-      medium: isMobile ? 22 : lowCores ? 32 : 44,
-      heavy: isMobile ? 32 : lowCores ? 46 : 64,
+      subtle: isMobile ? 10 : lowCores ? 18 : 26,
+      medium: isMobile ? 16 : lowCores ? 28 : 40,
+      heavy: isMobile ? 22 : lowCores ? 38 : 56,
     }
-    const count = countMap[intensity] || 44
+    const count = countMap[intensity] || 36
 
-    // Pre-render the 3 snowflake textures once (zero per-frame SVG/path cost)
+    // 1x CSS pixel resolution preserves sub-pixel smoothness without Retina 3x overdraw
+    const spriteSize = isMobile ? 36 : 48
     const sprites = [
-      createCrystalSprite(8, 48),
-      createCrystalSprite(6, 48),
-      createDotSprite(20),
+      createCrystalSprite(8, spriteSize),
+      createCrystalSprite(6, spriteSize),
+      createDotSprite(16),
     ]
 
     let width = (canvas.width = window.innerWidth)
@@ -122,25 +122,31 @@ export function ChristmasSnowOverlay({
     const flakes: Flake[] = Array.from({ length: count }, (_, i) => {
       const isDot = i % 5 === 0
       const spriteIdx = isDot ? 2 : i % 2 === 0 ? 0 : 1
-      const size = isDot ? 6 + (i % 5) : 13 + ((i * 5) % 13)
+      const size = isDot ? 6 + (i % 4) : 13 + ((i * 5) % 12)
       return {
         x: Math.random() * width,
         y: Math.random() * height,
-        vy: (isDot ? 0.65 : 0.75) + Math.random() * 1.15,
+        vy: (isDot ? 0.65 : 0.75) + Math.random() * 1.1,
         size,
-        alpha: isDot ? 0.6 + Math.random() * 0.3 : 0.75 + Math.random() * 0.25,
+        alpha: 0.85,
         swayPhase: Math.random() * Math.PI * 2,
         swaySpeed: 0.015 + Math.random() * 0.018,
         swayDistance: 0.25 + Math.random() * 0.45,
         rotation: Math.random() * Math.PI * 2,
-        rotationSpeed: (Math.random() - 0.5) * 0.018,
+        rotationSpeed: isMobile ? 0 : (Math.random() - 0.5) * 0.018,
         spriteIdx,
       }
     })
 
     const handleResize = () => {
-      width = canvas.width = window.innerWidth
-      height = canvas.height = window.innerHeight
+      const nextW = window.innerWidth
+      const nextH = window.innerHeight
+      // Ignore minor mobile address-bar height changes to prevent frame drops during scroll
+      if (Math.abs(nextW - width) < 20 && Math.abs(nextH - height) < 120) {
+        return
+      }
+      width = canvas.width = nextW
+      height = canvas.height = nextH
     }
     window.addEventListener('resize', handleResize, { passive: true })
 
@@ -153,34 +159,44 @@ export function ChristmasSnowOverlay({
       const dt = Math.min((nowPerf - lastFrameTime) / 16.667, 2.5)
       lastFrameTime = nowPerf
 
-      ctx.setTransform(1, 0, 0, 1, 0, 0)
+      if (!isMobile) {
+        ctx.setTransform(1, 0, 0, 1, 0, 0)
+      }
       ctx.clearRect(0, 0, width, height)
+      ctx.globalAlpha = 0.85
 
       for (let i = 0; i < flakes.length; i += 1) {
         const f = flakes[i]
         f.swayPhase += f.swaySpeed * dt
         f.x += Math.sin(f.swayPhase) * f.swayDistance * dt
         f.y += f.vy * dt
-        f.rotation += f.rotationSpeed * dt
 
-        if (f.y > height + 24) {
-          f.y = -24
+        if (f.y > height + 20) {
+          f.y = -20
           f.x = Math.random() * width
-        } else if (f.x > width + 24) {
-          f.x = -24
-        } else if (f.x < -24) {
-          f.x = width + 24
+        } else if (f.x > width + 20) {
+          f.x = -20
+        } else if (f.x < -20) {
+          f.x = width + 20
         }
 
-        const cos = Math.cos(f.rotation)
-        const sin = Math.sin(f.rotation)
-        ctx.setTransform(cos, sin, -sin, cos, f.x, f.y)
-        ctx.globalAlpha = f.alpha
         const half = f.size / 2
-        ctx.drawImage(sprites[f.spriteIdx], -half, -half, f.size, f.size)
+
+        if (isMobile) {
+          // Sub-pixel floating-point drawImage for silky-smooth gliding on mobile
+          ctx.drawImage(sprites[f.spriteIdx], f.x - half, f.y - half, f.size, f.size)
+        } else {
+          f.rotation += f.rotationSpeed * dt
+          const cos = Math.cos(f.rotation)
+          const sin = Math.sin(f.rotation)
+          ctx.setTransform(cos, sin, -sin, cos, f.x, f.y)
+          ctx.drawImage(sprites[f.spriteIdx], -half, -half, f.size, f.size)
+        }
       }
 
-      ctx.setTransform(1, 0, 0, 1, 0, 0)
+      if (!isMobile) {
+        ctx.setTransform(1, 0, 0, 1, 0, 0)
+      }
       ctx.globalAlpha = 1
       animId = window.requestAnimationFrame(draw)
     }
