@@ -188,7 +188,7 @@ export function SeasonalEffectOverlay() {
       navigator.hardwareConcurrency > 0 &&
       navigator.hardwareConcurrency <= 4
     const baseCount = INTENSITY_COUNTS[config.intensity] || 58
-    const count = isMobile || lowCores ? Math.max(16, Math.round(baseCount * 0.55)) : baseCount
+    const count = isMobile ? Math.max(12, Math.round(baseCount * 0.3)) : lowCores ? Math.max(16, Math.round(baseCount * 0.55)) : baseCount
 
     let width = (canvas.width = window.innerWidth)
     let height = (canvas.height = window.innerHeight)
@@ -198,8 +198,13 @@ export function SeasonalEffectOverlay() {
     )
 
     const handleResize = () => {
-      width = canvas.width = window.innerWidth
-      height = canvas.height = window.innerHeight
+      const nextW = window.innerWidth
+      const nextH = window.innerHeight
+      if (Math.abs(nextW - width) < 20 && Math.abs(nextH - height) < 120) {
+        return
+      }
+      width = canvas.width = nextW
+      height = canvas.height = nextH
     }
     window.addEventListener('resize', handleResize, { passive: true })
 
@@ -213,18 +218,23 @@ export function SeasonalEffectOverlay() {
       const dt = Math.min((nowPerf - lastFrameTime) / 16.667, 2.5)
       lastFrameTime = nowPerf
 
-      ctx.setTransform(1, 0, 0, 1, 0, 0)
+      if (!isMobile) {
+        ctx.setTransform(1, 0, 0, 1, 0, 0)
+      }
       ctx.clearRect(0, 0, width, height)
+      if (effect !== 'sparkles') {
+        ctx.globalAlpha = 0.85
+      }
 
       for (let i = 0; i < particles.length; i += 1) {
         const p = particles[i]
         p.swayPhase += p.swaySpeed * dt
         p.x += (p.vx + Math.sin(p.swayPhase) * 0.42) * dt
         p.y += p.vy * dt
-        p.rotation += p.rotationSpeed * dt
 
         if (effect === 'sparkles') {
           p.alpha = 0.25 + 0.75 * Math.abs(Math.sin(p.swayPhase * 1.5))
+          ctx.globalAlpha = p.alpha
           if (p.y < -20) {
             particles[i] = createParticle(width, height, effect, sprites.length, false)
             particles[i].y = height + 12
@@ -233,15 +243,22 @@ export function SeasonalEffectOverlay() {
           particles[i] = createParticle(width, height, effect, sprites.length, false)
         }
 
-        const cos = Math.cos(p.rotation)
-        const sin = Math.sin(p.rotation)
-        ctx.setTransform(cos, sin, -sin, cos, p.x, p.y)
-        ctx.globalAlpha = p.alpha
         const half = p.size / 2
-        ctx.drawImage(sprites[p.spriteIdx], -half, -half, p.size, p.size)
+
+        if (isMobile) {
+          ctx.drawImage(sprites[p.spriteIdx], p.x - half, p.y - half, p.size, p.size)
+        } else {
+          p.rotation += p.rotationSpeed * dt
+          const cos = Math.cos(p.rotation)
+          const sin = Math.sin(p.rotation)
+          ctx.setTransform(cos, sin, -sin, cos, p.x, p.y)
+          ctx.drawImage(sprites[p.spriteIdx], -half, -half, p.size, p.size)
+        }
       }
 
-      ctx.setTransform(1, 0, 0, 1, 0, 0)
+      if (!isMobile) {
+        ctx.setTransform(1, 0, 0, 1, 0, 0)
+      }
       ctx.globalAlpha = 1
       animId = window.requestAnimationFrame(draw)
     }
