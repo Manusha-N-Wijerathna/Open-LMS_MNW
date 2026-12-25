@@ -24,6 +24,8 @@ interface YTPlayerStateEvent {
 
 interface YTPlayerOptions {
   host?: string
+  width?: string | number
+  height?: string | number
   videoId: string
   playerVars?: {
     controls?: 0 | 1
@@ -130,10 +132,17 @@ function loadYouTubeIframeApi(): Promise<void> {
   if (ytApiLoadPromise) return ytApiLoadPromise
 
   ytApiLoadPromise = new Promise<void>((resolve) => {
+    let settled = false
+    const finish = () => {
+      if (settled) return
+      settled = true
+      resolve()
+    }
+
     const existingCallback = window.onYouTubeIframeAPIReady
     window.onYouTubeIframeAPIReady = () => {
       if (existingCallback) existingCallback()
-      resolve()
+      finish()
     }
 
     if (!document.querySelector('script[src="https://www.youtube.com/iframe_api"]')) {
@@ -141,9 +150,19 @@ function loadYouTubeIframeApi(): Promise<void> {
       script.src = 'https://www.youtube.com/iframe_api'
       script.async = true
       document.head.appendChild(script)
-    } else if (window.YT?.Player) {
-      resolve()
     }
+
+    const pollId = window.setInterval(() => {
+      if (window.YT?.Player) {
+        window.clearInterval(pollId)
+        finish()
+      }
+    }, 100)
+
+    window.setTimeout(() => {
+      window.clearInterval(pollId)
+      finish()
+    }, 10000)
   })
 
   return ytApiLoadPromise
@@ -208,10 +227,15 @@ export function SecureVideoPlayer({ videoId, title }: SecureVideoPlayerProps) {
   // Initialize YouTube IFrame Player API
   useEffect(() => {
     let active = true
+    let readyTimeoutId: number | null = null
 
     const initPlayer = async () => {
       await loadYouTubeIframeApi()
-      if (!active || !playerHostRef.current || !window.YT?.Player) return
+      if (!active || !playerHostRef.current) return
+      if (!window.YT?.Player) {
+        setPlayerError('Unable to load the video player. Please check your connection and refresh.')
+        return
+      }
 
       // Clear any previous mount node
       playerHostRef.current.innerHTML = ''
@@ -219,8 +243,16 @@ export function SecureVideoPlayer({ videoId, title }: SecureVideoPlayerProps) {
       targetDiv.className = 'w-full h-full'
       playerHostRef.current.appendChild(targetDiv)
 
+      readyTimeoutId = window.setTimeout(() => {
+        if (active) {
+          setPlayerReady(true)
+        }
+      }, 6000)
+
       playerRef.current = new window.YT.Player(targetDiv, {
         host: 'https://www.youtube-nocookie.com',
+        width: '100%',
+        height: '100%',
         videoId,
         playerVars: {
           controls: 0,
@@ -286,6 +318,9 @@ export function SecureVideoPlayer({ videoId, title }: SecureVideoPlayerProps) {
 
     return () => {
       active = false
+      if (readyTimeoutId !== null) {
+        window.clearTimeout(readyTimeoutId)
+      }
       if (hideControlsTimerRef.current !== null) {
         window.clearTimeout(hideControlsTimerRef.current)
       }
@@ -473,6 +508,7 @@ export function SecureVideoPlayer({ videoId, title }: SecureVideoPlayerProps) {
   return (
     <div
       ref={wrapperRef}
+      data-no-reveal="true"
       draggable={false}
       onMouseMove={revealControls}
       onTouchStart={revealControls}
@@ -486,14 +522,14 @@ export function SecureVideoPlayer({ videoId, title }: SecureVideoPlayerProps) {
           ? 'fixed inset-0 z-50 w-screen h-dvh rounded-none'
           : isFullscreen
             ? 'w-screen h-dvh rounded-none'
-            : 'aspect-video rounded-2xl sm:rounded-3xl border border-[#E3E8ED] dark:border-slate-800 shadow-2xl shadow-[#112A45]/15'
+            : 'aspect-video rounded-none sm:rounded-3xl sm:border border-[#E3E8ED] dark:border-slate-800 shadow-2xl shadow-[#112A45]/15'
       }`}
     >
       {/* YouTube IFrame Mount Target */}
       <div
         ref={playerHostRef}
         aria-label={title}
-        className={`w-full h-full pointer-events-none ${
+        className={`w-full h-full pointer-events-none [&_iframe]:w-full [&_iframe]:h-full [&_iframe]:block ${
           isBlurred ? 'blur-2xl scale-105 opacity-20' : ''
         }`}
       />
@@ -582,12 +618,12 @@ export function SecureVideoPlayer({ videoId, title }: SecureVideoPlayerProps) {
       {!playerError && (
         <div
           onClick={(e) => e.stopPropagation()}
-          className={`absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-black/90 via-black/60 to-transparent px-3 sm:px-5 pt-8 pb-3 transition-opacity duration-300 ${
+          className={`absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-black/90 via-black/65 to-transparent px-1.5 sm:px-5 pt-7 pb-2 sm:pb-3 transition-opacity duration-300 ${
             controlsVisible || !isPlaying ? 'opacity-100' : 'opacity-0 pointer-events-none'
           }`}
         >
           {/* Seek Bar */}
-          <div className="flex items-center gap-2 mb-1.5">
+          <div className="flex items-center gap-2 mb-1 px-1 sm:px-0">
             <input
               type="range"
               aria-label="Seek video"
@@ -601,21 +637,21 @@ export function SecureVideoPlayer({ videoId, title }: SecureVideoPlayerProps) {
           </div>
 
           {/* Control Buttons Row */}
-          <div className="flex items-center justify-between gap-2 text-white">
-            <div className="flex items-center gap-1 sm:gap-2">
+          <div className="flex items-center justify-between gap-1 sm:gap-2 text-white">
+            <div className="flex items-center gap-0.5 sm:gap-2 min-w-0">
               {/* Play / Pause */}
               <button
                 type="button"
                 onClick={togglePlay}
                 aria-label={isPlaying ? 'Pause' : 'Play'}
-                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl hover:bg-white/15 transition cursor-pointer"
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl hover:bg-white/15 transition cursor-pointer shrink-0"
               >
                 {isPlaying ? <Pause className="w-5 h-5" /> : <Play className="w-5 h-5 ml-0.5" />}
               </button>
 
               {/* Time Display */}
-              <span className="text-[11px] sm:text-xs font-mono tabular-nums text-white/90 px-1">
-                {formatTime(currentTime)} / {formatTime(duration)}
+              <span className="text-[10px] sm:text-xs font-mono tabular-nums text-white/90 whitespace-nowrap px-0.5 sm:px-1">
+                {formatTime(currentTime)}/{formatTime(duration)}
               </span>
 
               {/* Mute & Volume */}
@@ -623,12 +659,12 @@ export function SecureVideoPlayer({ videoId, title }: SecureVideoPlayerProps) {
                 type="button"
                 onClick={handleToggleMute}
                 aria-label={isMuted ? 'Unmute' : 'Mute'}
-                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl hover:bg-white/15 transition cursor-pointer"
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl hover:bg-white/15 transition cursor-pointer shrink-0"
               >
                 {isMuted || volume === 0 ? (
-                  <VolumeX className="w-5 h-5 text-rose-300" />
+                  <VolumeX className="w-4 h-4 sm:w-5 sm:h-5 text-rose-300" />
                 ) : (
-                  <Volume2 className="w-5 h-5" />
+                  <Volume2 className="w-4 h-4 sm:w-5 sm:h-5" />
                 )}
               </button>
 
@@ -639,11 +675,11 @@ export function SecureVideoPlayer({ videoId, title }: SecureVideoPlayerProps) {
                 max={100}
                 value={isMuted ? 0 : volume}
                 onChange={handleVolumeChange}
-                className="hidden sm:block w-20 h-1.5 accent-[#25B8D9] cursor-pointer"
+                className="hidden md:block w-20 h-1.5 accent-[#25B8D9] cursor-pointer"
               />
             </div>
 
-            <div className="flex items-center gap-1 sm:gap-2">
+            <div className="flex items-center gap-1 sm:gap-2 shrink-0">
               {/* Captions Toggle */}
               <button
                 type="button"
@@ -651,16 +687,16 @@ export function SecureVideoPlayer({ videoId, title }: SecureVideoPlayerProps) {
                 aria-label={captionsEnabled ? 'Turn captions off' : 'Turn captions on'}
                 aria-pressed={captionsEnabled}
                 title={captionsEnabled ? 'Captions On' : 'Captions Off'}
-                className={`min-w-[44px] min-h-[44px] px-2 flex items-center justify-center rounded-xl border transition cursor-pointer ${
+                className={`min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl border transition cursor-pointer ${
                   captionsEnabled
                     ? 'bg-[#25B8D9]/25 text-[#25B8D9] border-[#25B8D9]/50'
                     : 'bg-white/10 hover:bg-white/20 text-white border-white/15'
                 }`}
               >
                 {captionsEnabled ? (
-                  <Captions className="w-5 h-5" />
+                  <Captions className="w-4 h-4 sm:w-5 sm:h-5" />
                 ) : (
-                  <CaptionsOff className="w-5 h-5" />
+                  <CaptionsOff className="w-4 h-4 sm:w-5 sm:h-5" />
                 )}
               </button>
 
@@ -669,7 +705,7 @@ export function SecureVideoPlayer({ videoId, title }: SecureVideoPlayerProps) {
                 aria-label="Video quality"
                 value={quality}
                 onChange={handleQualityChange}
-                className="min-h-[44px] px-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold border border-white/15 focus:outline-none cursor-pointer"
+                className="min-h-[44px] px-1.5 sm:px-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-[11px] sm:text-xs font-bold border border-white/15 focus:outline-none cursor-pointer"
               >
                 {availableQualities.map((q) => (
                   <option key={q} value={q} className="bg-[#112A45] text-white">
@@ -683,7 +719,7 @@ export function SecureVideoPlayer({ videoId, title }: SecureVideoPlayerProps) {
                 aria-label="Playback speed"
                 value={playbackRate}
                 onChange={handleSpeedChange}
-                className="min-h-[44px] px-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold border border-white/15 focus:outline-none cursor-pointer"
+                className="min-h-[44px] px-1.5 sm:px-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-[11px] sm:text-xs font-bold border border-white/15 focus:outline-none cursor-pointer"
               >
                 {PLAYBACK_RATES.map((rate) => (
                   <option key={rate} value={rate} className="bg-[#112A45] text-white">
