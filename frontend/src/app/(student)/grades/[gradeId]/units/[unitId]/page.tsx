@@ -6,6 +6,7 @@ import api from '@/lib/api'
 import { useAuthStore, getAssignedGradeIds } from '@/store/authStore'
 import Link from 'next/link'
 import { getLessonThumbnail, extractDriveFileId } from '@/lib/drive'
+import { isYouTubeUrl, extractYouTubeId, getYouTubeThumbnailUrl } from '@/lib/youtube'
 import { 
   GraduationCap, 
   BookOpen, 
@@ -16,7 +17,8 @@ import {
   CheckCircle2,
   Lock,
   Sparkles,
-  Layers
+  Layers,
+  Play
 } from 'lucide-react'
 
 interface Unit {
@@ -280,24 +282,26 @@ export default function UnitLessonsPage() {
 
         {/* Lessons Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-          {lessons.map(lesson => (
-            <a
-              key={lesson.id}
-              href={profile?.is_verified ? lesson.drive_url : undefined}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`bg-white border border-[#E3E8ED] rounded-3xl overflow-hidden group transition-all duration-300 shadow-sm hover:shadow-xl flex flex-col justify-between ${
-                profile?.is_verified 
-                  ? 'hover:border-[#25B8D9]/60 hover:scale-[1.02]' 
-                  : 'opacity-75 cursor-not-allowed'
-              }`}
-            >
+          {lessons.map(lesson => {
+            const ytId = isYouTubeUrl(lesson.drive_url) ? extractYouTubeId(lesson.drive_url) : null
+            const thumbSrc =
+              getLessonThumbnail(lesson.thumbnail_url, lesson.drive_url) ||
+              (ytId ? getYouTubeThumbnailUrl(ytId) : null)
+
+            const cardClass = `bg-white border border-[#E3E8ED] rounded-3xl overflow-hidden group transition-all duration-300 shadow-sm hover:shadow-xl flex flex-col justify-between ${
+              profile?.is_verified 
+                ? 'hover:border-[#25B8D9]/60 hover:scale-[1.02]' 
+                : 'opacity-75 cursor-not-allowed'
+            }`
+
+            const cardInner = (
+              <>
               {/* Thumbnail Preview */}
               <div className="bg-[#E3E8ED]/50 border-b border-[#E3E8ED] h-44 flex items-center justify-center overflow-hidden relative">
-                {getLessonThumbnail(lesson.thumbnail_url, lesson.drive_url) && !brokenImages[lesson.id] ? (
+                {thumbSrc && !brokenImages[lesson.id] ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img 
-                    src={getLessonThumbnail(lesson.thumbnail_url, lesson.drive_url)!} 
+                    src={thumbSrc} 
                     alt={lesson.title} 
                     referrerPolicy="no-referrer"
                     onError={(e) => {
@@ -324,7 +328,7 @@ export default function UnitLessonsPage() {
                 {profile?.is_verified ? (
                   <div className="absolute inset-0 bg-[#112A45]/45 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                     <div className="w-11 h-11 rounded-full bg-[#25B8D9] text-[#112A45] flex items-center justify-center shadow-lg">
-                      <ExternalLink className="w-4 h-4 ml-0.5" />
+                      {ytId ? <Play className="w-4 h-4 ml-0.5" /> : <ExternalLink className="w-4 h-4 ml-0.5" />}
                     </div>
                   </div>
                 ) : (
@@ -351,8 +355,8 @@ export default function UnitLessonsPage() {
                 
                 {profile?.is_verified ? (
                   <div className="flex items-center gap-1.5 text-xs text-[#25B8D9] font-bold group-hover:text-[#112A45] transition-colors pt-2 border-t border-[#E3E8ED]">
-                    <span>Open Lesson Material</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
+                    <span>{ytId ? 'Watch Lesson' : 'Open Lesson Material'}</span>
+                    {ytId ? <Play className="w-3.5 h-3.5" /> : <ExternalLink className="w-3.5 h-3.5" />}
                   </div>
                 ) : (
                   <div className="flex items-center gap-1.5 text-xs text-amber-600 font-semibold pt-2 border-t border-[#E3E8ED]">
@@ -361,8 +365,29 @@ export default function UnitLessonsPage() {
                   </div>
                 )}
               </div>
-            </a>
-          ))}
+              </>
+            )
+
+            if (ytId && profile?.is_verified) {
+              return (
+                <Link key={lesson.id} href={`/watch/${lesson.id}`} className={cardClass}>
+                  {cardInner}
+                </Link>
+              )
+            }
+
+            return (
+              <a
+                key={lesson.id}
+                href={profile?.is_verified && !ytId ? lesson.drive_url : undefined}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={cardClass}
+              >
+                {cardInner}
+              </a>
+            )
+          })}
 
           {lessons.length === 0 && (
             <div className="col-span-full py-16 text-center border border-dashed border-[#E3E8ED] rounded-3xl bg-white/70">
