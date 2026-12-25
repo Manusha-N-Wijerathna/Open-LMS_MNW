@@ -236,7 +236,7 @@ function WatchLessonContent() {
     return (
       <div className="space-y-6">
         {/* Top Navigation Row */}
-        <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-0">
           <Link
             href={backToUnitHref}
             className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-[#E3E8ED] dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-[#F4F7FA] dark:hover:bg-slate-800 text-xs sm:text-sm font-bold text-[#112A45] dark:text-white shadow-xs transition"
@@ -256,7 +256,7 @@ function WatchLessonContent() {
         <SecureVideoPlayer videoId={lesson.videoId} title={lesson.title} />
 
         {/* Lesson Metadata Card */}
-        <section className="bg-white dark:bg-slate-900 border border-[#E3E8ED] dark:border-slate-800 rounded-2xl sm:rounded-3xl p-5 sm:p-8 shadow-sm space-y-3">
+        <section className="mx-4 sm:mx-0 bg-white dark:bg-slate-900 border border-[#E3E8ED] dark:border-slate-800 rounded-2xl sm:rounded-3xl p-5 sm:p-8 shadow-sm space-y-3">
           <h1 className="text-xl sm:text-2xl font-black text-[#112A45] dark:text-white leading-snug">
             {lesson.title}
           </h1>
@@ -271,7 +271,7 @@ function WatchLessonContent() {
         {(prevHref || nextHref) && (
           <nav
             aria-label="Lesson navigation"
-            className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1"
+            className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1 px-4 sm:px-0"
           >
             {prevHref && lesson.prevLesson ? (
               <Link
@@ -342,8 +342,8 @@ function WatchLessonContent() {
         </div>
       </header>
 
-      <main className="flex-1 w-full max-w-5xl mx-auto px-0 sm:px-6 py-4 sm:py-8">
-        <div className="px-4 sm:px-0">{renderState()}</div>
+      <main className="flex-1 w-full max-w-5xl mx-auto px-0 sm:px-6 py-3 sm:py-8">
+        <div>{renderState()}</div>
       </main>
 
       <StudentMobileMenu />
