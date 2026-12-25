@@ -187,6 +187,7 @@ export function SecureVideoPlayer({ videoId, title }: SecureVideoPlayerProps) {
   const [playerReady, setPlayerReady] = useState(false)
   const [playerError, setPlayerError] = useState<string | null>(null)
   const [isPlaying, setIsPlaying] = useState(false)
+  const [isBuffering, setIsBuffering] = useState(false)
   const [currentTime, setCurrentTime] = useState(0)
   const [duration, setDuration] = useState(0)
   const [isMuted, setIsMuted] = useState(false)
@@ -284,18 +285,27 @@ export function SecureVideoPlayer({ videoId, title }: SecureVideoPlayerProps) {
           },
           onStateChange: (event) => {
             if (!active || !playerRef.current) return
-            const playing = event.data === 1
+            const state = event.data
+            // 1 = PLAYING, 2 = PAUSED, 0 = ENDED, 3 = BUFFERING
+            if (state === 3) {
+              setIsBuffering(true)
+              return
+            }
+            setIsBuffering(false)
+            const playing = state === 1
             setIsPlaying(playing)
             scheduleHideControls(playing)
             const total = playerRef.current.getDuration()
             if (Number.isFinite(total) && total > 0) {
               setDuration(total)
             }
-            const levels = playerRef.current.getAvailableQualityLevels?.()
-            if (Array.isArray(levels) && levels.length > 0) {
-              const filtered = levels.filter((q) => q in QUALITY_LABELS)
-              if (filtered.length > 0) {
-                setAvailableQualities(filtered.includes('auto') ? filtered : ['auto', ...filtered])
+            if (playing) {
+              const levels = playerRef.current.getAvailableQualityLevels?.()
+              if (Array.isArray(levels) && levels.length > 0) {
+                const filtered = levels.filter((q) => q in QUALITY_LABELS)
+                if (filtered.length > 0) {
+                  setAvailableQualities(filtered.includes('auto') ? filtered : ['auto', ...filtered])
+                }
               }
             }
           },
@@ -562,16 +572,18 @@ export function SecureVideoPlayer({ videoId, title }: SecureVideoPlayerProps) {
         </div>
       )}
 
-      {/* Loading Indicator Before YT API Ready */}
-      {!playerReady && !playerError && (
-        <div className="absolute inset-0 z-20 bg-[#112A45]/85 flex flex-col items-center justify-center gap-3 pointer-events-none">
+      {/* Loading / Buffering Indicator */}
+      {(!playerReady || isBuffering) && !playerError && (
+        <div className="absolute inset-0 z-20 bg-[#112A45]/60 flex flex-col items-center justify-center gap-3 pointer-events-none">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/graduation.svg"
             alt="Loading player"
-            className="w-14 h-14 object-contain animate-pulse"
+            className="w-12 h-12 sm:w-14 sm:h-14 object-contain animate-pulse"
           />
-          <p className="text-xs font-bold text-white/90 animate-pulse">Preparing secure player...</p>
+          <p className="text-xs font-bold text-white/90 animate-pulse">
+            {!playerReady ? 'Preparing secure player...' : 'Buffering video...'}
+          </p>
         </div>
       )}
 

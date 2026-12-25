@@ -14,9 +14,12 @@ export function useDevToolsDetect(enabled: boolean = true, threshold: number = 1
     if (!enabled || typeof window === 'undefined') return
 
     const checkDevTools = () => {
-      // Skip heuristic on touch/mobile viewports where virtual keyboards or toolbars alter innerHeight
-      const isTouchViewport = window.innerWidth < 768 && ('ontouchstart' in window || navigator.maxTouchPoints > 0)
-      if (isTouchViewport) {
+      // Skip heuristic on touch devices (including phones/tablets in landscape) and browsers where outerWidth/outerHeight are 0
+      const isCoarsePointer =
+        window.matchMedia?.('(pointer: coarse)').matches ||
+        'ontouchstart' in window ||
+        navigator.maxTouchPoints > 0
+      if (isCoarsePointer || window.outerWidth === 0 || window.outerHeight === 0) {
         setDevToolsOpen(false)
         return
       }
