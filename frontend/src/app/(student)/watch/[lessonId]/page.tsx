@@ -322,6 +322,8 @@ function WatchLessonContent() {
     <div className="min-h-dvh bg-transparent text-[#112A45] dark:text-slate-100 flex flex-col">
       {/* Scoped print-blocking CSS active only while mounted on the watch page */}
       <style>{`@media print { body { display: none !important; } }`}</style>
+      <link rel="preconnect" href="https://www.youtube-nocookie.com" />
+      <link rel="preconnect" href="https://i.ytimg.com" />
 
       {/* Top Header */}
       <header className="sticky top-0 z-40 bg-white/90 dark:bg-slate-950/90 backdrop-blur-xl border-b border-[#E3E8ED] dark:border-slate-800 px-4 sm:px-6 py-3.5">
