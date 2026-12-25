@@ -12,6 +12,7 @@ import {
   ShieldAlert,
   VideoOff,
   GraduationCap,
+  ExternalLink,
 } from 'lucide-react'
 import api from '@/lib/api'
 import { useAuthStore } from '@/store/authStore'
@@ -314,6 +315,19 @@ function WatchLessonContent() {
             )}
           </nav>
         )}
+
+        {/* Mobile-only YouTube App / External Link Fallback */}
+        <div className="md:hidden px-4 pb-16">
+          <a
+            href={`https://www.youtube.com/watch?v=${lesson.videoId}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full min-h-[44px] flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-[#112A45] hover:bg-[#1a3c61] text-white text-xs font-bold shadow-md shadow-[#112A45]/20 transition active:scale-95"
+          >
+            <ExternalLink className="w-4 h-4 text-[#25B8D9]" />
+            <span>Watch on YouTube App</span>
+          </a>
+        </div>
       </div>
     )
   }
