@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { usePathname } from 'next/navigation'
 import api from '@/lib/api'
 import { ChristmasSnowOverlay } from '@/components/ChristmasSnowOverlay'
 import { FireworksOverlay } from '@/components/FireworksOverlay'
@@ -125,6 +126,8 @@ function createParticle(
 }
 
 export function SeasonalEffectOverlay() {
+  const pathname = usePathname()
+  const isWatchPage = Boolean(pathname?.startsWith('/watch'))
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
   const [config, setConfig] = useState<SeasonalEffectConfig>({
     active_effect: 'none',
@@ -162,6 +165,7 @@ export function SeasonalEffectOverlay() {
 
   useEffect(() => {
     if (
+      isWatchPage ||
       config.active_effect === 'none' ||
       config.active_effect === 'snow' ||
       config.active_effect === 'fireworks'
@@ -285,9 +289,9 @@ export function SeasonalEffectOverlay() {
       window.removeEventListener('resize', handleResize)
       document.removeEventListener('visibilitychange', handleVisibilityChange)
     }
-  }, [config])
+  }, [config, isWatchPage])
 
-  if (config.active_effect === 'none') return null
+  if (isWatchPage || config.active_effect === 'none') return null
 
   if (config.active_effect === 'snow') {
     return <ChristmasSnowOverlay intensity={config.intensity} />

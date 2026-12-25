@@ -493,7 +493,7 @@ export function SecureVideoPlayer({ videoId, title }: SecureVideoPlayerProps) {
       <div
         ref={playerHostRef}
         aria-label={title}
-        className={`w-full h-full pointer-events-none transition-[filter] duration-300 ${
+        className={`w-full h-full pointer-events-none ${
           isBlurred ? 'blur-2xl scale-105 opacity-20' : ''
         }`}
       />
@@ -513,13 +513,13 @@ export function SecureVideoPlayer({ videoId, title }: SecureVideoPlayerProps) {
         className="absolute inset-0 z-10 cursor-pointer"
       />
 
-      {/* Moving Student Trace Watermark */}
+      {/* Moving Student Trace Watermark (no backdrop-blur to avoid mobile video frame readbacks) */}
       {studentEmail && !playerError && (
         <div
           aria-hidden="true"
           className={`absolute z-20 pointer-events-none select-none transition-all duration-700 ${WATERMARK_POSITIONS[watermarkIdx]}`}
         >
-          <div className="px-2.5 py-1 rounded-lg bg-black/25 backdrop-blur-[1px] text-white/45 text-[10px] sm:text-xs font-mono tracking-wide leading-tight">
+          <div className="px-2.5 py-1 rounded-lg bg-black/35 text-white/50 text-[10px] sm:text-xs font-mono tracking-wide leading-tight">
             <p className="font-semibold">{studentName}</p>
             <p>{studentEmail}</p>
           </div>
