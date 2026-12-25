@@ -52,6 +52,7 @@ interface YTPlayer {
   seekTo: (seconds: number, allowSeekAhead: boolean) => void
   getCurrentTime: () => number
   getDuration: () => number
+  getVideoLoadedFraction?: () => number
   mute: () => void
   unMute: () => void
   isMuted: () => boolean
@@ -188,6 +189,9 @@ export function SecureVideoPlayer({ videoId, title }: SecureVideoPlayerProps) {
   const [playerError, setPlayerError] = useState<string | null>(null)
   const [isPlaying, setIsPlaying] = useState(false)
   const [isBuffering, setIsBuffering] = useState(false)
+  const [isPrebuffering, setIsPrebuffering] = useState(false)
+  const prebufferingRef = useRef(false)
+  const prebufferTimeoutRef = useRef<number | null>(null)
   const [currentTime, setCurrentTime] = useState(0)
   const [duration, setDuration] = useState(0)
   const [isMuted, setIsMuted] = useState(false)
@@ -269,6 +273,10 @@ export function SecureVideoPlayer({ videoId, title }: SecureVideoPlayerProps) {
         events: {
           onReady: () => {
             if (!active || !playerRef.current) return
+            if (readyTimeoutId !== null) {
+              window.clearTimeout(readyTimeoutId)
+              readyTimeoutId = null
+            }
             setPlayerReady(true)
             setPlayerError(null)
             const total = playerRef.current.getDuration()
@@ -282,10 +290,59 @@ export function SecureVideoPlayer({ videoId, title }: SecureVideoPlayerProps) {
                 setAvailableQualities(filtered.includes('auto') ? filtered : ['auto', ...filtered])
               }
             }
+
+            // Pre-fetch initial video segment silently (muted) so playback starts smoothly on mobile
+            prebufferingRef.current = true
+            setIsPrebuffering(true)
+            try {
+              playerRef.current.mute()
+              playerRef.current.playVideo()
+            } catch {
+              prebufferingRef.current = false
+              setIsPrebuffering(false)
+            }
+
+            prebufferTimeoutRef.current = window.setTimeout(() => {
+              if (!active || !prebufferingRef.current) return
+              prebufferingRef.current = false
+              setIsPrebuffering(false)
+              try {
+                playerRef.current?.pauseVideo()
+                playerRef.current?.seekTo(0, true)
+                playerRef.current?.unMute()
+              } catch {
+                // Ignore cleanup errors
+              }
+            }, 2500)
           },
           onStateChange: (event) => {
             if (!active || !playerRef.current) return
             const state = event.data
+
+            // Finish silent pre-buffer as soon as the first frames are ready
+            if (prebufferingRef.current) {
+              const loaded = playerRef.current.getVideoLoadedFraction?.() ?? 0
+              if (state === 1 || loaded > 0.02) {
+                prebufferingRef.current = false
+                setIsPrebuffering(false)
+                setIsBuffering(false)
+                if (prebufferTimeoutRef.current !== null) {
+                  window.clearTimeout(prebufferTimeoutRef.current)
+                  prebufferTimeoutRef.current = null
+                }
+                try {
+                  playerRef.current.pauseVideo()
+                  playerRef.current.seekTo(0, true)
+                  playerRef.current.unMute()
+                } catch {
+                  // Ignore
+                }
+                setIsPlaying(false)
+                setControlsVisible(true)
+              }
+              return
+            }
+
             // 1 = PLAYING, 2 = PAUSED, 0 = ENDED, 3 = BUFFERING
             if (state === 3) {
               setIsBuffering(true)
@@ -330,6 +387,9 @@ export function SecureVideoPlayer({ videoId, title }: SecureVideoPlayerProps) {
       active = false
       if (readyTimeoutId !== null) {
         window.clearTimeout(readyTimeoutId)
+      }
+      if (prebufferTimeoutRef.current !== null) {
+        window.clearTimeout(prebufferTimeoutRef.current)
       }
       if (hideControlsTimerRef.current !== null) {
         window.clearTimeout(hideControlsTimerRef.current)
@@ -572,9 +632,9 @@ export function SecureVideoPlayer({ videoId, title }: SecureVideoPlayerProps) {
         </div>
       )}
 
-      {/* Loading / Buffering Indicator */}
-      {(!playerReady || isBuffering) && !playerError && (
-        <div className="absolute inset-0 z-20 bg-[#112A45]/60 flex flex-col items-center justify-center gap-3 pointer-events-none">
+      {/* Loading / Pre-buffering / Buffering Indicator */}
+      {(!playerReady || isPrebuffering || isBuffering) && !playerError && (
+        <div className="absolute inset-0 z-20 bg-[#112A45]/70 flex flex-col items-center justify-center gap-3 pointer-events-none">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/graduation.svg"
@@ -582,8 +642,21 @@ export function SecureVideoPlayer({ videoId, title }: SecureVideoPlayerProps) {
             className="w-12 h-12 sm:w-14 sm:h-14 object-contain animate-pulse"
           />
           <p className="text-xs font-bold text-white/90 animate-pulse">
-            {!playerReady ? 'Preparing secure player...' : 'Buffering video...'}
+            {!playerReady
+              ? 'Preparing secure player...'
+              : isPrebuffering
+                ? 'Pre-loading video for smooth playback...'
+                : 'Buffering video...'}
           </p>
+        </div>
+      )}
+
+      {/* Center Play Button Overlay When Ready & Paused */}
+      {playerReady && !isPrebuffering && !isBuffering && !isPlaying && !isBlurred && !playerError && (
+        <div className="absolute inset-0 z-10 flex items-center justify-center pointer-events-none">
+          <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#112A45]/90 border-2 border-[#25B8D9] text-[#25B8D9] flex items-center justify-center shadow-2xl">
+            <Play className="w-7 h-7 sm:w-9 sm:h-9 ml-1" />
+          </div>
         </div>
       )}
 
